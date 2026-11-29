@@ -1,0 +1,87 @@
+# 둘이서 iOS .gitignore
+# Android·Server 레포의 .gitignore와 같은 원칙(비밀값·개인 설정·빌드 결과는 올리지 않음)에
+# Xcode·Swift Package Manager 항목을 더했어요.
+
+### Xcode ###
+# 빌드 결과
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# 사용자별 설정 (프로젝트 공유 설정 xcshareddata는 올림)
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+
+# Xcode 결과·로그
+*.xcresult
+*.log
+
+### Swift Package Manager ###
+.build/
+.swiftpm/
+# 패키지 버전 고정 파일(Package.resolved)은 올려서 모두 같은 버전을 써요
+
+### CocoaPods (쓰게 되면) ###
+Pods/
+
+### fastlane (쓰게 되면) ###
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+### 설정값 (Android local.properties와 같은 역할) ###
+# 서버 주소, Google 클라이언트 ID, 카카오 네이티브 앱 키처럼 공개 레포에 두지 않는 값
+Secrets.xcconfig
+*.local.xcconfig
+
+### Firebase 설정 파일 (Android google-services.json과 같은 역할) ###
+GoogleService-Info.plist
+
+### 서명·인증서·키 (Android *.jks, keystore.properties와 같은 역할) ###
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+# APNs·App Store Connect API 키
+AuthKey_*.p8
+*.p8
+
+### 환경변수 (Server와 같음) ###
+.env
+.env.*
+!.env.example
+
+### 개인 설정 (Docs와 같음) ###
+.claude/settings.local.json
+
+### IDE ###
+.idea/
+.vscode/
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon[]
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+*.icloud
