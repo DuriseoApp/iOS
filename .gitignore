@@ -85,3 +85,8 @@ Network Trash Folder
 Temporary Items
 .apdisk
 *.icloud
+
+### XcodeGen (project.yml이 기준) ###
+# 프로젝트와 Info.plist는 xcodegen generate가 만들어요
+Duriseo.xcodeproj/
+App/Info.plist

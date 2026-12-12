@@ -1,0 +1,44 @@
+// swift-tools-version: 6.0
+// 둘이서 iOS: Feature 패키지. 구조와 의존 규칙은 docs/ARCHITECTURE.md, 모듈 표는 docs/MODULES.md
+import PackageDescription
+
+let package = Package(
+    name: "Feature",
+    defaultLocalization: "ko",
+    platforms: [.iOS(.v17)],
+    products: [
+        .library(name: "FeatureAuth", targets: ["FeatureAuth"]),
+        .library(name: "FeatureCalendar", targets: ["FeatureCalendar"]),
+        .library(name: "FeatureAnniversary", targets: ["FeatureAnniversary"]),
+        .library(name: "FeatureMemo", targets: ["FeatureMemo"]),
+        .library(name: "FeatureCouple", targets: ["FeatureCouple"]),
+        .library(name: "FeatureNotification", targets: ["FeatureNotification"]),
+        .library(name: "FeatureSettings", targets: ["FeatureSettings"]),
+        .library(name: "FeatureAppOps", targets: ["FeatureAppOps"]),
+        .library(name: "FeatureMain", targets: ["FeatureMain"]),
+    ],
+    dependencies: [
+        .package(path: "../Domain"),
+        .package(path: "../Core"),
+    ],
+    targets: [
+        .target(name: "FeatureAuth", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
+        .testTarget(name: "FeatureAuthTests", dependencies: ["FeatureAuth"]),
+        .target(name: "FeatureCalendar", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
+        .testTarget(name: "FeatureCalendarTests", dependencies: ["FeatureCalendar"]),
+        .target(name: "FeatureAnniversary", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), .product(name: "CoreAds", package: "Core")]),
+        .testTarget(name: "FeatureAnniversaryTests", dependencies: ["FeatureAnniversary"]),
+        .target(name: "FeatureMemo", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), .product(name: "CoreAds", package: "Core")]),
+        .testTarget(name: "FeatureMemoTests", dependencies: ["FeatureMemo"]),
+        .target(name: "FeatureCouple", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
+        .testTarget(name: "FeatureCoupleTests", dependencies: ["FeatureCouple"]),
+        .target(name: "FeatureNotification", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
+        .testTarget(name: "FeatureNotificationTests", dependencies: ["FeatureNotification"]),
+        .target(name: "FeatureSettings", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), .product(name: "CoreAds", package: "Core")]),
+        .testTarget(name: "FeatureSettingsTests", dependencies: ["FeatureSettings"]),
+        .target(name: "FeatureAppOps", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
+        .testTarget(name: "FeatureAppOpsTests", dependencies: ["FeatureAppOps"]),
+        .target(name: "FeatureMain", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), "FeatureAuth", "FeatureCalendar", "FeatureAnniversary", "FeatureMemo", "FeatureCouple", "FeatureNotification", "FeatureSettings", "FeatureAppOps"]),
+        .testTarget(name: "FeatureMainTests", dependencies: ["FeatureMain"]),
+    ]
+)

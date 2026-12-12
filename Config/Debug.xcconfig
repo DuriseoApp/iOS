@@ -1,0 +1,5 @@
+// Debug: 개발 서버 + Google 테스트 광고 (PRD D-195, Android debug와 같음)
+#include "Base.xcconfig"
+
+DURISEO_API_HOST = $(DURISEO_API_DEV_HOST)
+DURISEO_ADS_MODE = test
