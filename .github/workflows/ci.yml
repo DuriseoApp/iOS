@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 빌드와 테스트
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Xcode 버전
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes | grep -i ios || true
+      # project.yml로 Duriseo.xcodeproj를 만든다 (프로젝트 파일은 커밋하지 않음)
+      - name: XcodeGen 설치
+        run: brew install xcodegen
+      - name: 프로젝트 만들기
+        run: xcodegen generate
+      # Secrets.xcconfig가 없어 설정값은 빈 값이다. 빌드는 되고 그 기능만 꺼진다 (docs/SETUP.md)
+      - name: 빌드 (Debug, NoAdsDebug, Release)
+        run: bash scripts/build.sh
+      - name: 단위 테스트 (Domain, Core, Data, Feature)
+        run: bash scripts/test.sh
+      - name: 로그 올리기
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: |
+            build/*.log
+            build/*.xcresult
+          retention-days: 7

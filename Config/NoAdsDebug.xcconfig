@@ -1,0 +1,5 @@
+// NoAdsDebug: Debug와 같고 광고만 없음. 광고 SDK 초기화·요청·광고 자리 모두 없음 (PRD D-195, FR-AD-04)
+#include "Base.xcconfig"
+
+DURISEO_API_HOST = $(DURISEO_API_DEV_HOST)
+DURISEO_ADS_MODE = none

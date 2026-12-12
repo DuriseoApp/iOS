@@ -1,0 +1,5 @@
+// Release: 운영 서버 + 실제 광고 (PRD D-195). AdMob 값이 하나라도 비면 광고를 꺼요 (단위 10)
+#include "Base.xcconfig"
+
+DURISEO_API_HOST = $(DURISEO_API_PROD_HOST)
+DURISEO_ADS_MODE = real
