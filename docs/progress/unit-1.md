@@ -1,6 +1,6 @@
 # 단위 1: 기반
 
-> 브랜치: `feat/1-foundation` · PR: (draft 후 링크) · 상태: 진행 중
+> 브랜치: `feat/1-foundation` · PR: https://github.com/DuriseoApp/iOS/pull/3 · 상태: PR 완료
 > 기준: PRD v0.24 (Docs `780fa99`), SCREENS.md 공통 표(캔버스 버전 53), design-system.md "하단 탭"·"스낵바"·"사람 색 규칙", tokens.json(`$meta.updated` 2026-10-18), API.md 1장·1.1·5장
 > Android 단위 1(`../Android/docs/progress/archive/unit-1.md`)과 같은 범위를 Swift로 옮긴다. Android 단위 1 때의 "확인 필요" 12건은 그 뒤 Docs에 모두 반영돼 이번에는 문서 빈 곳이 없다.
 
@@ -113,17 +113,26 @@
 
 ## 확인 필요
 
-1. **글꼴 파일**: tokens `font.sans` IBM Plex Sans KR(400·500·600·700), `font.mono` IBM Plex Mono(500). Android는 Google Downloadable Fonts(앱 밖에서 받음)를 쓰는데 iOS에는 같은 기능이 없다. (a) 앱에 넣기, (b) 처음 실행 때 내려받아 등록, (c) 시스템 글꼴(Apple SD 산돌고딕 Neo). 라이선스는 SIL OFL 1.1(이미 SCR-SET-05 목록에 있음).
+1. ~~글꼴 파일~~ → 해결: 앱에 넣기 (사용자 결정 2026-12-12, 위 "결정" 3)
 
 ## 다음 단계용 메모
 
--
+- 오류: `Domain/Error/DataError.swift`(`DataError`, `ApiError`, `ErrorDetails`, `FieldError`), `ErrorCode.swift`. 호출은 `throws(DataError)`
+- 네트워크: `DataRemote/Client/APIClient.swift`의 `send(_:as:)`(본문 읽기)·`send(_:)`(204). 요청은 `APIRequest`(`path`는 `/api/v1` 뒤), JSON 본문은 `APIRequest.json(_:_:body:)`. 공통 헤더는 클라이언트가 붙인다. 인증 헤더·토큰 갱신은 단위 2에서 이 클라이언트에 더한다
+- 테스트 가짜 서버: `DataRemoteTests/StubURLProtocol.swift` (테스트마다 다른 호스트라 병렬 안전), 로그 수집 `LogCollector`
+- 쓰기: `DataRepository/OnlineWrite.swift`의 `runOnlineWrite(monitor) { … }`
+- 저장소: `DataLocal/DuriseoDatabase.swift`. 첫 테이블은 `migrator`에 `registerMigration("v1-…")`로 더한다
+- 디자인: 색 `DuriseoColor.*`(원래 값 `TokenColors`), 글자 `.duriseoTextStyle(.bodyMedium)`, 간격 `DuriseoSpacing`, 크기 `DuriseoSize`, 모서리 `DuriseoRadius`, 그림자 `.duriseoShadow(.fab)`, 사람 색 `EnvironmentValues.personColors`·`onPersonColor(_:)`, 아이콘 `DuriseoIcon`, 오류 문구 `DataError.message`, 하단 탭 `DuriseoBottomNav`, 스낵바 `DuriseoSnackbar`
+- 문구: 타깃마다 `Resources/Localizable.xcstrings`(키는 `영역.이름`, 값은 해요체), `String(localized: "키", bundle: .module)`
+- 앱 조립: `App/AppContainer.swift` → `MainDependencies` → `RootView`
 
 ## 리뷰 기록
 
 | 회차 | Critical | Major | 비고 |
 | --- | --- | --- | --- |
+| 1 | 0 | 0 | 리드가 diff로 확인 (사용량을 아끼려고 `ios-reviewer` 생략, 사용자에게 알림). CI: 빌드 3종 통과, 테스트 51개 통과, 우리 코드 경고 0 |
 
 ## 남은 일
 
--
+- `Package.resolved`(GRDB 버전 고정)는 이 환경에 SwiftPM이 없어 커밋하지 못했다. 맥에서 처음 `xcodegen generate` 뒤 Xcode가 패키지를 받으면 `Packages/Data/Package.resolved`가 생기는지 보고, 생기면 다음 PR에 넣는다 (`upToNextMinor`라 7.12.x 안에서만 움직인다)
+- 맥에서 확인: 하단 탭 모양(알약, 아이콘, 글꼴), 탭 전환
