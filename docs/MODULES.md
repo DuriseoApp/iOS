@@ -53,8 +53,9 @@ PRD에 화면이 추가되면 이 표에 먼저 넣고 타깃을 정한다.
 
 | 라이브러리 | 쓰는 타깃 | 단위 | 비고 |
 | --- | --- | --- | --- |
-| (없음, 표준 라이브러리) | 전체 | 1 | 네트워크 URLSession, JSON `Codable`, 온라인 확인 `NWPathMonitor`, 토큰 Keychain(`Security`), 로그 `OSLog` |
-| 기기 저장소 (SwiftData 또는 GRDB) | `DataLocal` | 1 | 단위 1에서 정한다. SwiftData는 추가 라이브러리가 없고, GRDB는 SQL과 마이그레이션을 직접 다룬다 |
+| (없음, 표준 라이브러리) | 전체 | 1 (있음) | 네트워크 URLSession, JSON `Codable`, 온라인 확인 `NWPathMonitor`, 토큰 Keychain(`Security`, 단위 2), 로그 `OSLog` |
+| 글꼴 IBM Plex Sans KR·Mono (라이브러리 아님, 파일) | `CoreDesignSystem` | 1 (있음) | SIL OFL 1.1, `Resources/Fonts`(라이선스 파일 함께), 약 10MB |
+| GRDB.swift 7.12.x (`upToNextMinor`) | `DataLocal` | 1 (있음) | 기기 저장소 (단위 1 결정). `ValueObservation` → `AsyncStream` |
 | GoogleSignIn-iOS | `CoreCommon` | 2 | Google 로그인 (`serverClientID`) |
 | Kakao SDK (KakaoSDKAuth, KakaoSDKUser) | `CoreCommon` | 2 | 카카오 로그인 |
 | Firebase (FirebaseRemoteConfig) | `DataRemote` 또는 `CoreCommon` | 9 | 공지·업데이트 규칙 (D-176, D-177). Firebase iOS 앱 등록과 `GoogleService-Info.plist`(커밋 안 함)는 사람이 |

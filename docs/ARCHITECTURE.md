@@ -39,7 +39,7 @@ View ← Store ← Repository.observeX(): AsyncStream  ← 기기 저장소
                  Repository.refreshX() ─── API ──> 기기 저장소에 저장 (한 번에)
 ```
 
-- 기기 저장소 방식(SwiftData 또는 GRDB 등)은 단위 1에서 정한다(D-192). 어느 쪽이든 리포지토리는 Domain에 `AsyncStream`으로 값을 내보내고, 화면은 저장소 종류를 모른다. Android의 Room `Flow` 자리다.
+- 기기 저장소는 **GRDB**다(단위 1 결정). `DataLocal`의 `DuriseoDatabase`(앱 지원 폴더 `duriseo.sqlite`, 테스트는 메모리 DB)가 `DatabaseMigrator`로 스키마를 관리하고, 리포지토리는 GRDB `ValueObservation`을 Domain에 `AsyncStream`으로 내보낸다. 화면은 저장소 종류를 모른다. Android의 Room `Flow` 자리다.
 - 다시 불러오는 때: 화면에 들어갈 때, 월을 넘길 때(캘린더), 당겨서 새로고침(NFR-SYNC-02), **앱으로 돌아올 때**(iOS는 동기화 데이터 메시지가 없어서, Q-27 기본값: 보이는 화면의 데이터와 안 읽은 알림 개수).
 - 범위로 불러오는 목록(일정 `GET /events`)은 응답을 받으면 그 범위에 걸친 행을 지우고 새로 넣는다(한 번에). 서버에서 지워진 행이 남지 않는다.
 - 공간이 바뀌면(연결, 가져오기 결정, 다른 커플 공간으로 `GET /me`) 일정·기념일 캐시를 비운다. 해제·로그아웃·탈퇴는 기기 데이터를 모두 비운다. 다른 공간의 일정이 잠깐이라도 보이면 안 되기 때문이다.
@@ -59,7 +59,7 @@ Store → Repository.create/update/delete → (오프라인이면 즉시 offline
 
 ## 3. 오류
 
-- 결과·오류 타입은 `Domain`에 있다. 호출 결과는 Swift의 `Result<T, DataError>` 또는 `throws(DataError)`(타입 있는 throws)를 쓴다. 단위 1에서 하나로 정하고 이 문서를 고친다.
+- 결과·오류 타입은 `Domain`에 있다. 호출은 **타입 있는 throws `throws(DataError)`**로 오류를 던진다(단위 1 결정). 읽기 흐름은 `AsyncStream`이다.
 - `DataError`는 `.api(ApiError)` / `.offline`이다. 서버 오류는 API.md 1.1의 오류 객체 `{code, message, details, traceId}`이고 `DataRemote`가 `ApiError(code, details, traceId)`로 바꾼다. `code`는 서버 문자열 그대로 두고 `ErrorCode`(API.md 5장)로 해석하며, 모르는 값은 `nil`이다.
 - JSON이 아닌 오류 본문과 모양이 맞지 않는 성공 본문은 `code = "INTERNAL_ERROR"`로 본다. 서버 주소가 비어 있는 빌드(CI)에서 요청하면 같은 `INTERNAL_ERROR`로 실패한다.
 - 네트워크 오류(연결 없음, 시간 초과, 그 밖의 `URLError`)는 `.offline`으로 따로 구분한다.
@@ -104,9 +104,11 @@ Store → Repository.create/update/delete → (오프라인이면 즉시 offline
 | --- | --- | --- |
 | UI | Jetpack Compose | SwiftUI |
 | 화면 상태 | ViewModel + `StateFlow` + Channel | `@Observable @MainActor` Store + `Effect`(`AsyncStream`) |
+| 결과 | `DataResult<T>` | `throws(DataError)` |
+| 글꼴 | Google Downloadable Fonts | 앱에 넣음(`CoreDesignSystem/Resources/Fonts`, `DuriseoFonts.register()`) |
 | DI | Hilt | 생성자 주입 + `AppContainer` |
 | 모듈 | Gradle 모듈 | SPM 로컬 패키지 4개 안의 타깃 |
-| 기기 저장소 | Room | 단위 1에서 정함 |
+| 기기 저장소 | Room | GRDB |
 | 토큰 저장 | Tink 암호화 | Keychain |
 | 네트워크 | Retrofit + OkHttp | URLSession + `async/await` + `Codable` |
 | 푸시·동기화 | FCM | 없음 (D-191), 앱으로 돌아올 때 다시 불러옴 (Q-27) |

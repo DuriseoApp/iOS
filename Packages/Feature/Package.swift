@@ -38,7 +38,7 @@ let package = Package(
         .testTarget(name: "FeatureSettingsTests", dependencies: ["FeatureSettings"]),
         .target(name: "FeatureAppOps", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
         .testTarget(name: "FeatureAppOpsTests", dependencies: ["FeatureAppOps"]),
-        .target(name: "FeatureMain", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), "FeatureAuth", "FeatureCalendar", "FeatureAnniversary", "FeatureMemo", "FeatureCouple", "FeatureNotification", "FeatureSettings", "FeatureAppOps"]),
-        .testTarget(name: "FeatureMainTests", dependencies: ["FeatureMain"]),
+        .target(name: "FeatureMain", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), "FeatureAuth", "FeatureCalendar", "FeatureAnniversary", "FeatureMemo", "FeatureCouple", "FeatureNotification", "FeatureSettings", "FeatureAppOps"], resources: [.process("Resources")]),
+        .testTarget(name: "FeatureMainTests", dependencies: ["FeatureMain", .product(name: "CoreDesignSystem", package: "Core")]),
     ]
 )

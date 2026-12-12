@@ -1,0 +1,30 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "tab.calendar": {
+      "comment": "하단 탭 캘린더 (SCREENS 공통 \"하단 탭\", D-30)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캘린더"
+          }
+        }
+      }
+    },
+    "tab.memo": {
+      "comment": "하단 탭 메모 (SCREENS 공통 \"하단 탭\", D-30)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
