@@ -17,8 +17,8 @@ let package = Package(
     targets: [
         .target(name: "CoreCommon", dependencies: [.product(name: "Domain", package: "Domain")]),
         .testTarget(name: "CoreCommonTests", dependencies: ["CoreCommon"]),
-        .target(name: "CoreDesignSystem", dependencies: [.product(name: "Domain", package: "Domain")]),
-        .testTarget(name: "CoreDesignSystemTests", dependencies: ["CoreDesignSystem"]),
+        .target(name: "CoreDesignSystem", dependencies: [.product(name: "Domain", package: "Domain")], resources: [.process("Resources")]),
+        .testTarget(name: "CoreDesignSystemTests", dependencies: ["CoreDesignSystem", .product(name: "Domain", package: "Domain")]),
         .target(name: "CoreAds", dependencies: [.product(name: "Domain", package: "Domain")]),
         .testTarget(name: "CoreAdsTests", dependencies: ["CoreAds"]),
     ]

@@ -14,13 +14,14 @@ let package = Package(
     dependencies: [
         .package(path: "../Domain"),
         .package(path: "../Core"),
+        .package(url: "https://github.com/groue/GRDB.swift.git", .upToNextMinor(from: "7.12.1")),
     ],
     targets: [
         .target(name: "DataRemote", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core")]),
-        .testTarget(name: "DataRemoteTests", dependencies: ["DataRemote"]),
-        .target(name: "DataLocal", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core")]),
-        .testTarget(name: "DataLocalTests", dependencies: ["DataLocal"]),
+        .testTarget(name: "DataRemoteTests", dependencies: ["DataRemote", .product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core")]),
+        .target(name: "DataLocal", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "GRDB", package: "GRDB.swift")]),
+        .testTarget(name: "DataLocalTests", dependencies: ["DataLocal", .product(name: "GRDB", package: "GRDB.swift")]),
         .target(name: "DataRepository", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), "DataRemote", "DataLocal"]),
-        .testTarget(name: "DataRepositoryTests", dependencies: ["DataRepository"]),
+        .testTarget(name: "DataRepositoryTests", dependencies: ["DataRepository", .product(name: "Domain", package: "Domain")]),
     ]
 )

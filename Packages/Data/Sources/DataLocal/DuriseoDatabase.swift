@@ -1,0 +1,33 @@
+import Foundation
+import GRDB
+
+/// 오프라인 보기용 기기 저장소 (NFR-OFF-01, 단위 1 결정 1: GRDB).
+/// 테이블은 첫 엔티티가 생기는 단위에서 `migrator`에 마이그레이션으로 더한다. 화면은 리포지토리가 내보내는 `AsyncStream`만 본다.
+public final class DuriseoDatabase: Sendable {
+    /// 읽기·쓰기 창구. 리포지토리 구현만 쓴다
+    public let writer: any DatabaseWriter
+
+    init(writer: any DatabaseWriter) throws {
+        self.writer = writer
+        try Self.migrator.migrate(writer)
+    }
+
+    /// 앱 지원 폴더의 `duriseo.sqlite`
+    public static func onDisk() throws -> DuriseoDatabase {
+        let folder = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+        let url = folder.appendingPathComponent(fileName)
+        return try DuriseoDatabase(writer: DatabasePool(path: url.path))
+    }
+
+    /// 테스트·Preview용 메모리 DB
+    public static func inMemory() throws -> DuriseoDatabase {
+        try DuriseoDatabase(writer: DatabaseQueue())
+    }
+
+    static let fileName = "duriseo.sqlite"
+
+    /// 스키마 변경 기록. 출시 전에는 스키마가 바뀌면 지우고 다시 만들어도 되고, 출시 후에는 마이그레이션을 꼭 더한다 (add-api Skill 4장)
+    static var migrator: DatabaseMigrator {
+        DatabaseMigrator()
+    }
+}

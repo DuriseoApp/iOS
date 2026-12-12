@@ -74,6 +74,10 @@ targets:
       - package: Core
         product: CoreDesignSystem
       - package: Data
+        product: DataRemote
+      - package: Data
+        product: DataLocal
+      - package: Data
         product: DataRepository
       - package: Feature
         product: FeatureMain
