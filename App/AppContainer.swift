@@ -4,6 +4,7 @@ import DataRemote
 import Domain
 import FeatureMain
 import Foundation
+import OSLog
 
 /// 앱의 의존성을 앱 시작 때 한 번 만들어 Feature에 넘긴다 (docs/ARCHITECTURE.md 1장, D-192 생성자 주입). Android의 Hilt 모듈 자리다.
 @MainActor

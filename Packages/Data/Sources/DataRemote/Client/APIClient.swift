@@ -1,6 +1,7 @@
 import CoreCommon
 import Domain
 import Foundation
+import OSLog
 
 /// 서버 호출 (API.md 1장·1.1). 성공 본문은 봉투 없이 리소스 그대로이고, 오류는 `DataError`로 바꿔 던진다.
 /// 인증(토큰, 갱신)은 단위 2에서 붙인다.
