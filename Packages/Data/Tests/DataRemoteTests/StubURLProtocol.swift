@@ -33,10 +33,11 @@ final class StubURLProtocol: URLProtocol {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
     override func startLoading() {
-        var copy = request
-        if copy.httpBody == nil, let stream = copy.httpBodyStream {
-            copy.httpBody = Self.readAll(stream)
+        var request = self.request
+        if request.httpBody == nil, let stream = request.httpBodyStream {
+            request.httpBody = Self.readAll(stream)
         }
+        let copy = request
         let host = copy.url?.host ?? ""
         Self.recorded.withLock { $0[host, default: []].append(copy) }
 
