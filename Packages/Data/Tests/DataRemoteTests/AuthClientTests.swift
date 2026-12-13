@@ -29,7 +29,8 @@ func tokens(_ access: String, refresh: String = "r-1", isNewUser: Bool = false) 
     AuthTokens(accessToken: access, accessTokenExpiresAt: Date(timeIntervalSince1970: 1_792_218_600), refreshToken: refresh, refreshTokenExpiresAt: Date(timeIntervalSince1970: 1_794_810_600), isNewUser: isNewUser)
 }
 
-private func errorBody(_ code: String) -> Data { Data(#"{"error":{"code":"\#(code)","message":"m","traceId":"t"}}"#.utf8) }
+/// 오류 본문 (API.md 1.1: 봉투 없이 `{code, message, details, traceId}`)
+private func errorBody(_ code: String) -> Data { Data(#"{"code":"\#(code)","message":"m","traceId":"t"}"#.utf8) }
 
 private struct Harness {
     let client: APIClient
