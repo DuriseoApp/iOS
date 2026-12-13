@@ -1,6 +1,6 @@
 # 단위 4: 캘린더
 
-> 브랜치: `feat/4-1-calendar-home` · PR: (4-1) · 상태: 4-1 범위 확인 중
+> 브랜치: `feat/4-1-calendar-home` · PR: 4-1 #7 · 상태: 4-1 PR 완료
 > 기준: PRD v0.24 (Docs main `780fa99`), SCREENS.md SCR-CAL-01~03(캔버스 버전 45), API.md 3.3 일정, 1.1, 5장, design-system(하단 탭, FAB, 스낵바)
 
 사용자 결정 (2026-12-13):
@@ -57,11 +57,16 @@
 
 ## 결정
 
--
+- (4-1) 날짜 목록 끌기: 접힌 상태의 목록은 iOS 기본 `.refreshable`이라 당기면 새로고침이다(D-163의 "목록을 맨 위에서 끌어 펼치기"는 달력·손잡이·날짜 제목 끌기로 한다). 펼친 상태의 목록은 스크롤하지 않고(`scrollDisabled`) 위아래 끌기가 접기·펼치기다 → "목록이 스크롤되기 전에 먼저 접는다"를 지킨다. iOS 17에는 스크롤과 끌기를 이어 주는 API가 없어서다. Docs 후속에 올렸다.
+- (4-1) 펼친 칸의 위 줄 색: 보드 `#F1EEF4`는 토큰에 없어 가장 가까운 `line-100`을 쓴다.
+- (4-1) 화면에 들어온 것으로 보는 때: 처음 나타날 때, 캘린더 탭으로 돌아올 때, 전체 메뉴를 닫을 때, 앱으로 돌아올 때(Q-27).
 
 ## 다음 단계용 메모
 
--
+- (4-1) Domain `Event/`: `Event`(API 모양 그대로 Codable, `EventTiming`), `ReminderOption`, `EventTarget`, `EventRepository`(`observeMonth`·`refreshMonth`), `CalendarMonth`(범위·`gridDays`·`day(keeping:)`), `EventRules`(대상·걸친 날·정렬·점), `LocalDate.adding(days:)`·`weekday`.
+- (4-1) Data: `EventAPI`(`GET /events`), `EventStore`(GRDB `event` 테이블: id, startDay, endDay(종일은 날짜, 시간 일정은 UTC 날짜), payload JSON), `EventRepositoryImpl`(요청은 앞뒤 하루 여유, 지우는 범위는 그 달). 4-2에서 쓰기 API를 더할 때 성공 응답을 `EventStore`에 넣는 함수(upsert·delete)를 더한다.
+- (4-1) Feature: `CalendarStore`/`CalendarScreen`/`CalendarViews`(`CalendarView`, `CalendarOverlays`, `CalendarDependencies`). 시트·덮개는 `MainView`가 하단 탭 위에 `CalendarOverlays`로 그린다. 4-2에서 `CalendarEffect`에 일정 열기·새로 추가를 더하고 `tapAdd`·`tapEvent`·날짜 칸 두 번 누르기(D-173)를 잇는다. 탭 이동은 `FeatureMain`에서 한다.
+- (4-1) 보드 수치는 `DuriseoBoard.CalendarHome`, 글자 스타일은 `calendarTitle` 등(`DuriseoBoardStyles.swift` 끝).
 
 ## 리뷰 기록
 
