@@ -45,7 +45,7 @@ struct StartDateRulesTests {
     }
 
     @Test("NFR-TIME-01 오늘은 기기 시간대의 날짜다")
-    func today() {
+    func deviceToday() {
         // 2026-10-17T06:30Z는 서울 15:30, 호놀룰루 전날 20:30
         let instant = Date(timeIntervalSince1970: 1_792_218_600)
         #expect(LocalDate.on(instant, in: TimeZone(identifier: "Asia/Seoul")!) == LocalDate(year: 2026, month: 10, day: 17))
