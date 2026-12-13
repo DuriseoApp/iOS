@@ -2,13 +2,13 @@
 
 작업 단위 하나가 PR 하나예요. 단위가 끝나면 이 표의 상태를 같은 PR에서 바꿔요. 화면·기능 내용은 Docs를 보고, 여기에는 순서와 범위만 적어요. 서버는 이미 모든 API가 개발 서버에 있어요(Server 단위 1~8 완료). 순서와 나눔은 Android(`../Android/docs/PLAN.md`)와 같게 했고, iOS에 없는 것(푸시, 알림 설정, Play 인앱 업데이트)은 뺐어요 (PRD D-191, Q-26~Q-28).
 
-**지금 위치: 단위 2(인증) 진행 중.** 진행 기록은 작업 중인 단위만 `docs/progress/`에 두고, 끝난 단위는 `docs/progress/archive/`로 옮겨요 (다음 단위를 시작할 때, `/dev-unit`).
+**지금 위치: 단위 2(인증) PR 완료 (#4), 머지 대기.** 진행 기록은 작업 중인 단위만 `docs/progress/`에 두고, 끝난 단위는 `docs/progress/archive/`로 옮겨요 (다음 단위를 시작할 때, `/dev-unit`).
 
 | 단위 | 범위 | 기준 | 상태 |
 | --- | --- | --- | --- |
 | 키트 | 에이전트 지침, Skill, XcodeGen 프로젝트, SPM 패키지 4개 빈 타깃, 빌드 3종 xcconfig, macOS CI | D-192, D-195 | PR 완료 (#2) |
 | 1 | 기반: 기기 저장소 GRDB, 결과 타입 `throws(DataError)`, 글꼴 앱에 넣기(사용자 결정), 디자인 토큰 반영(`CoreDesignSystem`), 하단 탭 2개, `AppContainer`·`AppConfig`(Info.plist 값), 응답 형식 1.1·오류 변환, 공통 요청 헤더(iOS 값), 온라인 확인, `LocalDate`·`AppClock`, 로거, 테스트 도구(가짜 `URLProtocol`) | design-system, tokens.json, API.md 1장·5장, D-194, NFR-OFF, NFR-COPY | PR 완료 (#3) |
-| 2 | 인증: SCR-START-01, 게스트 시작, Google·카카오 로그인, 게스트 연동·기존 계정 로그인, Keychain 토큰·자동 갱신·세션 끊김, 로그아웃, 탈퇴, 내 정보, 시간대 갱신, SCR-SET-01의 계정 부분, "최근 사용" 배지(FR-AUTH-10) | FR-AUTH, SCR-START-01, SCR-SET-01, API 3.1·4.1~4.3·4.6~4.7 | 대기 |
+| 2 | 인증: SCR-START-01, 게스트 시작, Google·카카오 로그인, 게스트 연동·기존 계정 로그인, Keychain 토큰·자동 갱신·세션 끊김, 로그아웃, 탈퇴, 내 정보, 시간대 갱신, SCR-SET-01의 계정 부분, "최근 사용" 배지(FR-AUTH-10) | FR-AUTH, SCR-START-01, SCR-SET-01, API 3.1·4.1~4.3·4.6~4.7 | PR 완료 (#4) |
 | 3 | 커플: SCR-COUPLE-01~04, 초대코드, 연결, 기록 가져오기, 해제·복구, 처음 만난 날, 우리 색상(SCR-SET-03) | FR-COUPLE, FR-CAL-04 | 대기 |
 | 4 | 캘린더: SCR-CAL-01~03, 일정, 일정 알림 설정(서버 저장, iOS는 푸시가 없어 상대 기기에서만 울림), 날짜 범위, 튜토리얼(FR-CAL-06) | FR-CAL | 대기 |
 | 5 | 기념일: SCR-ANNIV-01~02, 자동·직접 기념일, 캘린더 표시 | FR-ANNIV | 대기 |
@@ -20,7 +20,7 @@
 | 출시 | Apple Developer Program, 서명, App Store Connect, 앱 개인정보 정보("추적하지 않음"), **Apple 로그인·푸시 다시 정하기(Q-28)** | | 대기 |
 
 - 단위 4~6은 서로 독립이라 순서를 바꿀 수 있어요.
-- 콘솔 등록(사람): Firebase iOS 앱, 카카오 iOS 플랫폼, Google 로그인 iOS 클라이언트를 번들 ID `com.duriseo.ios`로 등록해요. 단위 2 전에 안내해요 (`docs/SETUP.md` 4장).
+- 콘솔 등록(사람): 카카오 iOS 플랫폼, Google 로그인 iOS 클라이언트를 번들 ID `com.duriseo.ios`로 등록해요. 단위 2 PR 뒤에 한 단계씩 안내해요 (`docs/SETUP.md` 4장). Firebase iOS 앱은 단위 9(Remote Config) 전에 해요.
 - 디자인: Docs `design/change-requests/prd-v0.24.md`(iOS 상태 이미지 3개)는 단위 2(전체 메뉴)·단위 9(팝업) 전에 claude.ai 프로젝트 채팅에서 "디자인 반영해줘"로 반영해요.
 
 ## 앞 단위에서 넘어온 일

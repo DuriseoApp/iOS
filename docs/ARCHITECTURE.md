@@ -73,7 +73,9 @@ Store → Repository.create/update/delete → (오프라인이면 즉시 offline
 - refresh가 세션 끊김 오류로 실패하면 기기 데이터를 지우고 시작 화면으로 보낸다. 오류 코드별 안내(다른 기기 로그인 등)는 API.md·SCREENS.md를 따른다.
 - **Release 빌드는 토큰을 로그에 남기지 않는다.** Debug 빌드는 요청·응답 전체(토큰 포함)를 로그에 남겨도 된다.
 - 사용자 시간대(`users.time_zone`)는 앱 실행 때 서버에 갱신한다 (ERD 1장).
-- 로그인은 Google·카카오·게스트다(D-191). Google은 서버가 검증하는 같은 서버 클라이언트 ID로 ID 토큰을 받는다(Google Sign-In의 `serverClientID`, 단위 2에서 확인).
+- 로그인은 Google·카카오·게스트다(D-191). Google은 서버가 검증하는 같은 서버 클라이언트 ID로 ID 토큰을 받는다(Google Sign-In의 `serverClientID`).
+- 단위 2 구현: `APIRequest.requiresAuth`인 요청에 access 토큰을 붙이고, 401 본문 `code`가 `TOKEN_EXPIRED`면 `actor TokenRefresher`가 토큰 없는 클라이언트로 `POST /auth/refresh`를 한 번만 불러 저장한 뒤 원래 요청을 한 번 다시 보낸다. `SESSION_REPLACED`·`SESSION_INVALID`(요청이든 갱신이든)는 `SessionManager.endSession`이 토큰 → GRDB 전체 → 소셜 SDK 순으로 지우고 이벤트를 한 번만 보낸다. `FeatureMain`의 `RootStore`가 그 이벤트로 시작 화면을 띄운다.
+- Keychain 항목은 `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`이고, `UserDefaults`에 설치 표시가 없으면(재설치) 남은 Keychain 토큰을 지운다. 최근 로그인 수단은 `UserDefaults`에 두고 탈퇴에서만 지운다(Q-25).
 
 ## 5. 권한과 화면
 
