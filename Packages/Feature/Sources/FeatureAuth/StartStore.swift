@@ -44,12 +44,12 @@ public final class StartStore {
         case .cancelOtherMethod:
             state.otherMethodPressed = nil
         case .tapGuest:
-            run { auth in
+            run { (auth: any AuthRepository) async throws(DataError) -> LoginDestination in
                 _ = try await auth.startAsGuest()
                 return .calendar
             }
         case .socialTokenReceived(let provider, let token):
-            run { auth in
+            run { (auth: any AuthRepository) async throws(DataError) -> LoginDestination in
                 let result = try await auth.signIn(provider: provider, token: token)
                 return result.isNewUser ? .coupleConnect : .calendar
             }

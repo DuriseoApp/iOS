@@ -125,10 +125,10 @@ public final class AccountStore {
         switch state.dialog {
         case .logout:
             state.dialog = nil
-            run({ auth in try await auth.logout() }, onSuccess: { $0.effectContinuation.yield(.signedOut) })
+            run({ (auth: any AuthRepository) async throws(DataError) in try await auth.logout() }, onSuccess: { $0.effectContinuation.yield(.signedOut) })
         case .withdraw:
             state.dialog = nil
-            run({ auth in try await auth.withdraw() }, onSuccess: { $0.effectContinuation.yield(.signedOut) })
+            run({ (auth: any AuthRepository) async throws(DataError) in try await auth.withdraw() }, onSuccess: { $0.effectContinuation.yield(.signedOut) })
         case .alreadyUsed:
             state.dialog = .switchConfirm
         case .switchConfirm:
@@ -142,7 +142,7 @@ public final class AccountStore {
     }
 
     private func link(provider: SocialProvider, token: String) {
-        run({ auth in try await auth.link(provider: provider, token: token) }, onSuccess: { store in
+        run({ (auth: any AuthRepository) async throws(DataError) in try await auth.link(provider: provider, token: token) }, onSuccess: { store in
             store.state.justLinked = true
         }, onError: { store, error in
             if case .api(let api) = error, api.knownCode == .socialAlreadyUsed {
@@ -157,7 +157,7 @@ public final class AccountStore {
     private func switchAccount(provider: SocialProvider, token: String, retried: Bool) {
         pendingSwitch = nil
         let box = ResultBox()
-        run({ auth in
+        run({ (auth: any AuthRepository) async throws(DataError) in
             box.isNewUser = try await auth.switchAccount(provider: provider, token: token).isNewUser
         }, onSuccess: { store in
             store.effectContinuation.yield(.switchedAccount(isNewUser: box.isNewUser))
