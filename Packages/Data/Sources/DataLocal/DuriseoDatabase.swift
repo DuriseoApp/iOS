@@ -36,6 +36,16 @@ public final class DuriseoDatabase: Sendable {
                 table.column("payload", .blob).notNull()
             }
         }
+        // 일정 (단위 4). 걸친 날 키로 범위를 찾고 내용은 JSON으로 둔다 (EventStore)
+        migrator.registerMigration("v2-event") { db in
+            try db.create(table: "event") { table in
+                table.primaryKey("id", .text)
+                table.column("startDay", .integer).notNull()
+                table.column("endDay", .integer).notNull()
+                table.column("payload", .blob).notNull()
+            }
+            try db.create(index: "event_days", on: "event", columns: ["startDay", "endDay"])
+        }
         return migrator
     }
 

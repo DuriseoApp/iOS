@@ -45,8 +45,10 @@ public enum DuriseoIcon: String, Sendable {
     case palette = "Palette"
     /// 연결 정보 행 (고리, `Menu.dc.html` 120행)
     case link = "Link"
-    /// 아직 없음 원 안 더하기 (선 2)
+    /// 아직 없음 원 안 더하기, 캘린더 FAB (선 2)
     case plus = "Plus"
+    /// 알림 버튼 (`Calendar.dc.html` 46행)
+    case bell = "Bell"
 
     public var image: Image {
         Image(rawValue, bundle: .module).renderingMode(.template)

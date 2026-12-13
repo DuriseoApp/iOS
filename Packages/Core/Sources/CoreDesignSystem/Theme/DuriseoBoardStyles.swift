@@ -231,3 +231,119 @@ public extension DuriseoTextStyle {
     static let previewWeekday = DuriseoTextStyle(size: 11, lineHeight: 14, weight: 400, relativeTo: .caption2)
     static let previewDay = DuriseoTextStyle(size: 14, lineHeight: 18, weight: 500, relativeTo: .callout)
 }
+
+/// 캘린더 홈의 보드 값 (`Calendar.dc.html`, SCREENS SCR-CAL-01, design-system "하단 탭"·"스낵바")
+public extension DuriseoTextStyle {
+    /// 앱바 "우리 둘"·"나의 캘린더" 16 / 700
+    static let calendarTitle = DuriseoTextStyle(size: 16, lineHeight: 22, weight: 700, relativeTo: .body)
+    /// 앱바 "함께한 지 D+N"·"기념일" 12 / 600
+    static let calendarLink = DuriseoTextStyle(size: 12, lineHeight: 16, weight: 600, relativeTo: .caption)
+    /// 요일 행 12 / 600
+    static let weekday = DuriseoTextStyle(size: 12, lineHeight: 16, weight: 600, relativeTo: .caption)
+    /// 날짜 숫자 15 (접힘·펼침 같음, D-171). 굵기는 칸 상태로 바꾼다
+    static let dayNumber = DuriseoTextStyle(size: 15, lineHeight: 20, weight: 500, relativeTo: .subheadline)
+    /// 펼친 칸 막대·"+N" 10 / 16 / 600
+    static let dayBar = DuriseoTextStyle(size: 10, lineHeight: 16, weight: 600, relativeTo: .caption2)
+    /// 일정 카드 시간 13 / 600
+    static let eventTime = DuriseoTextStyle(size: 13, lineHeight: 18, weight: 600, relativeTo: .footnote)
+    /// 일정 카드 제목 15 / 600
+    static let eventTitle = DuriseoTextStyle(size: 15, lineHeight: 22, weight: 600, relativeTo: .subheadline)
+    /// 일정 카드 메모 13 / 1.5
+    static let eventNote = DuriseoTextStyle(size: 13, lineHeight: 19.5, weight: 400, relativeTo: .footnote)
+    /// 사람 태그·펼친 줄 시간·대상 12 / 600
+    static let personTag = DuriseoTextStyle(size: 12, lineHeight: 16, weight: 600, relativeTo: .caption)
+    /// 펼친 줄 제목 14 / 600
+    static let eventRowTitle = DuriseoTextStyle(size: 14, lineHeight: 20, weight: 600, relativeTo: .callout)
+    /// "+ 이 날에 추가하기" 14 / 600
+    static let addOnDay = DuriseoTextStyle(size: 14, lineHeight: 20, weight: 600, relativeTo: .callout)
+    /// "연도와 월" 휠의 가운데 값 22 / 700 (`Calendar.dc.html` 264행. iOS 기본 휠은 줄마다 같은 글자를 쓴다)
+    static let wheelValue = DuriseoTextStyle(size: 22, lineHeight: 30, weight: 700, relativeTo: .title2)
+}
+
+public extension DuriseoBoard {
+    enum CalendarHome {
+        /// 앱바: 왼쪽 20, 오른쪽 8, 아바타 32·글자 13·겹침 8·흰 테두리 2, 제목 묶음 사이 12
+        public static let appBarPadding = EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 8)
+        public static let avatar: CGFloat = 32
+        public static let avatarFont: CGFloat = 13
+        public static let avatarOverlap: CGFloat = 8
+        public static let avatarRing: CGFloat = 2
+        public static let titleGap: CGFloat = 12
+        public static let linkChevron: CGFloat = 14
+        public static let linkGap: CGFloat = 2
+        /// 월 제목 줄 56, 제목 뒤 6, 이전·다음 버튼 36·아이콘 20, 사이 2
+        public static let monthRowHeight: CGFloat = 56
+        public static let monthTitleTrailing: CGFloat = 6
+        public static let monthButton: CGFloat = 36
+        public static let monthIcon: CGFloat = 20
+        public static let monthButtonGap: CGFloat = 2
+        /// 요일 행 28, 달력 좌우 8
+        public static let weekdayRowHeight: CGFloat = 28
+        public static let gridPadding: CGFloat = 8
+        /// 칸 높이 52 ↔ 88, 날짜 원 34 ↔ 26 (D-163), 위 4, 원과 점 사이 3 ↔ 4
+        public static let cellCollapsed: CGFloat = 52
+        public static let cellExpanded: CGFloat = 88
+        public static let circleCollapsed: CGFloat = 34
+        public static let circleExpanded: CGFloat = 26
+        public static let cellTop: CGFloat = 4
+        public static let cellGapCollapsed: CGFloat = 3
+        public static let cellGapExpanded: CGFloat = 4
+        /// 오늘 테두리 1.5
+        public static let todayRing: CGFloat = 1.5
+        /// 점 5, 사이 3, 줄 높이 6
+        public static let dot: CGFloat = 5
+        public static let dotGap: CGFloat = 3
+        public static let dotRow: CGFloat = 6
+        /// 펼친 칸 막대: 칸 좌우 2 안쪽(D-172), 높이 16, 모서리 4, 안쪽 3, 사이 2, 많으면 2개 + "+N"
+        public static let barInset: CGFloat = 2
+        public static let barHeight: CGFloat = 16
+        public static let barRadius: CGFloat = 4
+        public static let barPadding: CGFloat = 3
+        public static let barGap: CGFloat = 2
+        public static let maxBars = 2
+        /// 손잡이 칸 24 (손잡이 36×4)
+        public static let handleArea: CGFloat = 24
+        /// 선택한 날 제목 줄: 좌우 20, 아래 10, 배지 안쪽 2·8, 사이 8
+        public static let dayHeaderPadding = EdgeInsets(top: 0, leading: 20, bottom: 10, trailing: 20)
+        public static let badgePadding = EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8)
+        /// 빈 안내: 위아래 16, 사이 4, 링크 안쪽 10
+        public static let emptyPadding: CGFloat = 16
+        public static let emptyGap: CGFloat = 4
+        public static let addLinkPadding: CGFloat = 10
+        /// 목록: 좌우 20, 카드 사이 8(펼친 줄 6), 바닥 여백 88(펼침 80)
+        public static let listPadding: CGFloat = 20
+        public static let cardGap: CGFloat = 8
+        public static let rowGap: CGFloat = 6
+        public static let listBottom: CGFloat = 88
+        public static let listBottomExpanded: CGFloat = 80
+        /// 일정 카드: 안쪽 14·16, 사이 14, 시간 칸 38(위 1), 글자 사이 3
+        public static let cardPadding = EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 16)
+        public static let cardSpacing: CGFloat = 14
+        public static let timeWidth: CGFloat = 38
+        public static let timeTop: CGFloat = 1
+        public static let cardTextGap: CGFloat = 3
+        /// 사람 태그: 안쪽 3·7·3·9, 점 8, 사이 5, 테두리 1
+        public static let tagPadding = EdgeInsets(top: 3, leading: 7, bottom: 3, trailing: 9)
+        public static let tagDot: CGFloat = 8
+        public static let tagGap: CGFloat = 5
+        /// 펼친 줄: 높이 44, 안쪽 14, 사이 10, 모서리 12, 표시 8, 시간 칸 34
+        public static let rowHeight: CGFloat = 44
+        public static let rowPadding: CGFloat = 14
+        public static let rowSpacing: CGFloat = 10
+        public static let rowRadius: CGFloat = 12
+        public static let rowMark: CGFloat = 8
+        public static let rowTimeWidth: CGFloat = 34
+        /// FAB 아이콘 26. 하단 탭 위 20(바닥에서 100), 스낵바가 있으면 탭 위 81(바닥에서 161). 스낵바는 탭 위 16(바닥에서 96)
+        public static let fabIcon: CGFloat = 26
+        public static let fabBottom: CGFloat = 20
+        public static let fabBottomWithSnackbar: CGFloat = 81
+        public static let fabTrailing: CGFloat = 20
+        public static let snackbarBottom: CGFloat = 16
+        /// "연도와 월" 시트: 휠 사이 8, 휠 높이 220(줄 44 × 5)
+        public static let wheelGap: CGFloat = 8
+        public static let wheelHeight: CGFloat = 220
+        /// 끌어서 펼치기·접기: 이 속도(pt/초) 이상이면 그 방향으로 맞춘다. 옆으로 쓸어 달 바꾸기는 50pt 넘게 쓸거나 같은 속도로 튕기면
+        public static let flingVelocity: CGFloat = 600
+        public static let swipeDistance: CGFloat = 50
+    }
+}

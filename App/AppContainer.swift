@@ -21,6 +21,7 @@ final class AppContainer {
     let auth: AuthRepositoryImpl
     let me: MeRepositoryImpl
     let couple: CoupleRepositoryImpl
+    let events: EventRepositoryImpl
 
     init(bundle: Bundle = .main) {
         config = AppConfig(infoDictionary: bundle.infoDictionary ?? [:])
@@ -48,13 +49,14 @@ final class AppContainer {
         me = MeRepositoryImpl(remote: authAPI, store: MeStore(database: database), session: session, acknowledged: acknowledged, generation: generation)
         auth = AuthRepositoryImpl(remote: authAPI, tokenStorage: tokenStorage, session: session, me: me, settings: DeviceSettings(), networkMonitor: networkMonitor)
         couple = CoupleRepositoryImpl(remote: CoupleAPI(client: apiClient), me: me, generation: generation, networkMonitor: networkMonitor)
+        events = EventRepositoryImpl(remote: EventAPI(client: apiClient), store: EventStore(database: database), generation: generation)
 
         socialSignIn = LiveSocialSignIn(config: config)
         socialSignIn.configure()
     }
 
     var mainDependencies: MainDependencies {
-        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, couple: couple, socialSignIn: socialSignIn)
+        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, couple: couple, events: events, socialSignIn: socialSignIn)
     }
 
     /// 앱 지원 폴더의 DB. 열지 못하면(디스크 문제) 메모리 DB로 돌고 오프라인 보기만 안 된다

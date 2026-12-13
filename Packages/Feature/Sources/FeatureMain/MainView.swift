@@ -1,39 +1,33 @@
 import CoreDesignSystem
+import FeatureCalendar
 import SwiftUI
 
-/// 하단 탭과 탭 내용 (D-30). 탭 내용은 기능 단위(캘린더 4, 메모 6) 전까지 문구 없는 빈 자리표시다.
+/// 하단 탭과 탭 내용 (D-30). 메모 탭은 단위 6 전까지 문구 없는 빈 자리표시다.
 /// 두 탭을 모두 만들어 두고 보이는 것만 바꿔서, 탭을 오가도 각 탭의 상태가 남는다.
 struct MainView: View {
-    init(openMenu: @escaping () -> Void = {}) {
-        self.openMenu = openMenu
-    }
+    /// 전체 메뉴가 위를 덮고 있는지. 닫히면 캘린더에 다시 들어온 것으로 본다 (FR-CAL-01 AC7)
+    private let isCovered: Bool
+    private let openMenu: () -> Void
 
     @State private var selected = MainTab.initial
-    /// 전체 메뉴 열기 (단위 2 결정 8: 캘린더 앱바는 단위 4라 임시 버튼)
-    private let openMenu: () -> Void
+    @State private var calendar: CalendarStore
+    @Environment(\.scenePhase) private var scenePhase
+
+    init(dependencies: MainDependencies, isCovered: Bool, openMenu: @escaping () -> Void) {
+        self.isCovered = isCovered
+        self.openMenu = openMenu
+        _calendar = State(initialValue: dependencies.calendarDependencies.makeStore())
+    }
+
+    private var isCalendarVisible: Bool { selected == .calendar && !isCovered }
 
     var body: some View {
         ZStack {
             ForEach(MainTab.allCases) { tab in
-                TabPlaceholder()
+                content(for: tab)
                     .opacity(tab == selected ? 1 : 0)
                     .allowsHitTesting(tab == selected)
                     .accessibilityHidden(tab != selected)
-            }
-        }
-        .overlay(alignment: .topLeading) {
-            if selected == .calendar {
-                Button(action: openMenu) {
-                    DuriseoIcon.menu.image
-                        .resizable()
-                        .frame(width: DuriseoSize.icon, height: DuriseoSize.icon)
-                        .foregroundStyle(DuriseoColor.ink900)
-                        .frame(width: DuriseoBoard.iconButton, height: DuriseoBoard.iconButton)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("main.menuButton", bundle: .module))
-                .padding(.leading, DuriseoSpacing.space1)
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -42,6 +36,32 @@ struct MainView: View {
                     selected = tab
                 }
             }
+        }
+        // 시트는 하단 탭까지 덮는다 (SCREENS SCR-CAL-01 "연도와 월" 시트)
+        .overlay { CalendarOverlays(store: calendar) }
+        .onAppear { calendar.send(.appeared) }
+        .onChange(of: isCalendarVisible) { _, visible in
+            if visible { calendar.send(.appeared) }
+        }
+        .onChange(of: scenePhase) { old, phase in
+            if old == .background, phase == .active { calendar.send(.becameActive) }
+        }
+        .task {
+            for await effect in calendar.effects {
+                switch effect {
+                case .openMenu: openMenu()
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func content(for tab: MainTab) -> some View {
+        switch tab {
+        case .calendar:
+            CalendarView(store: calendar)
+        case .memo:
+            TabPlaceholder()
         }
     }
 }
@@ -52,9 +72,4 @@ private struct TabPlaceholder: View {
         DuriseoColor.surface0
             .ignoresSafeArea(edges: .top)
     }
-}
-
-#Preview("메인 하단 탭") {
-    MainView()
-        .onAppear { DuriseoFonts.register() }
 }

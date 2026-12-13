@@ -1,0 +1,522 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "calendar.addOnDay": {
+      "comment": "SCR-CAL-01 선택한 날 빈 안내 링크",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ 이 날에 추가하기"
+          }
+        }
+      }
+    },
+    "calendar.allDay": {
+      "comment": "SCR-CAL-01 일정 카드 시간 (D-113)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종일"
+          }
+        }
+      }
+    },
+    "calendar.anniversaryLink": {
+      "comment": "SCR-CAL-01 개인 공간 앱바 링크 (D-54)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일"
+          }
+        }
+      }
+    },
+    "calendar.avatar.me": {
+      "comment": "앱바 아바타 글자",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나"
+          }
+        }
+      }
+    },
+    "calendar.avatar.partner": {
+      "comment": "앱바 아바타 글자",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "너"
+          }
+        }
+      }
+    },
+    "calendar.collapse": {
+      "comment": "SCR-CAL-01 접근성 동작 (D-163)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "달력 작게 보기"
+          }
+        }
+      }
+    },
+    "calendar.count %@": {
+      "comment": "SCR-CAL-01 선택한 날 개수",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@개"
+          }
+        }
+      }
+    },
+    "calendar.dayLabel %@ %@": {
+      "comment": "SCR-CAL-01 날짜 칸 낭독",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@월 %2$@일"
+          }
+        }
+      }
+    },
+    "calendar.dayLabel.events %@ %@": {
+      "comment": "SCR-CAL-01 날짜 칸 낭독의 일정 부분 (D-175)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", 일정 %1$@개: %2$@"
+          }
+        }
+      }
+    },
+    "calendar.dday %@": {
+      "comment": "SCR-CAL-01 앱바 D-day (FR-CAL-01 AC3, D-116). 값은 그룹 쉼표 없는 정수",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께한 지 D+%@"
+          }
+        }
+      }
+    },
+    "calendar.dday.description %@": {
+      "comment": "SCR-CAL-01 앱바 D-day 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일 보기, 함께한 지 D+%@"
+          }
+        }
+      }
+    },
+    "calendar.empty": {
+      "comment": "SCR-CAL-01 선택한 날 빈 안내 (D-175)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 일정이 없어요"
+          }
+        }
+      }
+    },
+    "calendar.eventSummary %@ %@": {
+      "comment": "SCR-CAL-01 날짜 칸 낭독의 일정 하나: 대상 라벨 + 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "calendar.expand": {
+      "comment": "SCR-CAL-01 접근성 동작 (D-163)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "달력 크게 보기"
+          }
+        }
+      }
+    },
+    "calendar.fab": {
+      "comment": "SCR-CAL-01 FAB 접근성 라벨 (D-175)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정 추가"
+          }
+        }
+      }
+    },
+    "calendar.menu": {
+      "comment": "SCR-CAL-01 앱바 전체 메뉴 버튼 접근성 라벨 (Calendar.dc.html 49행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 메뉴"
+          }
+        }
+      }
+    },
+    "calendar.month %@ %@": {
+      "comment": "SCR-CAL-01 월 제목. 연도·월은 그룹 쉼표 없는 정수",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@년 %2$@월"
+          }
+        }
+      }
+    },
+    "calendar.monthPicker.done": {
+      "comment": "연도와 월 시트 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        }
+      }
+    },
+    "calendar.monthPicker.month %@": {
+      "comment": "연도와 월 시트 월 휠 값",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@월"
+          }
+        }
+      }
+    },
+    "calendar.monthPicker.monthLabel": {
+      "comment": "연도와 월 시트 월 휠 접근성 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월"
+          }
+        }
+      }
+    },
+    "calendar.monthPicker.title": {
+      "comment": "연도와 월 시트 제목 (D-167)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연도와 월"
+          }
+        }
+      }
+    },
+    "calendar.monthPicker.year %@": {
+      "comment": "연도와 월 시트 연도 휠 값",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@년"
+          }
+        }
+      }
+    },
+    "calendar.monthPicker.yearLabel": {
+      "comment": "연도와 월 시트 연도 휠 접근성 이름 (Calendar.dc.html 257행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연도"
+          }
+        }
+      }
+    },
+    "calendar.more %@": {
+      "comment": "SCR-CAL-01 펼친 칸 남은 개수",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%@"
+          }
+        }
+      }
+    },
+    "calendar.nextMonth": {
+      "comment": "SCR-CAL-01 다음 달 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 달"
+          }
+        }
+      }
+    },
+    "calendar.notifications": {
+      "comment": "SCR-CAL-01 앱바 알림 버튼 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림"
+          }
+        }
+      }
+    },
+    "calendar.previousMonth": {
+      "comment": "SCR-CAL-01 이전 달 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 달"
+          }
+        }
+      }
+    },
+    "calendar.selectedDay %@ %@ %@": {
+      "comment": "SCR-CAL-01 선택한 날 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@월 %2$@일 (%3$@)"
+          }
+        }
+      }
+    },
+    "calendar.solo.description": {
+      "comment": "SCR-CAL-01 개인 공간 앱바 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나의 캘린더, 기념일 보기"
+          }
+        }
+      }
+    },
+    "calendar.startDatePrompt": {
+      "comment": "SCR-CAL-01 커플 + 처음 만난 날 없음 앱바 (FR-COUPLE-04 AC2)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 만난 날 입력하기"
+          }
+        }
+      }
+    },
+    "calendar.title.couple": {
+      "comment": "SCR-CAL-01 커플 앱바 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우리 둘"
+          }
+        }
+      }
+    },
+    "calendar.title.solo": {
+      "comment": "SCR-CAL-01 개인 공간 앱바 제목 (D-54)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나의 캘린더"
+          }
+        }
+      }
+    },
+    "calendar.today": {
+      "comment": "SCR-CAL-01 선택한 날 오늘 배지",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘"
+          }
+        }
+      }
+    },
+    "event.target.me": {
+      "comment": "사람 태그 (FR-CAL-04 AC6)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나"
+          }
+        }
+      }
+    },
+    "event.target.partner": {
+      "comment": "사람 태그",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대"
+          }
+        }
+      }
+    },
+    "event.target.together": {
+      "comment": "사람 태그",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께"
+          }
+        }
+      }
+    },
+    "weekday.0": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일"
+          }
+        }
+      }
+    },
+    "weekday.1": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월"
+          }
+        }
+      }
+    },
+    "weekday.2": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화"
+          }
+        }
+      }
+    },
+    "weekday.3": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수"
+          }
+        }
+      }
+    },
+    "weekday.4": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목"
+          }
+        }
+      }
+    },
+    "weekday.5": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금"
+          }
+        }
+      }
+    },
+    "weekday.6": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "토"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

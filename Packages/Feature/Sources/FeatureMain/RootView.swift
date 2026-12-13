@@ -2,6 +2,7 @@ import CoreCommon
 import CoreDesignSystem
 import Domain
 import FeatureAuth
+import FeatureCalendar
 import FeatureCouple
 import FeatureSettings
 import SwiftUI
@@ -13,19 +14,25 @@ public struct MainDependencies: Sendable {
     public let auth: any AuthRepository
     public let me: any MeRepository
     public let couple: any CoupleRepository
+    public let events: any EventRepository
     public let socialSignIn: any SocialSignIn
 
-    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, socialSignIn: any SocialSignIn) {
+    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, socialSignIn: any SocialSignIn) {
         self.networkMonitor = networkMonitor
         self.clock = clock
         self.auth = auth
         self.me = me
         self.couple = couple
+        self.events = events
         self.socialSignIn = socialSignIn
     }
 
     var coupleDependencies: CoupleDependencies {
         CoupleDependencies(auth: auth, me: me, couple: couple, networkMonitor: networkMonitor, clock: clock)
+    }
+
+    var calendarDependencies: CalendarDependencies {
+        CalendarDependencies(me: me, events: events, couple: couple, clock: clock)
     }
 }
 
@@ -57,7 +64,7 @@ public struct RootView: View {
                     }
                 }
             case .main:
-                MainView { isMenuOpen = true }
+                MainView(dependencies: dependencies, isCovered: isMenuOpen) { isMenuOpen = true }
                     .overlay {
                         if store.showsLinkedSheet {
                             LinkedSheetView(dependencies: dependencies.coupleDependencies)
