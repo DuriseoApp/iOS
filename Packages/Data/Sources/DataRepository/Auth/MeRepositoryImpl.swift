@@ -66,7 +66,7 @@ public final class MeRepositoryImpl: MeRepository {
         let ackStream = acknowledged.observe()
         return AsyncStream { continuation in
             let latest = OSAllocatedUnfairLock<(me: Me??, ack: String??, sent: Bool?)>(initialState: (nil, nil, nil))
-            @Sendable func emit(_ change: (inout (me: Me??, ack: String??, sent: Bool?)) -> Void) {
+            @Sendable func emit(_ change: @Sendable (inout (me: Me??, ack: String??, sent: Bool?)) -> Void) {
                 let value = latest.withLock { state -> Bool? in
                     change(&state)
                     guard let me = state.me, let ack = state.ack else { return nil }
