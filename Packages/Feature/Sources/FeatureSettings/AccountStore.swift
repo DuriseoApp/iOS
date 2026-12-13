@@ -51,6 +51,8 @@ public enum AccountEffect: Equatable, Sendable {
     case signedOut
     /// 그 계정으로 로그인함 → 그 계정의 현재 상태 (`isNewUser`면 커플 연결)
     case switchedAccount(isNewUser: Bool)
+    /// 커플 연결(게스트)에서 시작한 연동이 끝남 → 성공 안내 없이 SCR-COUPLE-01로 돌아간다 (FR-AUTH-03 AC4, D-79)
+    case returnToCouple
 }
 
 @MainActor @Observable
