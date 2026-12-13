@@ -82,6 +82,25 @@ public protocol CoupleRepository: Sendable {
     func decideImport(_ importRecords: Bool) async throws(DataError)
     /// 처음 만난 날 (FR-COUPLE-04). 응답 `Space`를 내 정보에 합친다. `NOT_COUPLE`이면 앱을 초기화하고 그 오류를 던진다 (D-103)
     func updateStartDate(_ date: LocalDate) async throws(DataError)
+    /// 사람 색 (FR-CAL-04 AC2, D-100): 바뀐 것만 보낸다. 응답 `Space`를 내 정보에 합친다. `NOT_COUPLE`이면 초기화하고 그 오류를 던진다
+    func updateColors(_ change: ColorChange) async throws(DataError)
+    /// 연결 해제 (FR-COUPLE-05 AC1). 성공하거나 `NOT_COUPLE`(이미 해제됨)이면 앱을 초기화한다 (API 4.5의 1단계, D-103)
+    func unlink() async throws(DataError)
+}
+
+/// 바꿀 사람 색. nil이면 그 대상은 바꾸지 않는다 (API.md 3.2 `PATCH /space/colors`)
+public struct ColorChange: Equatable, Sendable {
+    public var me: String?
+    public var partner: String?
+    public var together: String?
+
+    public init(me: String? = nil, partner: String? = nil, together: String? = nil) {
+        self.me = me
+        self.partner = partner
+        self.together = together
+    }
+
+    public var isEmpty: Bool { me == nil && partner == nil && together == nil }
 }
 
 public extension Me {

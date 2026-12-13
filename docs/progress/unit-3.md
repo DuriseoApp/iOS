@@ -1,6 +1,6 @@
 # 단위 3: 커플
 
-> 브랜치: `feat/3-couple` (3-1), 3-2는 3-1 머지 뒤 새 브랜치 · PR: 3-1 #5 · 상태: 3-1 PR 완료, 3-2 대기
+> 브랜치: `feat/3-couple` (3-1), 3-2는 3-1 머지 뒤 새 브랜치 · PR: 3-1 #5(머지), 3-2 `feat/3-2-couple-menu` · 상태: 3-2 PR 완료
 > 기준: PRD v0.24 (Docs `780fa99`) 6.2 FR-COUPLE, 6.3 FR-CAL-04, 6.1 중 단위 2가 미룬 FR-AUTH-02 AC1·FR-AUTH-03 AC4·FR-AUTH-04 AC2·FR-AUTH-05 AC3, 6.7 FR-SET-01(커플 부분), D-31·D-42·D-48·D-67·D-70·D-76·D-79·D-84·D-93~D-103·D-116·D-124·D-125·D-191, Q-27 / SCREENS.md 288~380행(커플 연결), 421~530행(SCR-SET-01·03) / API.md 3.1·3.2, 4.4, 4.5, 5장
 > Android 단위 3(`../Android/docs/progress/archive/unit-3.md`)과 같은 범위다. 그때의 확인 필요 18건은 Docs v0.9 이후 모두 문서로 정해졌고 상태 이미지도 모두 있다(이미지 대기 없음).
 > 서버: Server 단위 2(커플)는 개발 서버에 배포돼 있다. 단위 테스트는 가짜 `URLProtocol`.
@@ -103,8 +103,14 @@ API: `GET /invite-codes/current`, `POST /invite-codes`, `POST /couple/join`, `PO
 | 회차 | Critical | Major | 비고 |
 | --- | --- | --- | --- |
 
+3-2에서 만든 것
+
+- 전체 메뉴 흐름은 `FeatureMain/MenuFlowView.swift`로 옮겼다 (기능 모듈끼리 서로 모르므로 계정·우리 색상·연결 정보·커플 연결 이동을 여기서 잇는다). `FeatureSettings`는 `MenuView`·`AccountView`·`ConnectionInfoView`·`ColorSettingsView`를 내놓는다.
+- `CoupleRepository.updateColors(ColorChange)`(바뀐 것만, 나는 내 userId·상대는 상대 userId), `unlink()`(성공·`NOT_COUPLE` 모두 `resetAfterUnlink`). 공간 쓰기 공통은 `CoupleRepositoryImpl.patchSpace`.
+- 공용 UI: `DuriseoAvatar`(나·너·둘), `DuriseoEmptyAvatar`(점선 원), `DuriseoColorDot`, `DuriseoDashedGap`, `DuriseoLogo.mark`. 수치는 `DuriseoBoard.Profile`·`Colors`.
+- 연결 정보 화면에 들어올 때 `GET /me`를 다시 읽는다(iOS는 해제 푸시가 없음).
+
 ## 남은 일
 
-- 3-2 (전체 메뉴 커플 부분, 우리 색상, 연결 해제).
 - 맥에서 확인(CI로 못 봄): 두 기기 연결(시뮬레이터 + 폰 또는 Android), 5초 확인, 붙여넣기 허용 창, 공유 창, 시트 닫기 막음, 앱을 껐다 켜면 시트 다시 뜸, 상대가 해제하면 앱으로 돌아올 때 SCR-COUPLE-01.
 - 화면 모양은 디자인 이미지와 아직 비교하지 않았다 (사용자가 나중에 한 번에). 연결 카드·패널 등의 일부 수치는 보드 값을 `DuriseoBoard.Couple`·`Sheet`에 모았다.

@@ -127,6 +127,14 @@ final class FakeCoupleRepository: CoupleRepository, @unchecked Sendable {
     func updateStartDate(_ date: LocalDate) async throws(DataError) {
         try record("startDate \(date.isoString)", key: "startDate")
     }
+
+    func updateColors(_ change: ColorChange) async throws(DataError) {
+        try record("colors \(change.me ?? "-") \(change.partner ?? "-") \(change.together ?? "-")", key: "colors")
+    }
+
+    func unlink() async throws(DataError) {
+        try record("unlink", key: "unlink")
+    }
 }
 
 final class FixedClock: AppClock, @unchecked Sendable {

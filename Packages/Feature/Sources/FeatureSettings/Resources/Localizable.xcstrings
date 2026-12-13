@@ -265,6 +265,486 @@
         }
       }
     },
+    "colors.done": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        }
+      }
+    },
+    "colors.duplicate": {
+      "comment": "FR-CAL-04 AC4",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 색을 쓰는 대상이 있어요. 캘린더에서 누구 일정인지 구분하기 어려울 수 있어요."
+          }
+        }
+      }
+    },
+    "colors.note.couple": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바꾼 색상은 두 사람 화면에 똑같이 적용돼요."
+          }
+        }
+      }
+    },
+    "colors.note.solo": {
+      "comment": "FR-CAL-04 AC5",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결하면 상대와 함께 색도 고를 수 있어요."
+          }
+        }
+      }
+    },
+    "colors.palette.title %@": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 색상 고르기"
+          }
+        }
+      }
+    },
+    "colors.preview": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html 29행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미리보기"
+          }
+        }
+      }
+    },
+    "colors.reset": {
+      "comment": "D-101",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 색으로 되돌리기"
+          }
+        }
+      }
+    },
+    "colors.sample.dentist": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html 152행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치과 예약"
+          }
+        }
+      }
+    },
+    "colors.sample.dinner": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html 153행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저녁 데이트"
+          }
+        }
+      }
+    },
+    "colors.sample.gifts": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html 155행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선물 리스트 정리"
+          }
+        }
+      }
+    },
+    "colors.sample.memo": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html 155행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모"
+          }
+        }
+      }
+    },
+    "colors.sample.pilates": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html (개인 공간)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "필라테스"
+          }
+        }
+      }
+    },
+    "colors.swatch.selected %@": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html 색 원 접근성",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, 선택됨"
+          }
+        }
+      }
+    },
+    "colors.target.me": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나"
+          }
+        }
+      }
+    },
+    "colors.target.partner": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대"
+          }
+        }
+      }
+    },
+    "colors.target.title": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바꿀 대상"
+          }
+        }
+      }
+    },
+    "colors.target.together": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께"
+          }
+        }
+      }
+    },
+    "colors.title": {
+      "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우리 색상"
+          }
+        }
+      }
+    },
+    "colors.weekday.0": {
+      "comment": "요일",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일"
+          }
+        }
+      }
+    },
+    "colors.weekday.1": {
+      "comment": "요일",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월"
+          }
+        }
+      }
+    },
+    "colors.weekday.2": {
+      "comment": "요일",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화"
+          }
+        }
+      }
+    },
+    "colors.weekday.3": {
+      "comment": "요일",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수"
+          }
+        }
+      }
+    },
+    "colors.weekday.4": {
+      "comment": "요일",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목"
+          }
+        }
+      }
+    },
+    "colors.weekday.5": {
+      "comment": "요일",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금"
+          }
+        }
+      }
+    },
+    "colors.weekday.6": {
+      "comment": "요일",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "토"
+          }
+        }
+      }
+    },
+    "connection.enterCode": {
+      "comment": "D-97",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "받은 초대코드 입력하기"
+          }
+        }
+      }
+    },
+    "connection.makeCode": {
+      "comment": "D-97",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초대코드 만들기"
+          }
+        }
+      }
+    },
+    "connection.makeCode.subtitle": {
+      "comment": "D-97",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드를 만들어 상대에게 보내요"
+          }
+        }
+      }
+    },
+    "connection.row.days": {
+      "comment": "SCREENS SCR-SET-01 연결 정보, 보드 ConnectionInfo.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께한 지"
+          }
+        }
+      }
+    },
+    "connection.row.linked": {
+      "comment": "D-94",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결한 날"
+          }
+        }
+      }
+    },
+    "connection.row.shared": {
+      "comment": "SCREENS SCR-SET-01 연결 정보, 보드 ConnectionInfo.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께 쓰는 것"
+          }
+        }
+      }
+    },
+    "connection.row.startDate": {
+      "comment": "SCREENS SCR-SET-01 연결 정보, 보드 ConnectionInfo.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 만난 날"
+          }
+        }
+      }
+    },
+    "connection.sharedValue": {
+      "comment": "SCREENS SCR-SET-01 연결 정보, 보드 ConnectionInfo.dc.html 75행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캘린더 · 메모"
+          }
+        }
+      }
+    },
+    "connection.solo.intro": {
+      "comment": "SCREENS SCR-SET-01 연결 정보, 보드 ConnectionInfo.dc.html 84행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대를 초대하면 캘린더와 메모를 함께 쓸 수 있어요.\n혼자 쓴 기록은 연결할 때 가져올지 고를 수 있어요."
+          }
+        }
+      }
+    },
+    "connection.status": {
+      "comment": "카드 접근성 SCREENS SCR-SET-01 연결 정보, 보드 ConnectionInfo.dc.html 32행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 상태"
+          }
+        }
+      }
+    },
+    "connection.title": {
+      "comment": "SCREENS SCR-SET-01 연결 정보, 보드 ConnectionInfo.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 정보"
+          }
+        }
+      }
+    },
+    "connection.unlink": {
+      "comment": "FR-COUPLE-05 AC1",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 해제"
+          }
+        }
+      }
+    },
+    "connection.unlink.dialog.body %@": {
+      "comment": "FR-COUPLE-05 AC1",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@님과 함께 쓴 캘린더와 메모가 두 사람 화면에서 모두 사라지고, 각자 처음부터 다시 시작해요. 30일 안에 둘이 다시 연결하면 그대로 복구돼요."
+          }
+        }
+      }
+    },
+    "connection.unlink.dialog.title": {
+      "comment": "FR-COUPLE-05 AC1",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결을 해제할까요?"
+          }
+        }
+      }
+    },
+    "connection.unlinkNote": {
+      "comment": "SCREENS SCR-SET-01 연결 정보, 보드 ConnectionInfo.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결을 해제하면 두 사람 모두 빈 화면에서 다시 시작해요. 함께 쓴 기록은 30일 동안 보관되고, 그 안에 둘이 다시 연결하면 그대로 돌아와요."
+          }
+        }
+      }
+    },
     "logout.dialog.body": {
       "comment": "FR-AUTH-05 로그아웃 확인 본문",
       "extractionState": "manual",
@@ -285,6 +765,174 @@
           "stringUnit": {
             "state": "translated",
             "value": "로그아웃할까요?"
+          }
+        }
+      }
+    },
+    "nav.back": {
+      "comment": "앱바 뒤로 가기 접근성",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤로 가기"
+          }
+        }
+      }
+    },
+    "profile.connectPartner": {
+      "comment": "FR-SET-01",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대와 연결하기"
+          }
+        }
+      }
+    },
+    "profile.dday %lld": {
+      "comment": "FR-ANNIV-01 AC3, D-116",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D+%lld"
+          }
+        }
+      }
+    },
+    "profile.dday.description %lld": {
+      "comment": "SCREENS SCR-SET-01 \"접근성 문구\" (Menu.dc.html 51행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께한 지 D+%lld"
+          }
+        }
+      }
+    },
+    "profile.editStartDate": {
+      "comment": "FR-COUPLE-04",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 만난 날 수정"
+          }
+        }
+      }
+    },
+    "profile.label.alone": {
+      "comment": "프로필 카드 접근성 SCREENS SCR-SET-01, 보드 Menu.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 프로필"
+          }
+        }
+      }
+    },
+    "profile.label.couple": {
+      "comment": "프로필 카드 접근성 SCREENS SCR-SET-01, 보드 Menu.dc.html 39행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우리 프로필"
+          }
+        }
+      }
+    },
+    "profile.letter.me": {
+      "comment": "design-system \"사람 호칭\" 아바타 글자",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나"
+          }
+        }
+      }
+    },
+    "profile.letter.partner": {
+      "comment": "design-system \"사람 호칭\" 아바타 글자",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "너"
+          }
+        }
+      }
+    },
+    "profile.letter.together": {
+      "comment": "design-system \"사람 호칭\" 함께 글자",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "둘"
+          }
+        }
+      }
+    },
+    "profile.partnerEmpty": {
+      "comment": "FR-SET-01",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 없음"
+          }
+        }
+      }
+    },
+    "profile.tag.me": {
+      "comment": "프로필 이름 아래 태그",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나"
+          }
+        }
+      }
+    },
+    "profile.tag.partner": {
+      "comment": "프로필 이름 아래 태그",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대"
+          }
+        }
+      }
+    },
+    "profile.togetherSince %@": {
+      "comment": "SCREENS SCR-SET-01 \"문구·형식\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@부터 함께하고 있어요"
           }
         }
       }
@@ -337,6 +985,66 @@
         }
       }
     },
+    "settings.colors": {
+      "comment": "SCREENS SCR-SET-01, 보드 Menu.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우리 색상"
+          }
+        }
+      }
+    },
+    "settings.colors.description": {
+      "comment": "색 점 묶음 접근성 SCREENS SCR-SET-01, 보드 Menu.dc.html 106행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 색상: 나, 상대, 함께"
+          }
+        }
+      }
+    },
+    "settings.connection": {
+      "comment": "SCREENS SCR-SET-01, 보드 Menu.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 정보"
+          }
+        }
+      }
+    },
+    "settings.connection.alone": {
+      "comment": "FR-SET-01 연결 정보 행 값",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "혼자 사용 중"
+          }
+        }
+      }
+    },
+    "settings.connection.connected": {
+      "comment": "FR-SET-01 연결 정보 행 값",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결됨"
+          }
+        }
+      }
+    },
     "settings.guestBanner.action": {
       "comment": "FR-AUTH-04 AC1 게스트 배너 버튼 (SCREENS SCR-SET-01, 보드 Menu.dc.html)",
       "extractionState": "manual",
@@ -369,6 +1077,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "게스트로 사용 중이에요"
+          }
+        }
+      }
+    },
+    "settings.section.deco": {
+      "comment": "SCREENS SCR-SET-01, 보드 Menu.dc.html 99행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꾸미기"
           }
         }
       }

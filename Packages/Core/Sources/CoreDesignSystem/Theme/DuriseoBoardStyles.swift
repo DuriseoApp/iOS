@@ -148,3 +148,86 @@ public extension DuriseoBoard {
         public static let navIcon: CGFloat = 20
     }
 }
+
+public extension DuriseoBoard {
+    /// design-system "프로필 카드·연결 상태 카드", `Menu.dc.html` 39~66행, `ConnectionInfo.dc.html` 32~68행
+    enum Profile {
+        public static let cardPadding = EdgeInsets(top: 22, leading: 16, bottom: 16, trailing: 16)
+        public static let cardSpacing: CGFloat = 18
+        public static let avatar: CGFloat = 72
+        public static let avatarFont: CGFloat = 24
+        public static let nameMaxWidth: CGFloat = 120
+        public static let middleMinWidth: CGFloat = 64
+        public static let middleTop: CGFloat = 22
+        public static let middleGap: CGFloat = 6
+        public static let mark = CGSize(width: 34, height: 22)
+        public static let tagDot: CGFloat = 8
+        public static let tagGap: CGFloat = 5
+        public static let colorDot: CGFloat = 14
+        public static let colorDotGap: CGFloat = 4
+        public static let colorDotsTrailing: CGFloat = 10
+        public static let plusIcon: CGFloat = 26
+        public static let dashedGap = CGSize(width: 48, height: 4)
+        /// 연결 상태 카드
+        public static let statusPadding = EdgeInsets(top: 24, leading: 16, bottom: 20, trailing: 16)
+        public static let statusAvatar: CGFloat = 56
+        public static let statusAvatarFont: CGFloat = 20
+        public static let statusMiddle: CGFloat = 72
+        public static let statusMark = CGSize(width: 40, height: 28)
+        public static let pillPadding = EdgeInsets(top: 4, leading: 12, bottom: 4, trailing: 12)
+        public static let pillCheck: CGFloat = 14
+        /// 연결 정보 화면의 [연결 해제] 높이 52·모서리 16, 혼자 사용 중 카드
+        public static let unlinkHeight: CGFloat = 52
+        public static let inviteCardMinHeight: CGFloat = 88
+        public static let inviteCardPadding = EdgeInsets(top: 18, leading: 20, bottom: 18, trailing: 20)
+        public static let inviteTile: CGFloat = 44
+        public static let enterRowMinHeight: CGFloat = 64
+    }
+
+    /// design-system "우리 색상", `ColorSettings.dc.html`
+    enum Colors {
+        public static let previewPadding: CGFloat = 16
+        public static let previewSpacing: CGFloat = 12
+        public static let previewAvatar: CGFloat = 28
+        public static let previewAvatarFont: CGFloat = 12
+        public static let previewAvatarOverlap: CGFloat = -6
+        public static let previewDot: CGFloat = 5
+        public static let previewDotGap: CGFloat = 3
+        public static let eventHeight: CGFloat = 40
+        public static let eventTimeWidth: CGFloat = 38
+        public static let eventSpacing: CGFloat = 6
+        /// 일정 대상 알약 안쪽 2·6·2·8 (155행)
+        public static let whoPadding = EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 8)
+        public static let targetHeight: CGFloat = 112
+        public static let soloTargetHeight: CGFloat = 64
+        public static let targetCircle: CGFloat = 36
+        public static let targetCircleFont: CGFloat = 14
+        public static let swatch: CGFloat = 44
+        public static let swatchRowGap: CGFloat = 14
+        public static let swatchCheck: CGFloat = 20
+        public static let ringInner: CGFloat = 3
+        public static let ringOuter: CGFloat = 2
+        public static let sectionSpacing: CGFloat = 22
+        public static let pagePadding = EdgeInsets(top: 4, leading: 20, bottom: 28, trailing: 20)
+    }
+}
+
+public extension DuriseoTextStyle {
+    /// 프로필 이름 16 / 700, 연결 상태 이름 15 / 700
+    static let profileName = DuriseoTextStyle(size: 16, lineHeight: 22, weight: 700, relativeTo: .body)
+    static let statusName = DuriseoTextStyle(size: 15, lineHeight: 22, weight: 700, relativeTo: .subheadline)
+    /// 태그 "나·상대" 12 / 600
+    static let tag = DuriseoTextStyle(size: 12, lineHeight: 16, weight: 600, relativeTo: .caption)
+    /// D+N 14 / 700
+    static let dday = DuriseoTextStyle(size: 14, lineHeight: 20, weight: 700, relativeTo: .callout)
+    /// 프로필 카드 버튼 14 / 600~700
+    static let smallButton = DuriseoTextStyle(size: 14, lineHeight: 20, weight: 600, relativeTo: .callout)
+    /// 연결 상태 알약 13 / 700
+    static let pill = DuriseoTextStyle(size: 13, lineHeight: 18, weight: 700, relativeTo: .footnote)
+    /// 혼자 사용 중 안내 14 / 1.6, 초대 카드 제목 17 / 700
+    static let soloIntro = DuriseoTextStyle(size: 14, lineHeight: 22.4, weight: 400, relativeTo: .callout)
+    static let inviteCardTitle = DuriseoTextStyle(size: 17, lineHeight: 24, weight: 700, relativeTo: .headline)
+    /// 미리보기 요일 11, 날짜 14
+    static let previewWeekday = DuriseoTextStyle(size: 11, lineHeight: 14, weight: 400, relativeTo: .caption2)
+    static let previewDay = DuriseoTextStyle(size: 14, lineHeight: 18, weight: 500, relativeTo: .callout)
+}

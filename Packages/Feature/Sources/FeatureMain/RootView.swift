@@ -75,7 +75,7 @@ public struct RootView: View {
             if old == .background, phase == .active { store.becameActive() }
         }
         .fullScreenCover(isPresented: $isMenuOpen) {
-            SettingsView(auth: dependencies.auth, me: dependencies.me, socialSignIn: dependencies.socialSignIn) { outcome in
+            MenuFlowView(dependencies: dependencies) { outcome in
                 isMenuOpen = false
                 switch outcome {
                 case .closed: break
@@ -83,6 +83,7 @@ public struct RootView: View {
                 case .signedOut: store.signedOut()
                 }
             }
+            .environment(\.personColors, store.personColors)
         }
         .task { store.launched() }
     }
