@@ -41,7 +41,7 @@ public struct DuriseoDialog: View {
                 .onTapGesture(perform: onCancel)
                 .accessibilityLabel(Text("nav.close", bundle: .module))
                 .accessibilityAddTraits(.isButton)
-                .accessibilityAction(perform: onCancel)
+                .accessibilityAction { onCancel() }
 
             VStack(alignment: .leading, spacing: DuriseoSpacing.space2) {
                 Text(content.title)
