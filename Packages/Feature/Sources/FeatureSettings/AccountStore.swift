@@ -51,6 +51,8 @@ public enum AccountEffect: Equatable, Sendable {
     case signedOut
     /// 그 계정으로 로그인함 → 그 계정의 현재 상태 (`isNewUser`면 커플 연결)
     case switchedAccount(isNewUser: Bool)
+    /// 커플 연결(게스트)에서 시작한 연동이 끝남 → 성공 안내 없이 SCR-COUPLE-01로 돌아간다 (FR-AUTH-03 AC4, D-79)
+    case returnToCouple
 }
 
 @MainActor @Observable
@@ -68,9 +70,13 @@ public final class AccountStore {
     /// `SOCIAL_TOKEN_INVALID`면 SDK에서 한 번만 다시 받는다 (SCREENS "POST /auth/switch 오류 처리")
     @ObservationIgnored private var isRetryingSwitch = false
 
-    public init(auth: any AuthRepository, me: any MeRepository) {
+    /// 커플 연결 화면(게스트)의 [로그인하고 연결하기]로 들어왔는지 (D-79, Android 결정 6)
+    private let fromCouple: Bool
+
+    public init(auth: any AuthRepository, me: any MeRepository, fromCouple: Bool = false) {
         self.auth = auth
         meRepository = me
+        self.fromCouple = fromCouple
         (effects, effectContinuation) = AsyncStream.makeStream()
     }
 
@@ -143,7 +149,11 @@ public final class AccountStore {
 
     private func link(provider: SocialProvider, token: String) {
         run({ (auth: any AuthRepository) async throws(DataError) in try await auth.link(provider: provider, token: token) }, onSuccess: { store in
-            store.state.justLinked = true
+            if store.fromCouple {
+                store.effectContinuation.yield(.returnToCouple)
+            } else {
+                store.state.justLinked = true
+            }
         }, onError: { store, error in
             if case .api(let api) = error, api.knownCode == .socialAlreadyUsed {
                 store.pendingSwitch = (provider, token)

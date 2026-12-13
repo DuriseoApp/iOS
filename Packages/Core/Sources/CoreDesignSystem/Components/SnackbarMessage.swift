@@ -41,3 +41,10 @@ private struct SnackbarAutoDismiss: ViewModifier {
         }
     }
 }
+
+/// 날짜 표기 "2026년 10월 12일" (연·월·일, 요일 없음, 앞자리 0 없음. SCREENS SCR-SET-01 "문구·형식")
+public enum DuriseoDateText {
+    public static func yearMonthDay(year: Int, month: Int, day: Int) -> String {
+        String(localized: "date.yearMonthDay \(String(year)) \(String(month)) \(String(day))", bundle: .module)
+    }
+}

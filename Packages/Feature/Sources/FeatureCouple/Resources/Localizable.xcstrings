@@ -1,0 +1,762 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "action.logout": {
+      "comment": "FR-AUTH-05 로그아웃 확인 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그아웃"
+          }
+        }
+      }
+    },
+    "connect.description": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html 33행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "둘 중 한 명이 초대코드를 만들고,\n다른 한 명이 입력하면 연결돼요."
+          }
+        }
+      }
+    },
+    "connect.enterCode": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초대코드 입력하기"
+          }
+        }
+      }
+    },
+    "connect.enterCode.subtitle": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html 59행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대에게 받은 코드를 입력해요"
+          }
+        }
+      }
+    },
+    "connect.guest.body": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html 80행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게스트는 상대와 연결할 수 없어요. Google이나 카카오로 로그인하면 지금까지 쓴 기록을 그대로 두고 연결할 수 있어요."
+          }
+        }
+      }
+    },
+    "connect.guest.login": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인하고 연결하기"
+          }
+        }
+      }
+    },
+    "connect.guest.solo": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "혼자 계속 쓰기"
+          }
+        }
+      }
+    },
+    "connect.guest.title": {
+      "comment": "FR-AUTH-04 AC2, SCREENS SCR-COUPLE-01, 보드 Connect.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결하려면 로그인이 필요해요"
+          }
+        }
+      }
+    },
+    "connect.makeCode": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초대코드 만들기"
+          }
+        }
+      }
+    },
+    "connect.makeCode.subtitle": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html 47행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드를 만들어 상대에게 보내요"
+          }
+        }
+      }
+    },
+    "connect.otherAccount": {
+      "comment": "FR-AUTH-05 AC3, SCREENS SCR-COUPLE-01, 보드 Connect.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 계정으로 로그인"
+          }
+        }
+      }
+    },
+    "connect.solo": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "혼자 시작하기"
+          }
+        }
+      }
+    },
+    "connect.solo.hint": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결은 나중에 메뉴 › 연결 정보에서 할 수 있어요"
+          }
+        }
+      }
+    },
+    "connect.title": {
+      "comment": "SCREENS SCR-COUPLE-01, 보드 Connect.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대방과 연결해 주세요"
+          }
+        }
+      }
+    },
+    "invite.create.check": {
+      "comment": "FR-COUPLE-02 AC5",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 확인하기"
+          }
+        }
+      }
+    },
+    "invite.create.code %@": {
+      "comment": "코드 칸 묶음 접근성 SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html 30행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초대코드 %@"
+          }
+        }
+      }
+    },
+    "invite.create.codeLoading": {
+      "comment": "코드를 받기 전 코드 칸 접근성",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초대코드"
+          }
+        }
+      }
+    },
+    "invite.create.copied": {
+      "comment": "D-102, SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html 96행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복사됨"
+          }
+        }
+      }
+    },
+    "invite.create.copy": {
+      "comment": "D-102",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 복사"
+          }
+        }
+      }
+    },
+    "invite.create.notYet": {
+      "comment": "FR-COUPLE-02 AC5",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 연결되지 않았어요"
+          }
+        }
+      }
+    },
+    "invite.create.panel": {
+      "comment": "접근성 SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html 29행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 초대코드"
+          }
+        }
+      }
+    },
+    "invite.create.reissue": {
+      "comment": "FR-COUPLE-01 AC3",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 새로 만들기"
+          }
+        }
+      }
+    },
+    "invite.create.reissueWait %lld": {
+      "comment": "FR-COUPLE-01 AC3",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld초 뒤에 다시 만들 수 있어요"
+          }
+        }
+      }
+    },
+    "invite.create.remaining %lld %lld": {
+      "comment": "SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10분 동안 유효 · %1$lld분 %2$lld초 남음"
+          }
+        }
+      }
+    },
+    "invite.create.renewed": {
+      "comment": "FR-COUPLE-01 AC5, SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간이 지나 새 코드를 만들었어요.\n새 코드를 다시 보내 주세요."
+          }
+        }
+      }
+    },
+    "invite.create.share": {
+      "comment": "D-102",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공유하기"
+          }
+        }
+      }
+    },
+    "invite.create.status": {
+      "comment": "대기 카드 접근성 SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html 53행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 상태"
+          }
+        }
+      }
+    },
+    "invite.create.subtitle": {
+      "comment": "SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html 27행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대가 이 코드를 입력하면 바로 연결돼요."
+          }
+        }
+      }
+    },
+    "invite.create.title": {
+      "comment": "SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초대코드를\n상대에게 보내주세요"
+          }
+        }
+      }
+    },
+    "invite.create.waiting.body": {
+      "comment": "SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결되면 자동으로 캘린더로 넘어가요"
+          }
+        }
+      }
+    },
+    "invite.create.waiting.title": {
+      "comment": "SCREENS SCR-COUPLE-02, 보드 InviteCreate.dc.html",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대방을 기다리는 중이에요"
+          }
+        }
+      }
+    },
+    "invite.enter.connect": {
+      "comment": "FR-COUPLE-02 AC1",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결하고 시작하기"
+          }
+        }
+      }
+    },
+    "invite.enter.error.expired": {
+      "comment": "SCREENS SCR-COUPLE-03, PRD FR-COUPLE-02 \"초대코드 오류 문구\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만료된 코드예요. 상대에게 새 코드를 받아 주세요."
+          }
+        }
+      }
+    },
+    "invite.enter.error.notFound": {
+      "comment": "SCREENS SCR-COUPLE-03, PRD FR-COUPLE-02 \"초대코드 오류 문구\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없는 코드예요. 코드를 다시 확인해 주세요."
+          }
+        }
+      }
+    },
+    "invite.enter.error.rateLimited %lld": {
+      "comment": "SCREENS SCR-COUPLE-03, PRD FR-COUPLE-02 \"초대코드 오류 문구\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드를 너무 많이 틀렸어요. %lld분 뒤에 다시 입력해 주세요."
+          }
+        }
+      }
+    },
+    "invite.enter.error.self": {
+      "comment": "SCREENS SCR-COUPLE-03, PRD FR-COUPLE-02 \"초대코드 오류 문구\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내가 만든 코드예요. 상대에게 받은 코드를 입력해 주세요."
+          }
+        }
+      }
+    },
+    "invite.enter.error.unavailable": {
+      "comment": "SCREENS SCR-COUPLE-03, PRD FR-COUPLE-02 \"초대코드 오류 문구\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용할 수 없는 코드예요. 상대에게 새 코드를 받아 주세요."
+          }
+        }
+      }
+    },
+    "invite.enter.error.used": {
+      "comment": "SCREENS SCR-COUPLE-03, PRD FR-COUPLE-02 \"초대코드 오류 문구\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 사용된 코드예요. 상대에게 새 코드를 받아 주세요."
+          }
+        }
+      }
+    },
+    "invite.enter.label": {
+      "comment": "코드 칸 라벨 (InviteEnter.dc.html 30행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초대코드"
+          }
+        }
+      }
+    },
+    "invite.enter.paste": {
+      "comment": "SCREENS SCR-COUPLE-03, PRD FR-COUPLE-02 \"초대코드 오류 문구\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "붙여넣기"
+          }
+        }
+      }
+    },
+    "invite.enter.subtitle": {
+      "comment": "SCREENS SCR-COUPLE-03, PRD FR-COUPLE-02 \"초대코드 오류 문구\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영문과 숫자 6자리예요."
+          }
+        }
+      }
+    },
+    "invite.enter.title": {
+      "comment": "SCREENS SCR-COUPLE-03, PRD FR-COUPLE-02 \"초대코드 오류 문구\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "받은 초대코드를\n입력해 주세요"
+          }
+        }
+      }
+    },
+    "linked.date.hint": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D-day와 기념일이 이 날을 1일로 계산돼요. 둘 중 누구든 나중에 바꿀 수 있어요."
+          }
+        }
+      }
+    },
+    "linked.date.label": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 만난 날"
+          }
+        }
+      }
+    },
+    "linked.date.later": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중에 하기"
+          }
+        }
+      }
+    },
+    "linked.date.placeholder": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜를 골라 주세요"
+          }
+        }
+      }
+    },
+    "linked.drop": {
+      "comment": "FR-COUPLE-03",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오지 않기"
+          }
+        }
+      }
+    },
+    "linked.drop.dialog.body %lld %lld %lld": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행 176행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오지 않으면 혼자 쓴 일정 %1$lld개, 기념일 %2$lld개, 메모 %3$lld개가 삭제되고 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "linked.drop.dialog.confirm": {
+      "comment": "FR-COUPLE-03 AC2",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제하고 시작"
+          }
+        }
+      }
+    },
+    "linked.drop.dialog.title": {
+      "comment": "FR-COUPLE-03 AC2",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "혼자 쓴 기록을 삭제할까요?"
+          }
+        }
+      }
+    },
+    "linked.drop.hint": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행 164행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "혼자 쓴 기록은 삭제돼요"
+          }
+        }
+      }
+    },
+    "linked.keep": {
+      "comment": "FR-COUPLE-03",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오기"
+          }
+        }
+      }
+    },
+    "linked.keep.hint": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행 163행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께 쓰는 캘린더와 메모로 옮겨요"
+          }
+        }
+      }
+    },
+    "linked.records.counts %lld %lld %lld": {
+      "comment": "D-93, SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행 160행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정 %1$lld개, 기념일 %2$lld개, 메모 %3$lld개가 있어요."
+          }
+        }
+      }
+    },
+    "linked.records.group": {
+      "comment": "선택 묶음 접근성 SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행 162행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "혼자 쓴 기록 가져오기"
+          }
+        }
+      }
+    },
+    "linked.records.label": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "혼자 쓴 기록"
+          }
+        }
+      }
+    },
+    "linked.records.note": {
+      "comment": "FR-COUPLE-03 AC3",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 기록만 정해요. 상대의 기록은 상대가 정해요."
+          }
+        }
+      }
+    },
+    "linked.start": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작하기"
+          }
+        }
+      }
+    },
+    "linked.title %@": {
+      "comment": "SCREENS SCR-COUPLE-04, 보드 Calendar.dc.html 140~176행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@님과 연결됐어요"
+          }
+        }
+      }
+    },
+    "logout.dialog.body": {
+      "comment": "FR-AUTH-05 로그아웃 확인",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 로그인하면 기록을 그대로 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "logout.dialog.title": {
+      "comment": "FR-AUTH-05 로그아웃 확인 (SCR-SET-01과 같음)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그아웃할까요?"
+          }
+        }
+      }
+    },
+    "nav.back": {
+      "comment": "앱바 뒤로 가기 접근성 (SCREENS 공통 \"접근성 문구\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤로 가기"
+          }
+        }
+      }
+    },
+    "nav.close": {
+      "comment": "닫기 버튼 접근성 (보드 Calendar.dc.html 142행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

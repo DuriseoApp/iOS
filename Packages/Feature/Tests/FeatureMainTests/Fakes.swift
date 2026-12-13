@@ -45,8 +45,20 @@ final class FakeAuthRepository: AuthRepository, @unchecked Sendable {
 
 final class FakeMeRepository: MeRepository, @unchecked Sendable {
     let calls = OSAllocatedUnfairLock(initialState: [String]())
+    private let changes = OSAllocatedUnfairLock(initialState: [AsyncStream<SpaceChange>.Continuation]())
+    private let sheets = OSAllocatedUnfairLock(initialState: [AsyncStream<Bool>.Continuation]())
+    private let mes = OSAllocatedUnfairLock(initialState: [AsyncStream<Me?>.Continuation]())
 
-    func observeMe() -> AsyncStream<Me?> { AsyncStream { $0.yield(nil) } }
+    func observeMe() -> AsyncStream<Me?> { AsyncStream { c in mes.withLock { $0.append(c) } } }
+    func currentMe() async -> Me? { nil }
     func refreshMe() async -> Bool { calls.withLock { $0.append("refresh") }; return true }
     func syncTimeZone(_ identifier: String) async { calls.withLock { $0.append("timeZone \(identifier)") } }
+    func spaceChanges() -> AsyncStream<SpaceChange> { AsyncStream { c in changes.withLock { $0.append(c) } } }
+    func linkedSheetNeeded() -> AsyncStream<Bool> { AsyncStream { c in sheets.withLock { $0.append(c) } } }
+    func acknowledgeSpace() async {}
+    func resetAfterUnlink() async {}
+
+    func emit(_ change: SpaceChange) { for c in changes.withLock({ $0 }) { c.yield(change) } }
+    func emitSheet(_ needed: Bool) { for c in sheets.withLock({ $0 }) { c.yield(needed) } }
+    func emitMe(_ me: Me?) { for c in mes.withLock({ $0 }) { c.yield(me) } }
 }

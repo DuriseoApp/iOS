@@ -10,12 +10,16 @@ public actor SessionManager: SessionEnding {
     private let tokenStorage: any TokenStorage
     private let database: DuriseoDatabase
     private let social: any SocialSessionClearing
+    private let acknowledged: AcknowledgedSpaceStore
+    private let generation: CacheGeneration
     private let events = EventBroadcaster<SessionEndReason>()
 
-    public init(tokenStorage: any TokenStorage, database: DuriseoDatabase, social: any SocialSessionClearing) {
+    public init(tokenStorage: any TokenStorage, database: DuriseoDatabase, social: any SocialSessionClearing, acknowledged: AcknowledgedSpaceStore, generation: CacheGeneration) {
         self.tokenStorage = tokenStorage
         self.database = database
         self.social = social
+        self.acknowledged = acknowledged
+        self.generation = generation
     }
 
     /// 서버가 세션을 끝냈다 (401 `SESSION_*`). 여러 요청이 동시에 받아도 정리와 알림은 한 번만 한다
@@ -28,12 +32,20 @@ public actor SessionManager: SessionEnding {
     /// 앱이 직접 끝낼 때 (로그아웃·탈퇴 성공, switch 전). 알림은 보내지 않는다 (화면이 이미 앎)
     public func clearLocalData() async {
         tokenStorage.clear()
+        await clearUserData()
+        await social.clearSocialSessions()
+    }
+
+    /// 로그인 정보(토큰·소셜 SDK·최근 로그인 수단)를 뺀 기기 데이터: GRDB 전체와 확인한 공간 ID (연결 해제 초기화, D-103).
+    /// 먼저 캐시 세대를 올려 지우기 전에 보낸 요청의 응답이 늦게 저장되지 않게 한다
+    public nonisolated func clearUserData() async {
+        generation.invalidate()
         do {
             try await database.clearAll()
         } catch {
             DuriseoLog.database.error("기기 데이터 정리 실패: \(error.localizedDescription, privacy: .public)")
         }
-        await social.clearSocialSessions()
+        acknowledged.set(nil)
     }
 
     public nonisolated func sessionEvents() -> AsyncStream<SessionEndReason> {
