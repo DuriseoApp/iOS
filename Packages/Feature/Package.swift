@@ -22,8 +22,8 @@ let package = Package(
         .package(path: "../Core"),
     ],
     targets: [
-        .target(name: "FeatureAuth", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
-        .testTarget(name: "FeatureAuthTests", dependencies: ["FeatureAuth"]),
+        .target(name: "FeatureAuth", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")], resources: [.process("Resources")]),
+        .testTarget(name: "FeatureAuthTests", dependencies: ["FeatureAuth", .product(name: "Domain", package: "Domain"), .product(name: "CoreDesignSystem", package: "Core")]),
         .target(name: "FeatureCalendar", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
         .testTarget(name: "FeatureCalendarTests", dependencies: ["FeatureCalendar"]),
         .target(name: "FeatureAnniversary", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), .product(name: "CoreAds", package: "Core")]),
@@ -34,11 +34,11 @@ let package = Package(
         .testTarget(name: "FeatureCoupleTests", dependencies: ["FeatureCouple"]),
         .target(name: "FeatureNotification", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
         .testTarget(name: "FeatureNotificationTests", dependencies: ["FeatureNotification"]),
-        .target(name: "FeatureSettings", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), .product(name: "CoreAds", package: "Core")]),
-        .testTarget(name: "FeatureSettingsTests", dependencies: ["FeatureSettings"]),
+        .target(name: "FeatureSettings", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), .product(name: "CoreAds", package: "Core")], resources: [.process("Resources")]),
+        .testTarget(name: "FeatureSettingsTests", dependencies: ["FeatureSettings", .product(name: "Domain", package: "Domain"), .product(name: "CoreDesignSystem", package: "Core")]),
         .target(name: "FeatureAppOps", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
         .testTarget(name: "FeatureAppOpsTests", dependencies: ["FeatureAppOps"]),
         .target(name: "FeatureMain", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), "FeatureAuth", "FeatureCalendar", "FeatureAnniversary", "FeatureMemo", "FeatureCouple", "FeatureNotification", "FeatureSettings", "FeatureAppOps"], resources: [.process("Resources")]),
-        .testTarget(name: "FeatureMainTests", dependencies: ["FeatureMain", .product(name: "CoreDesignSystem", package: "Core")]),
+        .testTarget(name: "FeatureMainTests", dependencies: ["FeatureMain", .product(name: "Domain", package: "Domain"), .product(name: "CoreDesignSystem", package: "Core")]),
     ]
 )

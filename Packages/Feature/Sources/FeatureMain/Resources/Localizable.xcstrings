@@ -1,6 +1,18 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "main.menuButton": {
+      "comment": "캘린더 앱바 전체 메뉴 버튼 접근성 라벨 (design-system \"아이콘\", Calendar.dc.html 45행). 단위 4 전까지 캘린더 탭 자리표시 위 임시 버튼 (단위 2 결정 8)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 메뉴"
+          }
+        }
+      }
+    },
     "tab.calendar": {
       "comment": "하단 탭 캘린더 (SCREENS 공통 \"하단 탭\", D-30)",
       "extractionState": "manual",

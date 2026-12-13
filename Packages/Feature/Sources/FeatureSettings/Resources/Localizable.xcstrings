@@ -1,0 +1,474 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "account.existingNote": {
+      "comment": "기존 계정 안내 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html 41행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 둘이서에 가입된 계정이면 그 계정으로 로그인할 수 있어요. 이때 게스트 기록은 옮겨지지 않고 삭제돼요."
+          }
+        }
+      }
+    },
+    "account.guestBanner.body": {
+      "comment": "게스트 안내 배너 본문 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html 33행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱을 지우거나 휴대폰을 바꾸면 일정과 메모를 다시 찾을 수 없어요. 로그인하면 지금까지의 기록이 계정으로 그대로 옮겨져요."
+          }
+        }
+      }
+    },
+    "account.guestBanner.title": {
+      "comment": "게스트 안내 배너 제목 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html 32행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게스트로 사용 중이에요"
+          }
+        }
+      }
+    },
+    "account.guestID.copy": {
+      "comment": "SCREENS SCR-SET-01 게스트 ID 길게 누르기의 접근성 동작 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복사"
+          }
+        }
+      }
+    },
+    "account.guestID.label": {
+      "comment": "정보 행 라벨 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html 45행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게스트 ID"
+          }
+        }
+      }
+    },
+    "account.joined.date %lld %lld %lld": {
+      "comment": "가입일 형식: 연·월·일, 요일 없음, 앞자리 0 없음 (SCREENS \"가입일 형식\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld년 %2$lld월 %3$lld일"
+          }
+        }
+      }
+    },
+    "account.joined.label": {
+      "comment": "정보 행 라벨 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html 66행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가입일"
+          }
+        }
+      }
+    },
+    "account.justLinked": {
+      "comment": "FR-AUTH-03 연동 성공 상태 문구 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html 53행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인했어요. 게스트 기록을 계정으로 옮겼어요."
+          }
+        }
+      }
+    },
+    "account.link.google": {
+      "comment": "FR-AUTH-03 연동 버튼 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google로 로그인"
+          }
+        }
+      }
+    },
+    "account.link.kakao": {
+      "comment": "FR-AUTH-03 연동 버튼 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카카오로 로그인"
+          }
+        }
+      }
+    },
+    "account.method.google": {
+      "comment": "로그인 방식 값",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google"
+          }
+        }
+      }
+    },
+    "account.method.kakao": {
+      "comment": "로그인 방식 값",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카카오"
+          }
+        }
+      }
+    },
+    "account.method.label": {
+      "comment": "정보 행 라벨 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html 65행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인 방식"
+          }
+        }
+      }
+    },
+    "account.section.login": {
+      "comment": "섹션 제목 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html 38행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인 연결"
+          }
+        }
+      }
+    },
+    "account.signedIn.google": {
+      "comment": "로그인 카드 제목 (회원)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google로 로그인 중"
+          }
+        }
+      }
+    },
+    "account.signedIn.kakao": {
+      "comment": "로그인 카드 제목 (회원)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카카오로 로그인 중"
+          }
+        }
+      }
+    },
+    "account.title": {
+      "comment": "앱바 제목 (SCREENS SCR-SET-01 계정, 보드 Account.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계정"
+          }
+        }
+      }
+    },
+    "account.withdraw": {
+      "comment": "FR-AUTH-06 탈퇴 버튼·다이얼로그 확인",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탈퇴하기"
+          }
+        }
+      }
+    },
+    "action.logout": {
+      "comment": "FR-AUTH-05 로그아웃 버튼·다이얼로그 확인",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그아웃"
+          }
+        }
+      }
+    },
+    "alreadyUsed.dialog.body": {
+      "comment": "FR-AUTH-03 AC2 이미 가입된 계정 ①",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 계정은 이미 둘이서에 가입돼 있어요. 그 계정으로 로그인하면 게스트로 쓴 기록은 옮겨지지 않아요."
+          }
+        }
+      }
+    },
+    "alreadyUsed.dialog.confirm": {
+      "comment": "FR-AUTH-03 AC2 이미 가입된 계정 ①",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그 계정으로 로그인"
+          }
+        }
+      }
+    },
+    "alreadyUsed.dialog.title": {
+      "comment": "FR-AUTH-03 AC2 이미 가입된 계정 ①",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 가입된 계정이에요"
+          }
+        }
+      }
+    },
+    "logout.dialog.body": {
+      "comment": "FR-AUTH-05 로그아웃 확인 본문",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 로그인하면 기록을 그대로 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "logout.dialog.title": {
+      "comment": "FR-AUTH-05 로그아웃 확인 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그아웃할까요?"
+          }
+        }
+      }
+    },
+    "settings.account": {
+      "comment": "계정 행 (SCREENS SCR-SET-01, 보드 Menu.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계정"
+          }
+        }
+      }
+    },
+    "settings.account.google": {
+      "comment": "FR-SET-01 계정 행 값 (회원)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google 로그인"
+          }
+        }
+      }
+    },
+    "settings.account.guest": {
+      "comment": "FR-SET-01 계정 행 값 (게스트)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게스트 · 로그인하기"
+          }
+        }
+      }
+    },
+    "settings.account.kakao": {
+      "comment": "FR-SET-01 계정 행 값 (회원)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카카오 로그인"
+          }
+        }
+      }
+    },
+    "settings.guestBanner.action": {
+      "comment": "FR-AUTH-04 AC1 게스트 배너 버튼 (SCREENS SCR-SET-01, 보드 Menu.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인해서 기록 지키기"
+          }
+        }
+      }
+    },
+    "settings.guestBanner.body": {
+      "comment": "FR-AUTH-04 AC1 게스트 배너 본문 (SCREENS SCR-SET-01, 보드 Menu.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱을 삭제하거나 기기를 바꾸면 데이터를 복구할 수 없어요."
+          }
+        }
+      }
+    },
+    "settings.guestBanner.title": {
+      "comment": "FR-AUTH-04 AC1 게스트 배너 제목 (SCREENS SCR-SET-01, 보드 Menu.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게스트로 사용 중이에요"
+          }
+        }
+      }
+    },
+    "settings.section.settings": {
+      "comment": "섹션 제목 (SCREENS SCR-SET-01, 보드 Menu.dc.html 115행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정"
+          }
+        }
+      }
+    },
+    "settings.title": {
+      "comment": "앱바 제목 (SCREENS SCR-SET-01, 보드 Menu.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 메뉴"
+          }
+        }
+      }
+    },
+    "switch.dialog.body": {
+      "comment": "FR-AUTH-03 AC3 이미 가입된 계정 ②",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게스트로 쓴 기록은 모두 삭제돼요. 삭제한 기록은 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "switch.dialog.confirm": {
+      "comment": "FR-AUTH-03 AC3 이미 가입된 계정 ②",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제하고 로그인"
+          }
+        }
+      }
+    },
+    "switch.dialog.title": {
+      "comment": "FR-AUTH-03 AC3 이미 가입된 계정 ②",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그 계정으로 로그인할까요?"
+          }
+        }
+      }
+    },
+    "withdraw.dialog.body.couple %@": {
+      "comment": "FR-AUTH-06 AC2 탈퇴 확인 본문 (커플 공간)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "먼저 %@님과의 연결이 해제되고, 내 계정이 삭제돼요. 탈퇴한 계정은 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "withdraw.dialog.body.personal": {
+      "comment": "FR-AUTH-06 탈퇴 확인 본문 (개인 공간)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 계정과 모든 일정, 기념일, 메모가 바로 삭제돼요. 탈퇴한 계정은 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "withdraw.dialog.title": {
+      "comment": "FR-AUTH-06 탈퇴 확인 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정말 탈퇴할까요?"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

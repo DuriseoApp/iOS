@@ -21,6 +21,18 @@ struct AppConfigTests {
         #expect(config.adsMode == .off)
     }
 
+    @Test("단위 2 결정 5 소셜 로그인 설정값을 읽는다")
+    func readsSocialKeys() {
+        let config = AppConfig(infoDictionary: [
+            "DuriseoGoogleClientID": "ios-client",
+            "DuriseoGoogleServerClientID": "web-client",
+            "DuriseoKakaoNativeAppKey": " kakao-key ",
+        ])
+        #expect(config.googleClientID == "ios-client")
+        #expect(config.googleServerClientID == "web-client")
+        #expect(config.kakaoNativeAppKey == "kakao-key")
+    }
+
     @Test("D-195 광고 모드는 test, none, real이다")
     func adsModes() {
         #expect(AdsMode(rawValue: "none") == .off)

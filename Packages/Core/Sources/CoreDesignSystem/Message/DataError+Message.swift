@@ -12,4 +12,13 @@ public extension DataError {
             String(localized: "error.common", bundle: .module)
         }
     }
+
+    /// 화면이 띄울 스낵바 문구. 세션이 끊긴 오류(`SESSION_REPLACED`·`SESSION_INVALID`)는 세션 종료 흐름이
+    /// 시작 화면으로 보내므로 nil이다 (단위 2 "API" 표, SCREENS SCR-SET-01 "로그아웃·탈퇴 실패")
+    var snackbarMessage: String? {
+        if case .api(let error) = self, error.knownCode == .sessionReplaced || error.knownCode == .sessionInvalid {
+            return nil
+        }
+        return message
+    }
 }

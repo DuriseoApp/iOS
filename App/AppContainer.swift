@@ -1,6 +1,7 @@
 import CoreCommon
 import DataLocal
 import DataRemote
+import DataRepository
 import Domain
 import FeatureMain
 import Foundation
@@ -13,27 +14,54 @@ final class AppContainer {
     let apiClient: APIClient
     let networkMonitor: PathNetworkMonitor
     let clock: SystemClock
-    /// 기기 저장소. 열지 못하면(디스크 문제) nil이고 오프라인 보기만 안 된다. 테이블은 기능 단위에서 생긴다
-    let database: DuriseoDatabase?
+    let database: DuriseoDatabase
+    let tokenStorage: KeychainTokenStorage
+    let session: SessionManager
+    let socialSignIn: LiveSocialSignIn
+    let auth: AuthRepositoryImpl
+    let me: MeRepositoryImpl
 
     init(bundle: Bundle = .main) {
         config = AppConfig(infoDictionary: bundle.infoDictionary ?? [:])
-        apiClient = APIClient(config: APIClientConfig(appConfig: config, logsFullTraffic: Self.isDebugBuild))
         networkMonitor = PathNetworkMonitor()
         clock = SystemClock()
-        do {
-            database = try DuriseoDatabase.onDisk()
-        } catch {
-            DuriseoLog.database.error("기기 저장소를 열지 못했어요: \(error.localizedDescription, privacy: .public)")
-            database = nil
-        }
+        database = Self.openDatabase()
         if config.apiHost.isEmpty {
             DuriseoLog.app.notice("서버 주소가 비어 있어요. Config/Secrets.xcconfig를 확인해 주세요 (docs/SETUP.md 2장)")
         }
+
+        // 토큰·세션 (단위 2 결정 1~4)
+        tokenStorage = KeychainTokenStorage()
+        session = SessionManager(tokenStorage: tokenStorage, database: database, social: LiveSocialSessionClearing(config: config))
+        let clientConfig = APIClientConfig(appConfig: config, logsFullTraffic: Self.isDebugBuild)
+        // 갱신은 토큰 없는 클라이언트로 보낸다 (인증 클라이언트로 보내면 401이 다시 갱신을 부른다)
+        let refreshAPI = AuthAPI(client: APIClient(config: clientConfig))
+        let refresher = TokenRefresher(tokenStorage: tokenStorage, sessionEnding: session) { (refreshToken: String) async throws(DataError) -> AuthTokens in
+            try await refreshAPI.refresh(refreshToken: refreshToken)
+        }
+        apiClient = APIClient(config: clientConfig, auth: AuthContext(tokenStorage: tokenStorage, refresher: refresher, sessionEnding: session))
+        let authAPI = AuthAPI(client: apiClient)
+
+        me = MeRepositoryImpl(remote: authAPI, store: MeStore(database: database))
+        auth = AuthRepositoryImpl(remote: authAPI, tokenStorage: tokenStorage, session: session, me: me, settings: DeviceSettings(), networkMonitor: networkMonitor)
+
+        socialSignIn = LiveSocialSignIn(config: config)
+        socialSignIn.configure()
     }
 
     var mainDependencies: MainDependencies {
-        MainDependencies(networkMonitor: networkMonitor, clock: clock)
+        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, socialSignIn: socialSignIn)
+    }
+
+    /// 앱 지원 폴더의 DB. 열지 못하면(디스크 문제) 메모리 DB로 돌고 오프라인 보기만 안 된다
+    private static func openDatabase() -> DuriseoDatabase {
+        do {
+            return try DuriseoDatabase.onDisk()
+        } catch {
+            DuriseoLog.database.error("기기 저장소를 열지 못했어요: \(error.localizedDescription, privacy: .public)")
+            // 메모리 DB는 마이그레이션만 하므로 실패하지 않는다
+            return try! DuriseoDatabase.inMemory()
+        }
     }
 
     /// Debug·NoAdsDebug(구성 종류 debug)만 true. 요청·응답 전체 로그를 남긴다 (NFR-SEC-01은 Release만 막는다)
