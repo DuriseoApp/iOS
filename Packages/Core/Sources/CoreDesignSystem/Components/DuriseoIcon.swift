@@ -20,6 +20,27 @@ public enum DuriseoIcon: String, Sendable {
     case check = "Check"
     /// 전체 메뉴 가로줄 3개 (`Calendar.dc.html` 앱바)
     case menu = "Menu"
+    /// 초대코드 만들기 (표 + 더하기, `Connect.dc.html` 41행)
+    case ticketPlus = "TicketPlus"
+    /// 초대코드 입력하기 (키보드, `Connect.dc.html` 53행)
+    case keyboard = "Keyboard"
+    /// 남은 시간 (시계, `InviteCreate.dc.html`)
+    case clock = "Clock"
+    /// 코드 복사
+    case copy = "Copy"
+    /// 공유하기
+    case share = "Share"
+    /// 붙여넣기 (`InviteEnter.dc.html`)
+    case paste = "Paste"
+    /// 달력 (처음 만난 날 칸, 하단 탭 달력과 같은 모양)
+    case calendar = "Calendar"
+    /// 연도·월 선택 열기 ⌄ / 닫기 ⌃ (선 2)
+    case chevronDown = "ChevronDown"
+    case chevronUp = "ChevronUp"
+    /// 이전 달·이전 연도 (선 2)
+    case chevronLeft = "ChevronLeft"
+    /// 오류 줄 (원 + 느낌표, 선 2)
+    case errorCircle = "ErrorCircle"
 
     public var image: Image {
         Image(rawValue, bundle: .module).renderingMode(.template)

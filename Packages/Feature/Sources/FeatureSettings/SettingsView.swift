@@ -14,7 +14,7 @@ public struct SettingsView: View {
     }
 
     @State private var menu: MenuStore
-    @State private var account: AccountStore?
+    @State private var isAccountOpen = false
     private let auth: any AuthRepository
     private let me: any MeRepository
     private let socialSignIn: any SocialSignIn
@@ -34,15 +34,13 @@ public struct SettingsView: View {
                 .toolbar(.hidden, for: .navigationBar)
                 .onAppear { menu.send(.appeared) }
                 .snackbarAutoDismiss(menu.state.snackbar) { menu.send(.snackbarDismissed) }
-                .navigationDestination(isPresented: Binding(get: { account != nil }, set: { if !$0 { account = nil } })) {
-                    if let account {
-                        AccountContainer(store: account, socialSignIn: socialSignIn) { effect in
-                            switch effect {
-                            case .back: self.account = nil
-                            case .signedOut: onFinish(.signedOut)
-                            case .switchedAccount(let isNewUser): onFinish(.switchedAccount(isNewUser: isNewUser))
-                            case .requestSocialToken: break
-                            }
+                .navigationDestination(isPresented: $isAccountOpen) {
+                    AccountView(auth: auth, me: me, socialSignIn: socialSignIn, fromCouple: false) { effect in
+                        switch effect {
+                        case .back: isAccountOpen = false
+                        case .signedOut: onFinish(.signedOut)
+                        case .switchedAccount(let isNewUser): onFinish(.switchedAccount(isNewUser: isNewUser))
+                        case .requestSocialToken, .returnToCouple: break
                         }
                     }
                 }
@@ -51,7 +49,7 @@ public struct SettingsView: View {
         .task {
             for await effect in menu.effects {
                 switch effect {
-                case .openAccount: account = AccountStore(auth: auth, me: me)
+                case .openAccount: isAccountOpen = true
                 case .close: onFinish(.closed)
                 case .signedOut: onFinish(.signedOut)
                 }
@@ -60,12 +58,19 @@ public struct SettingsView: View {
     }
 }
 
-private struct AccountContainer: View {
-    let store: AccountStore
-    let socialSignIn: any SocialSignIn
-    let onEffect: (AccountEffect) -> Void
+/// SCR-SET-01 계정 화면을 Store·소셜 SDK와 잇는다. 전체 메뉴와 커플 연결(게스트, D-79)이 같이 쓴다
+public struct AccountView: View {
+    @State private var store: AccountStore
+    private let socialSignIn: any SocialSignIn
+    private let onEffect: (AccountEffect) -> Void
 
-    var body: some View {
+    public init(auth: any AuthRepository, me: any MeRepository, socialSignIn: any SocialSignIn, fromCouple: Bool, onEffect: @escaping (AccountEffect) -> Void) {
+        _store = State(initialValue: AccountStore(auth: auth, me: me, fromCouple: fromCouple))
+        self.socialSignIn = socialSignIn
+        self.onEffect = onEffect
+    }
+
+    public var body: some View {
         AccountScreen(state: store.state, send: store.send)
             .toolbar(.hidden, for: .navigationBar)
             .task {

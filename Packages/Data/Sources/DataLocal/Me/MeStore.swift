@@ -17,6 +17,12 @@ public struct MeStore: Sendable {
         }
     }
 
+    public func clear() async throws {
+        try await database.writer.write { db in
+            try db.execute(sql: "DELETE FROM me")
+        }
+    }
+
     public func current() async throws -> Me? {
         try await database.writer.read { db in try Self.fetch(db) }
     }

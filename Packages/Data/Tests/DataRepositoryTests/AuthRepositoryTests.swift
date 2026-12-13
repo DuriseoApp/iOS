@@ -90,10 +90,12 @@ private struct Harness {
         let database = try DuriseoDatabase.inMemory()
         store = MeStore(database: database)
         settings = DeviceSettings(defaults: defaults)
-        session = SessionManager(tokenStorage: storage, database: database, social: social)
+        let acknowledged = AcknowledgedSpaceStore(defaults: defaults)
+        let generation = CacheGeneration()
+        session = SessionManager(tokenStorage: storage, database: database, social: social, acknowledged: acknowledged, generation: generation)
         repository = AuthRepositoryImpl(
             remote: remote, tokenStorage: storage, session: session,
-            me: MeRepositoryImpl(remote: remote, store: store), settings: settings,
+            me: MeRepositoryImpl(remote: remote, store: store, session: session, acknowledged: acknowledged, generation: generation), settings: settings,
             networkMonitor: Monitor(isOnlineNow: online), currentTimeZone: { deviceTimeZone }
         )
     }

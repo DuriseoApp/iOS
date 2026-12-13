@@ -218,4 +218,24 @@ struct AccountStoreTests {
         let text = AccountScreen.joinedDate(Date(timeIntervalSince1970: 1_792_218_600), timeZone: TimeZone(identifier: "Asia/Seoul")!)
         #expect(text == "2026년 10월 17일")
     }
+
+    @Test("FR-AUTH-03 AC4 D-79 커플 연결에서 시작한 연동이 끝나면 성공 안내 없이 돌아간다")
+    func linkFromCouple() async {
+        let auth = FakeAuthRepository(signedIn: true)
+        let store = AccountStore(auth: auth, me: FakeMeRepository(me: SampleMe.make(guest: true)), fromCouple: true)
+        store.send(.socialTokenReceived(.google, "g"))
+        await store.waitForTasks()
+        #expect(!store.state.justLinked)
+        #expect(await nextEffect(store.effects) == .returnToCouple)
+    }
+
+    @Test("FR-AUTH-03 AC4 커플 연결에서 시작한 연동이 실패하면 돌아가지 않는다")
+    func linkFromCoupleFails() async {
+        let auth = FakeAuthRepository(signedIn: true)
+        auth.fail(with: .offline)
+        let store = AccountStore(auth: auth, me: FakeMeRepository(me: SampleMe.make(guest: true)), fromCouple: true)
+        store.send(.socialTokenReceived(.google, "g"))
+        await store.waitForTasks()
+        #expect(store.state.snackbar?.text == "인터넷 연결이 필요해요")
+    }
 }

@@ -59,4 +59,9 @@ final class FakeMeRepository: MeRepository, @unchecked Sendable {
 
     func refreshMe() async -> Bool { value.withLock { $0.refreshes += 1; return $0.refreshOK } }
     func syncTimeZone(_ identifier: String) async {}
+    func currentMe() async -> Me? { value.withLock { $0.me } }
+    func spaceChanges() -> AsyncStream<SpaceChange> { AsyncStream { _ in } }
+    func linkedSheetNeeded() -> AsyncStream<Bool> { AsyncStream { $0.yield(false) } }
+    func acknowledgeSpace() async {}
+    func resetAfterUnlink() async {}
 }

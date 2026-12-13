@@ -25,6 +25,18 @@
         }
       }
     },
+    "date.yearMonthDay %@ %@ %@": {
+      "comment": "날짜 \"2026년 10월 12일\" (연·월·일, 앞자리 0 없음, SCREENS SCR-SET-01 \"문구·형식\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@년 %2$@월 %3$@일"
+          }
+        }
+      }
+    },
     "error.common": {
       "comment": "서버 오류·모르는 오류 코드 스낵바 (SCREENS 공통 \"공통 오류\")",
       "extractionState": "manual",
@@ -213,6 +225,270 @@
           "stringUnit": {
             "state": "translated",
             "value": "청록"
+          }
+        }
+      }
+    },
+    "startDate.day %@ %@": {
+      "comment": "날짜 칸 접근성 (보드 \"4월 7일\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@월 %2$@일"
+          }
+        }
+      }
+    },
+    "startDate.description": {
+      "comment": "시트 안내 (design-system \"처음 만난 날 선택 시트\", \"연도·월 선택\", 보드 StartDateSheet.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D-day와 기념일이 이 날을 1일로 계산돼요."
+          }
+        }
+      }
+    },
+    "startDate.month %@ %@": {
+      "comment": "월 제목 \"2026년 4월\" (숫자는 쉼표 없이 문자열로 넘김)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@년 %2$@월"
+          }
+        }
+      }
+    },
+    "startDate.monthChip %@": {
+      "comment": "월 칩",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@월"
+          }
+        }
+      }
+    },
+    "startDate.nextMonth": {
+      "comment": "접근성 (보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 달"
+          }
+        }
+      }
+    },
+    "startDate.nextYear": {
+      "comment": "접근성",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 연도"
+          }
+        }
+      }
+    },
+    "startDate.pickYearMonth %@": {
+      "comment": "월 제목 버튼 접근성 (design-system \"연도·월 선택\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연도와 월 고르기, %@"
+          }
+        }
+      }
+    },
+    "startDate.previousMonth": {
+      "comment": "접근성 (보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 달"
+          }
+        }
+      }
+    },
+    "startDate.previousYear": {
+      "comment": "접근성",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 연도"
+          }
+        }
+      }
+    },
+    "startDate.rangeNote": {
+      "comment": "범위 안내 (FR-COUPLE-04 AC3, design-system \"처음 만난 날 선택 시트\", \"연도·월 선택\", 보드 StartDateSheet.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 이후 날짜는 고를 수 없어요. 1950년 1월부터 고를 수 있어요."
+          }
+        }
+      }
+    },
+    "startDate.save": {
+      "comment": "저장 버튼 (design-system \"처음 만난 날 선택 시트\", \"연도·월 선택\", 보드 StartDateSheet.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        }
+      }
+    },
+    "startDate.selected %@": {
+      "comment": "선택된 날짜 접근성 (보드 \", 선택됨\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, 선택됨"
+          }
+        }
+      }
+    },
+    "startDate.title": {
+      "comment": "시트 제목 (design-system \"처음 만난 날 선택 시트\", \"연도·월 선택\", 보드 StartDateSheet.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 만난 날"
+          }
+        }
+      }
+    },
+    "startDate.year %@": {
+      "comment": "연도 줄",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@년"
+          }
+        }
+      }
+    },
+    "startDate.yearMonthGroup": {
+      "comment": "연도·월 묶음 접근성",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연도와 월 고르기"
+          }
+        }
+      }
+    },
+    "weekday.fri": {
+      "comment": "요일 머리",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금"
+          }
+        }
+      }
+    },
+    "weekday.mon": {
+      "comment": "요일 머리",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월"
+          }
+        }
+      }
+    },
+    "weekday.sat": {
+      "comment": "요일 머리",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "토"
+          }
+        }
+      }
+    },
+    "weekday.sun": {
+      "comment": "요일 머리",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일"
+          }
+        }
+      }
+    },
+    "weekday.thu": {
+      "comment": "요일 머리",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목"
+          }
+        }
+      }
+    },
+    "weekday.tue": {
+      "comment": "요일 머리",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화"
+          }
+        }
+      }
+    },
+    "weekday.wed": {
+      "comment": "요일 머리",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수"
           }
         }
       }

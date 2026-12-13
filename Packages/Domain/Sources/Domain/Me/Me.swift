@@ -104,9 +104,22 @@ public struct ImportCounts: Codable, Equatable, Sendable {
 public protocol MeRepository: Sendable {
     /// 기기에 저장된 내 정보. 없으면 nil
     func observeMe() -> AsyncStream<Me?>
-    /// `GET /me`를 기기 저장소에 넣는다. 사용자 동작이 아니라 실패는 조용히 넘기고 false를 돌려준다
+    /// 지금 기기에 저장된 내 정보 (한 번 읽기)
+    func currentMe() async -> Me?
+    /// `GET /me`를 기기 저장소에 넣는다. 저장하기 **전에** 해제를 살핀다 (API.md 4.5의 6단계):
+    /// 해제면 로그인 정보를 뺀 기기 데이터를 지우고 `spaceChanges()`에 `.unlinked`를 낸다.
+    /// 사용자 동작이 아니라 실패는 조용히 넘기고 false를 돌려준다
     @discardableResult
     func refreshMe() async -> Bool
     /// 기기 시간대가 `Me.timeZone`과 다르면 `PATCH /me {timeZone}` (NFR-TIME-01). 실패는 조용히
     func syncTimeZone(_ identifier: String) async
+    /// 해제를 알았을 때 (구독자마다 따로 받는다)
+    func spaceChanges() -> AsyncStream<SpaceChange>
+    /// 연결 완료 시트(SCR-COUPLE-04)를 띄워야 하는지 (API.md 4.4의 8·10단계, D-98):
+    /// 공간이 커플이고 가져오기 대기가 있거나, 확인한 공간 ID가 있는데 그 공간과 다르면 true
+    func linkedSheetNeeded() -> AsyncStream<Bool>
+    /// 시트를 닫거나 [시작하기]를 마쳤다: 지금 공간 ID를 확인한 공간 ID로 저장한다 (4.4의 8단계 저장 시점 2)
+    func acknowledgeSpace() async
+    /// 연결 해제를 알았을 때의 앱 초기화 (D-103): 토큰·소셜 SDK는 두고 기기 데이터를 지운 뒤 `GET /me`, 그리고 `.unlinked`
+    func resetAfterUnlink() async
 }

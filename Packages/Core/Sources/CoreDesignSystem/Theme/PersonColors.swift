@@ -43,3 +43,21 @@ public extension EnvironmentValues {
 public func onPersonColor(_ background: TokenColor) -> Color {
     background.relativeLuminance > 0.2 ? DuriseoColor.ink900 : DuriseoColor.onBrand
 }
+
+public extension PersonColors {
+    /// 서버 팔레트 키로 만든다 (FR-CAL-04 AC1). 모르는 키나 없는 값은 그 대상의 기본 사람 색으로 그린다 (API.md 3.2 "앱 동작")
+    init(myKey: String?, partnerKey: String?, togetherKey: String?) {
+        self.init(
+            me: PickPalette.token(for: myKey) ?? TokenColors.personMe,
+            partner: PickPalette.token(for: partnerKey) ?? TokenColors.personPartner,
+            together: PickPalette.token(for: togetherKey) ?? TokenColors.personTogether
+        )
+    }
+}
+
+public extension PickPalette {
+    static func token(for key: String?) -> TokenColor? {
+        guard let key else { return nil }
+        return colors.first { $0.key == key }?.token
+    }
+}

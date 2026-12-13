@@ -20,6 +20,7 @@ final class AppContainer {
     let socialSignIn: LiveSocialSignIn
     let auth: AuthRepositoryImpl
     let me: MeRepositoryImpl
+    let couple: CoupleRepositoryImpl
 
     init(bundle: Bundle = .main) {
         config = AppConfig(infoDictionary: bundle.infoDictionary ?? [:])
@@ -32,7 +33,9 @@ final class AppContainer {
 
         // 토큰·세션 (단위 2 결정 1~4)
         tokenStorage = KeychainTokenStorage()
-        session = SessionManager(tokenStorage: tokenStorage, database: database, social: LiveSocialSessionClearing(config: config))
+        let acknowledged = AcknowledgedSpaceStore()
+        let generation = CacheGeneration()
+        session = SessionManager(tokenStorage: tokenStorage, database: database, social: LiveSocialSessionClearing(config: config), acknowledged: acknowledged, generation: generation)
         let clientConfig = APIClientConfig(appConfig: config, logsFullTraffic: Self.isDebugBuild)
         // 갱신은 토큰 없는 클라이언트로 보낸다 (인증 클라이언트로 보내면 401이 다시 갱신을 부른다)
         let refreshAPI = AuthAPI(client: APIClient(config: clientConfig))
@@ -42,15 +45,16 @@ final class AppContainer {
         apiClient = APIClient(config: clientConfig, auth: AuthContext(tokenStorage: tokenStorage, refresher: refresher, sessionEnding: session))
         let authAPI = AuthAPI(client: apiClient)
 
-        me = MeRepositoryImpl(remote: authAPI, store: MeStore(database: database))
+        me = MeRepositoryImpl(remote: authAPI, store: MeStore(database: database), session: session, acknowledged: acknowledged, generation: generation)
         auth = AuthRepositoryImpl(remote: authAPI, tokenStorage: tokenStorage, session: session, me: me, settings: DeviceSettings(), networkMonitor: networkMonitor)
+        couple = CoupleRepositoryImpl(remote: CoupleAPI(client: apiClient), me: me, generation: generation, networkMonitor: networkMonitor)
 
         socialSignIn = LiveSocialSignIn(config: config)
         socialSignIn.configure()
     }
 
     var mainDependencies: MainDependencies {
-        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, socialSignIn: socialSignIn)
+        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, couple: couple, socialSignIn: socialSignIn)
     }
 
     /// 앱 지원 폴더의 DB. 열지 못하면(디스크 문제) 메모리 DB로 돌고 오프라인 보기만 안 된다
