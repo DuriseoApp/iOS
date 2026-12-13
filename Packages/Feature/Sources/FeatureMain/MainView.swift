@@ -10,7 +10,7 @@ struct MainView: View {
 
     @State private var selected = MainTab.initial
     /// 전체 메뉴 열기 (단위 2 결정 8: 캘린더 앱바는 단위 4라 임시 버튼)
-    var openMenu: () -> Void = {}
+    private let openMenu: () -> Void
 
     var body: some View {
         ZStack {

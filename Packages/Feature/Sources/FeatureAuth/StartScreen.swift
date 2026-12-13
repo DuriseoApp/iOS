@@ -139,7 +139,7 @@ public struct StartScreen: View {
     private func link(_ key: String.LocalizationValue, url: URL) -> AttributedString {
         var part = AttributedString(String(localized: key, bundle: .module))
         part.link = url
-        part.foregroundColor = DuriseoColor.ink600
+        part.swiftUI.foregroundColor = DuriseoColor.ink600
         return part
     }
 

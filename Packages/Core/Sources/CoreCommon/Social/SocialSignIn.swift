@@ -110,7 +110,7 @@ public final class LiveSocialSignIn: SocialSignIn {
             if withTalk {
                 UserApi.shared.loginWithKakaoTalk(completion: completion)
             } else {
-                UserApi.shared.loginWithKakaoAccount(completion: completion)
+                UserApi.shared.loginWithKakaoAccount(loginHint: nil, completion: completion)
             }
         }
     }
