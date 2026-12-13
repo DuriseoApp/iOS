@@ -1,6 +1,6 @@
 # 단위 3: 커플
 
-> 브랜치: `feat/3-couple` (3-1), 3-2는 3-1 머지 뒤 새 브랜치 · PR: (draft 후 링크) · 상태: 범위 확인 중
+> 브랜치: `feat/3-couple` (3-1), 3-2는 3-1 머지 뒤 새 브랜치 · PR: 3-1 #5 · 상태: 3-1 PR 완료, 3-2 대기
 > 기준: PRD v0.24 (Docs `780fa99`) 6.2 FR-COUPLE, 6.3 FR-CAL-04, 6.1 중 단위 2가 미룬 FR-AUTH-02 AC1·FR-AUTH-03 AC4·FR-AUTH-04 AC2·FR-AUTH-05 AC3, 6.7 FR-SET-01(커플 부분), D-31·D-42·D-48·D-67·D-70·D-76·D-79·D-84·D-93~D-103·D-116·D-124·D-125·D-191, Q-27 / SCREENS.md 288~380행(커플 연결), 421~530행(SCR-SET-01·03) / API.md 3.1·3.2, 4.4, 4.5, 5장
 > Android 단위 3(`../Android/docs/progress/archive/unit-3.md`)과 같은 범위다. 그때의 확인 필요 18건은 Docs v0.9 이후 모두 문서로 정해졌고 상태 이미지도 모두 있다(이미지 대기 없음).
 > 서버: Server 단위 2(커플)는 개발 서버에 배포돼 있다. 단위 테스트는 가짜 `URLProtocol`.
@@ -89,7 +89,14 @@ API: `GET /invite-codes/current`, `POST /invite-codes`, `POST /couple/join`, `PO
 
 ## 다음 단계용 메모
 
--
+3-1에서 만든 것 (3-2가 이어 쓴다)
+
+- 공간 감지: `DataRepository/Auth/MeRepositoryImpl.swift`의 `saveLocked`(해제 감지 → 저장 → 확인한 공간 ID), `resetAfterUnlink`, `linkedSheetNeeded`. 쓰기 응답 `Space`는 `apply(_:requestedGeneration:)`로 합친다. 모든 저장은 `AsyncLock` 아래, 요청 전 `CacheGeneration`을 적어 둔다.
+- 확인한 공간 ID: `DataLocal/Me/AcknowledgedSpaceStore.swift`(UserDefaults). `SessionManager.clearUserData()`가 GRDB와 이 값을 지운다(토큰·소셜·최근 수단은 남김).
+- `CoupleRepository`(Domain) / `CoupleRepositoryImpl`·`CoupleAPI`: 3-2에서 `updateColors`, `unlink`(`DELETE /couple`, `NOT_COUPLE`도 성공으로 보고 `resetAfterUnlink`)를 더한다. `updateStartDate`는 이미 있다(전체 메뉴 [처음 만난 날 수정]이 그대로 씀).
+- 공용 UI: `StartDatePickerSheet`(연도·월 선택 포함, `onSave`가 저장 방식을 정함), `DuriseoBottomSheet`, `DuriseoPrimaryButtonStyle`, `DuriseoCodeBoxes`, `DuriseoCoupleMarks`, `DuriseoDateText.yearMonthDay`, `PersonColors(myKey:partnerKey:togetherKey:)`. D+N은 `StartDateRules.daysTogether`.
+- 화면 흐름: `FeatureMain/RootView.swift`의 `CoupleFlowView`(SCR-COUPLE-01 → 02·03, 게스트는 `AccountView(fromCouple: true)`). 3-2의 전체 메뉴 [상대와 연결하기]·연결 정보는 이것을 `showsBack: true`로 `SettingsView` 안에서 띄우면 된다 (`Outcome.back`).
+- 루트 분기: `RootStore.Route`에 `.coupleConnect`. `spaceChanges`의 `.unlinked`면 `routeID`를 새로 만들어 SCR-COUPLE-01 하나로.
 
 ## 리뷰 기록
 
@@ -98,4 +105,6 @@ API: `GET /invite-codes/current`, `POST /invite-codes`, `POST /couple/join`, `PO
 
 ## 남은 일
 
--
+- 3-2 (전체 메뉴 커플 부분, 우리 색상, 연결 해제).
+- 맥에서 확인(CI로 못 봄): 두 기기 연결(시뮬레이터 + 폰 또는 Android), 5초 확인, 붙여넣기 허용 창, 공유 창, 시트 닫기 막음, 앱을 껐다 켜면 시트 다시 뜸, 상대가 해제하면 앱으로 돌아올 때 SCR-COUPLE-01.
+- 화면 모양은 디자인 이미지와 아직 비교하지 않았다 (사용자가 나중에 한 번에). 연결 카드·패널 등의 일부 수치는 보드 값을 `DuriseoBoard.Couple`·`Sheet`에 모았다.

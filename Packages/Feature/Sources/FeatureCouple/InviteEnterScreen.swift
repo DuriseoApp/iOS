@@ -66,7 +66,6 @@ public struct InviteEnterScreen: View {
             .keyboardType(.asciiCapable)
             .textInputAutocapitalization(.characters)
             .autocorrectionDisabled()
-            .textContentType(.oneTimeCode)
             .foregroundStyle(.clear)
             .tint(.clear)
             .accessibilityLabel(Text("invite.enter.label", bundle: .module))
