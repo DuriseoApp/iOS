@@ -13,13 +13,20 @@ public struct StartScreen: View {
     }
 
     public var body: some View {
-        VStack(spacing: 0) {
-            topGroup
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            loginGroup
+        // 작은 화면(높이 667 등)에서는 스크롤된다. 큰 화면에서는 로그인 묶음이 아래에 붙는다 (design-system "시작 화면")
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 0) {
+                    topGroup
+                        .frame(maxWidth: .infinity, alignment: .topLeading)
+                    Spacer(minLength: DuriseoBoard.Start.groupSpacing)
+                    loginGroup
+                }
+                .padding(EdgeInsets(top: DuriseoBoard.Start.topPadding, leading: DuriseoSpacing.space6, bottom: DuriseoSpacing.space8, trailing: DuriseoSpacing.space6))
+                .frame(minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .padding(EdgeInsets(top: DuriseoBoard.Start.topPadding, leading: DuriseoSpacing.space6, bottom: DuriseoSpacing.space8, trailing: DuriseoSpacing.space6))
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(DuriseoColor.surface0.ignoresSafeArea())
         .duriseoOverlays(
             dialog: otherMethodDialog,

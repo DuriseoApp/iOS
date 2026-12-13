@@ -39,7 +39,7 @@ private final class FakeRemote: AuthRemote, @unchecked Sendable {
     init() {}
 
     var calls: [String] { lock.withLock { $0.calls } }
-    func set(_ change: (inout State) -> Void) { lock.withLock { change(&$0) } }
+    func set(_ change: @Sendable (inout State) -> Void) { lock.withLock { change(&$0) } }
     private func record(_ call: String) -> State { lock.withLock { $0.calls.append(call); return $0 } }
 
     func guest() async throws(DataError) -> AuthTokens { record("guest").issued }

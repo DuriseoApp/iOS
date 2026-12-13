@@ -172,7 +172,8 @@ public struct AccountScreen: View {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
-        return String(localized: "account.joined.date \(parts.year ?? 0) \(parts.month ?? 0) \(parts.day ?? 0)", bundle: .module)
+        let year = String(parts.year ?? 0), month = String(parts.month ?? 0), day = String(parts.day ?? 0)
+        return String(localized: "account.joined.date \(year) \(month) \(day)", bundle: .module)
     }
 
     /// 탈퇴 확인 (FR-AUTH-06 AC2): 커플 공간이면 상대 이름

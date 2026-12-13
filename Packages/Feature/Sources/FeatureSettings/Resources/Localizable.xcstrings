@@ -61,14 +61,14 @@
         }
       }
     },
-    "account.joined.date %lld %lld %lld": {
-      "comment": "가입일 형식: 연·월·일, 요일 없음, 앞자리 0 없음 (SCREENS \"가입일 형식\")",
+    "account.joined.date %@ %@ %@": {
+      "comment": "가입일 형식: 연·월·일, 요일 없음, 앞자리 0 없음 (SCREENS \"가입일 형식\"). 숫자 서식(천 단위 쉼표)을 피하려고 문자열로 넘긴다",
       "extractionState": "manual",
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld년 %2$lld월 %3$lld일"
+            "value": "%1$@년 %2$@월 %3$@일"
           }
         }
       }
