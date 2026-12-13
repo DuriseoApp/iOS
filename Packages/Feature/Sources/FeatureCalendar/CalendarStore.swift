@@ -1,0 +1,258 @@
+import CoreDesignSystem
+import Domain
+import Foundation
+import Observation
+
+/// SCR-CAL-01 캘린더 홈 상태 (FR-CAL-01, 단위 4-1)
+public struct CalendarState: Equatable, Sendable {
+    public var me: Me?
+    /// 기기 시간대의 오늘 (FR-CAL-01 AC1, NFR-TIME-01)
+    public var today: LocalDate
+    public var month: CalendarMonth
+    public var selected: LocalDate
+    /// 달력 크게 보기 (D-163)
+    public var isExpanded = false
+    /// 기기에 저장된 그 달 근처의 일정 (앞뒤 하루 여유)
+    public var events: [Event] = []
+    public var timeZone: TimeZone
+    public var isMonthPickerOpen = false
+    public var isStartDatePickerOpen = false
+    /// 처음 만난 날 저장 중 (요청 중 덮개)
+    public var isLoading = false
+    public var snackbar: SnackbarMessage?
+
+    public init(today: LocalDate, timeZone: TimeZone) {
+        self.today = today
+        self.timeZone = timeZone
+        month = CalendarMonth.containing(today).clamped()
+        selected = today
+    }
+
+    public var isCouple: Bool { me?.space.type == .couple }
+
+    /// 함께한 지 D+N (최소 1, D-116). 커플이 아니거나 처음 만난 날이 없으면 nil
+    public var daysTogether: Int? {
+        guard isCouple, let start = me?.space.startDate else { return nil }
+        return StartDateRules.daysTogether(since: start, today: today)
+    }
+
+    /// 커플인데 처음 만난 날이 없다: 앱바에 "처음 만난 날 입력하기 ›" (FR-COUPLE-04 AC2)
+    public var showsStartDatePrompt: Bool { isCouple && me?.space.startDate == nil }
+
+    public var canGoPrevious: Bool { month.previous != nil }
+    public var canGoNext: Bool { month.next != nil }
+
+    /// 보이는 달의 날짜별 일정 (기기 시간대, 정렬은 D-119). 이웃 달 칸에는 표시가 없다
+    public var eventsByDay: [LocalDate: [Event]] {
+        EventRules.eventsByDay(events, in: month.firstDay...month.lastDay, timeZone: timeZone)
+    }
+
+    public var selectedEvents: [Event] {
+        eventsByDay[selected] ?? []
+    }
+
+    /// 일정의 대상 (보는 사람 기준)
+    public func target(of event: Event) -> EventTarget {
+        EventRules.target(of: event, myId: me?.id ?? "")
+    }
+
+    /// 날짜 칸의 사람 색 점: 서로 다른 색 최대 3개 (D-118). 기념일 고리는 단위 5에서 더한다
+    public func dotTargets(for events: [Event]) -> [EventTarget] {
+        let space = me?.space
+        return EventRules.dotTargets(events, myId: me?.id ?? "", limit: 3) { target -> String in
+            switch target {
+            case .me: space?.myColor ?? "me"
+            case .partner: space?.partner?.color ?? "partner"
+            case .together: space?.togetherColor ?? "together"
+            }
+        }
+    }
+}
+
+public enum CalendarIntent: Sendable {
+    /// 화면에 들어왔다 (탭 선택, 전체 메뉴를 닫음 포함): 오늘을 다시 정하고 보이는 달을 다시 불러온다 (FR-CAL-01 AC7)
+    case appeared
+    /// 앱으로 돌아왔다: 보이는 달을 다시 불러온다 (Q-27 기본값)
+    case becameActive
+    case selectDay(LocalDate)
+    case previousMonth
+    case nextMonth
+    /// 월 제목: "연도와 월" 시트 (D-167)
+    case tapMonthTitle
+    case monthPicked(CalendarMonth)
+    case dismissMonthPicker
+    case setExpanded(Bool)
+    case tapStartDatePrompt
+    case startDateSaved(LocalDate)
+    case dismissStartDate
+    case tapMenu
+    /// 알림 버튼: SCR-NOTI-01은 단위 7 (사용자 결정 4: 지금은 동작 없음)
+    case tapNotifications
+    /// "함께한 지 D+N ›"·"기념일 ›": SCR-ANNIV-01은 단위 5
+    case tapAnniversaries
+    /// FAB·"이 날에 추가하기": SCR-CAL-03은 4-2
+    case tapAdd
+    /// 일정 카드: SCR-CAL-02는 4-2
+    case tapEvent(String)
+    case snackbarDismissed
+}
+
+public enum CalendarEffect: Equatable, Sendable {
+    case openMenu
+}
+
+@MainActor @Observable
+public final class CalendarStore {
+    public private(set) var state: CalendarState
+    public let effects: AsyncStream<CalendarEffect>
+
+    private let meRepository: any MeRepository
+    private let events: any EventRepository
+    private let couple: any CoupleRepository
+    private let clock: any AppClock
+    private let timeZone: @Sendable () -> TimeZone
+    private let effectContinuation: AsyncStream<CalendarEffect>.Continuation
+    @ObservationIgnored private var tasks: [Task<Void, Never>] = []
+    @ObservationIgnored private var meTask: Task<Void, Never>?
+    @ObservationIgnored private var monthTask: Task<Void, Never>?
+
+    public init(me: any MeRepository, events: any EventRepository, couple: any CoupleRepository, clock: any AppClock, timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
+        meRepository = me
+        self.events = events
+        self.couple = couple
+        self.clock = clock
+        self.timeZone = timeZone
+        let zone = timeZone()
+        state = CalendarState(today: LocalDate.on(clock.now, in: zone), timeZone: zone)
+        (effects, effectContinuation) = AsyncStream.makeStream()
+    }
+
+    deinit {
+        tasks.forEach { $0.cancel() }
+        meTask?.cancel()
+        monthTask?.cancel()
+        effectContinuation.finish()
+    }
+
+    public func send(_ intent: CalendarIntent) {
+        switch intent {
+        case .appeared:
+            updateToday()
+            startObservingMe()
+            if monthTask == nil { observeMonth() }
+            refreshMonth()
+        case .becameActive:
+            updateToday()
+            refreshMonth()
+        case .selectDay(let day):
+            guard CalendarMonth.containing(day) == state.month else { return }
+            state.selected = day
+        case .previousMonth:
+            if let month = state.month.previous { move(to: month) }
+        case .nextMonth:
+            if let month = state.month.next { move(to: month) }
+        case .tapMonthTitle:
+            state.isMonthPickerOpen = true
+        case .monthPicked(let month):
+            state.isMonthPickerOpen = false
+            if month.isInSupportedRange, month != state.month { move(to: month) }
+        case .dismissMonthPicker:
+            state.isMonthPickerOpen = false
+        case .setExpanded(let expanded):
+            state.isExpanded = expanded
+        case .tapStartDatePrompt:
+            state.isStartDatePickerOpen = true
+        case .startDateSaved(let date):
+            saveStartDate(date)
+        case .dismissStartDate:
+            if !state.isLoading { state.isStartDatePickerOpen = false }
+        case .tapMenu:
+            effectContinuation.yield(.openMenu)
+        case .tapNotifications, .tapAnniversaries, .tapAdd, .tapEvent:
+            break
+        case .snackbarDismissed:
+            state.snackbar = nil
+        }
+    }
+
+    /// 당겨서 새로고침 (Q-16 기본값, iOS 기본 모양). 끝날 때까지 기다린다. 실패는 조용히 (D-112)
+    public func refresh() async {
+        let month = state.month
+        let events = self.events
+        try? await events.refreshMonth(month)
+    }
+
+    private func updateToday() {
+        let zone = timeZone()
+        state.timeZone = zone
+        state.today = LocalDate.on(clock.now, in: zone)
+    }
+
+    /// 다른 달로: 선택한 날은 새 달의 같은 날짜, 없으면 말일 (D-166, FR-CAL-01 AC6)
+    private func move(to month: CalendarMonth) {
+        state.month = month
+        state.selected = month.day(keeping: state.selected.day)
+        state.events = []
+        observeMonth()
+        refreshMonth()
+    }
+
+    private func startObservingMe() {
+        guard meTask == nil else { return }
+        let stream = meRepository.observeMe()
+        meTask = Task { [weak self] in
+            for await me in stream {
+                self?.state.me = me
+            }
+        }
+    }
+
+    private func observeMonth() {
+        monthTask?.cancel()
+        let stream = events.observeMonth(state.month)
+        let month = state.month
+        monthTask = Task { [weak self] in
+            for await events in stream {
+                guard let self, state.month == month else { return }
+                state.events = events
+            }
+        }
+    }
+
+    /// 보이는 달을 서버에서 다시 불러온다. 불러오는 중 표시가 없고 실패·오프라인은 안내하지 않는다 (FR-CAL-01 AC7, D-112)
+    private func refreshMonth() {
+        let month = state.month
+        let events = self.events
+        tasks.append(Task {
+            try? await events.refreshMonth(month)
+        })
+    }
+
+    /// 앱바 "처음 만난 날 입력하기"의 시트는 [저장]에서 바로 서버에 저장한다 (FR-COUPLE-04 AC2, SCR-SET-01과 같은 시트)
+    private func saveStartDate(_ date: LocalDate) {
+        guard !state.isLoading else { return }
+        state.isLoading = true
+        let couple = self.couple
+        tasks.append(Task { [weak self] in
+            var failure: DataError?
+            do throws(DataError) {
+                try await couple.updateStartDate(date)
+            } catch {
+                failure = error
+            }
+            guard let self else { return }
+            state.isLoading = false
+            if let failure {
+                // NOT_COUPLE은 앱 초기화가 화면을 옮긴다 (D-103)
+                if case .api(let api) = failure, api.knownCode == .notCouple { return }
+                if let message = failure.snackbarMessage { state.snackbar = SnackbarMessage(message) }
+            } else {
+                state.isStartDatePickerOpen = false
+            }
+        })
+    }
+
+    func waitForTasks() async {
+        for task in tasks { await task.value }
+    }
+}

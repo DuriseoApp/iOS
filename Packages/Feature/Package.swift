@@ -24,8 +24,8 @@ let package = Package(
     targets: [
         .target(name: "FeatureAuth", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")], resources: [.process("Resources")]),
         .testTarget(name: "FeatureAuthTests", dependencies: ["FeatureAuth", .product(name: "Domain", package: "Domain"), .product(name: "CoreDesignSystem", package: "Core")]),
-        .target(name: "FeatureCalendar", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")]),
-        .testTarget(name: "FeatureCalendarTests", dependencies: ["FeatureCalendar"]),
+        .target(name: "FeatureCalendar", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core")], resources: [.process("Resources")]),
+        .testTarget(name: "FeatureCalendarTests", dependencies: ["FeatureCalendar", .product(name: "Domain", package: "Domain"), .product(name: "CoreDesignSystem", package: "Core")]),
         .target(name: "FeatureAnniversary", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), .product(name: "CoreAds", package: "Core")]),
         .testTarget(name: "FeatureAnniversaryTests", dependencies: ["FeatureAnniversary"]),
         .target(name: "FeatureMemo", dependencies: [.product(name: "Domain", package: "Domain"), .product(name: "CoreCommon", package: "Core"), .product(name: "CoreDesignSystem", package: "Core"), .product(name: "CoreAds", package: "Core")]),
