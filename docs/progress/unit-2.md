@@ -1,6 +1,6 @@
 # 단위 2: 인증
 
-> 브랜치: `feat/2-auth` · PR: (draft 후 링크) · 상태: 범위 확인 중
+> 브랜치: `feat/2-auth` · PR: #4 · 상태: PR 완료 (머지 대기)
 > 기준: PRD v0.24 (Docs `780fa99`) 6.1(FR-AUTH-01~06·08·10), 6.7(FR-SET-01), D-51·D-86·D-88·D-154·D-188·D-191, Q-25·Q-28 / SCREENS.md SCR-START-01(57행~), SCR-SET-01(421행~), 공통 표 / API.md 1장(인증·401 처리), 3.1(`AuthTokens`·`Me`), 4.1~4.3·4.6·4.7, 5장
 > Android 단위 2(`../Android/docs/progress/archive/unit-2.md`)와 같은 범위다. 그때의 확인 필요 16건은 Docs v0.8 이후에 모두 반영됐거나 리드 결정으로 정해졌다. iOS는 그 결정을 그대로 따르고, iOS에만 있는 것을 아래 "결정"에 적는다.
 > 서버: Server 단위 1(계정)은 개발 서버에 배포돼 있다. 단위 테스트는 가짜 `URLProtocol`.
@@ -120,7 +120,13 @@
 
 ## 다음 단계용 메모
 
--
+- 토큰: `Domain/Auth/AuthTokens.swift`(프로토콜들), `DataLocal/Auth/KeychainTokenStorage.swift`, 갱신 `DataRemote/Auth/TokenRefresher.swift`, 401 처리 `APIClient.perform`. 새 API는 `APIRequest(requiresAuth:)` 기본값 true로 만들면 토큰이 붙는다.
+- 세션 정리 한 곳: `DataRepository/Auth/SessionManager.swift`(`clearLocalData`는 GRDB의 모든 테이블을 비운다. 새 테이블은 따로 지울 필요 없음).
+- 내 정보: GRDB `me` 테이블(JSON 한 행), `MeRepository.observeMe()`. 단위 3 프로필 카드·연결 정보가 이걸 구독한다.
+- 공용 UI: `CoreDesignSystem`의 `DuriseoButtonStyle`·`DuriseoDialog`·`DuriseoLoadingOverlay`·`duriseoOverlays(...)`(위에서 40 스낵바)·`DuriseoAppBar`·`DuriseoGuestBanner`·`SnackbarMessage`+`snackbarAutoDismiss`. 보드 값은 `DuriseoBoard`·`DuriseoTextStyle` 보드 스타일에 모았다.
+- 효과 구독: AsyncStream은 구독이 취소되면 끝나므로 NavigationStack 안의 화면은 효과 `.task`를 바깥(스택)에 둔다 (`SettingsView` 참고).
+- 시작 분기: `FeatureMain/RootStore.swift`. 로그인 뒤 `LoginDestination.coupleConnect`는 단위 3에서 SCR-COUPLE-01로 보낸다(지금은 캘린더).
+- 전체 메뉴는 `fullScreenCover`로 띄운다. 단위 4에서 캘린더 앱바 버튼이 생기면 `MainView`의 임시 버튼을 지운다.
 
 ## 리뷰 기록
 
@@ -129,4 +135,6 @@
 
 ## 남은 일
 
--
+- 맥에서 확인(CI로 못 봄): 게스트 시작 → 캘린더, 앱 재실행 시 바로 캘린더, 전체 메뉴 → 계정 → 로그아웃·탈퇴, 재설치 후 시작 화면. Google·카카오 로그인은 콘솔 등록과 `Secrets.xcconfig` 값(새 키 `DURISEO_GOOGLE_REVERSED_CLIENT_ID` 포함) 뒤.
+- 화면 모양은 디자인 이미지와 아직 비교하지 않았다 (사용자가 디자인은 나중에 한 번에 보기로 함).
+- `SCR-SET-01--update-unknown.png` 등 iOS 상태 이미지(`prd-v0.24` 요청서)는 단위 2에서 쓰지 않았다(전체 메뉴의 앱 정보 카드는 단위 8).

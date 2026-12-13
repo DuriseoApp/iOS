@@ -14,8 +14,28 @@ public struct SnackbarMessage: Equatable, Sendable {
 public extension View {
     /// 스낵바가 보이면 잠시 뒤 걷는다. SCREENS는 머무는 시간을 정하지 않아 Android(Material `SnackbarDuration.Short`)와 같은 4초
     func snackbarAutoDismiss(_ message: SnackbarMessage?, dismiss: @escaping @MainActor () -> Void) -> some View {
-        task(id: message?.id) {
-            guard message != nil else { return }
+        modifier(SnackbarAutoDismiss(id: message?.id, dismiss: dismiss))
+    }
+}
+
+/// `.task(id:)`를 쓰지 않는다: Xcode 26 SDK에서 iOS 17 대상 Release 링크가 실패한다(iOS 26의 새 `task(id:name:…)` 기호를 찾음)
+private struct SnackbarAutoDismiss: ViewModifier {
+    let id: UUID?
+    let dismiss: @MainActor () -> Void
+    @State private var timer: Task<Void, Never>?
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { schedule(id) }
+            .onChange(of: id) { _, newID in schedule(newID) }
+            .onDisappear { timer?.cancel() }
+    }
+
+    private func schedule(_ id: UUID?) {
+        timer?.cancel()
+        guard id != nil else { return }
+        let dismiss = self.dismiss
+        timer = Task { @MainActor in
             try? await Task.sleep(for: .seconds(4))
             if !Task.isCancelled { dismiss() }
         }
