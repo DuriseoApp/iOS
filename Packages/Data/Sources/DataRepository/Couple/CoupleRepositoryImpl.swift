@@ -43,13 +43,46 @@ public final class CoupleRepositoryImpl: CoupleRepository {
     }
 
     public func updateStartDate(_ date: LocalDate) async throws(DataError) {
+        try await patchSpace { () async throws(DataError) -> Space in
+            try await remote.updateStartDate(date)
+        }
+    }
+
+    public func updateColors(_ change: ColorChange) async throws(DataError) {
+        guard !change.isEmpty else { return }
+        let current = await me.currentMe()
+        var members: [MemberColor] = []
+        if let color = change.me, let id = current?.id {
+            members.append(MemberColor(userId: id, color: color))
+        }
+        if let color = change.partner, let id = current?.space.partner?.id {
+            members.append(MemberColor(userId: id, color: color))
+        }
+        try await patchSpace { () async throws(DataError) -> Space in
+            try await remote.updateColors(members: members, together: change.together)
+        }
+    }
+
+    public func unlink() async throws(DataError) {
+        try await runOnlineWrite(networkMonitor) { () async throws(DataError) in
+            do throws(DataError) {
+                try await remote.unlink()
+            } catch {
+                // 이미 해제됨: 성공으로 본다 (API 4.5의 1단계)
+                guard case .api(let api) = error, api.knownCode == .notCouple else { throw error }
+            }
+            await me.resetAfterUnlink()
+        }
+    }
+
+    /// 공간 쓰기 공통: 응답 `Space`를 합친다. `NOT_COUPLE`이면 상대가 먼저 해제한 것이라 초기화하고 오류를 그대로 돌려준다 (D-103)
+    private func patchSpace(_ call: () async throws(DataError) -> Space) async throws(DataError) {
         try await runOnlineWrite(networkMonitor) { () async throws(DataError) in
             let requested = generation.current
             let space: Space
             do throws(DataError) {
-                space = try await remote.updateStartDate(date)
+                space = try await call()
             } catch {
-                // 상대가 먼저 해제했다 (D-103): 앱을 초기화하고 오류는 그대로 돌려준다 (화면은 NOT_COUPLE이면 아무것도 보여 주지 않음)
                 if case .api(let api) = error, api.knownCode == .notCouple {
                     await me.resetAfterUnlink()
                 }

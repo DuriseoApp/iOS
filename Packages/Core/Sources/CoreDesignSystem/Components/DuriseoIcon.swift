@@ -41,6 +41,12 @@ public enum DuriseoIcon: String, Sendable {
     case chevronLeft = "ChevronLeft"
     /// 오류 줄 (원 + 느낌표, 선 2)
     case errorCircle = "ErrorCircle"
+    /// 우리 색상 행 (팔레트, `Menu.dc.html` 102행)
+    case palette = "Palette"
+    /// 연결 정보 행 (고리, `Menu.dc.html` 120행)
+    case link = "Link"
+    /// 아직 없음 원 안 더하기 (선 2)
+    case plus = "Plus"
 
     public var image: Image {
         Image(rawValue, bundle: .module).renderingMode(.template)
@@ -51,6 +57,11 @@ public enum DuriseoIcon: String, Sendable {
 public enum DuriseoLogo {
     public static var start: Image {
         Image("StartLogo", bundle: .module).renderingMode(.original)
+    }
+
+    /// 작은 마크 (`design/logo/duriseo-mark.svg`, 프로필 카드 34×22·연결 상태 40×28)
+    public static var mark: Image {
+        Image("Mark", bundle: .module).renderingMode(.original)
     }
 }
 

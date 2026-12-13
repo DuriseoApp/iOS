@@ -35,6 +35,16 @@ private final class CoupleRemoteFake: CoupleRemote, @unchecked Sendable {
         if let error = error.withLock({ $0 }) { throw error }
         return space.withLock { $0 }!
     }
+    let sentColors = OSAllocatedUnfairLock<(members: [MemberColor], together: String?)?>(initialState: nil)
+    func updateColors(members: [MemberColor], together: String?) async throws(DataError) -> Space {
+        sentColors.withLock { $0 = (members, together) }
+        if let error = error.withLock({ $0 }) { throw error }
+        return space.withLock { $0 }!
+    }
+    let unlinkError = OSAllocatedUnfairLock<DataError?>(initialState: nil)
+    func unlink() async throws(DataError) {
+        if let error = unlinkError.withLock({ $0 }) { throw error }
+    }
 }
 
 private struct NoSocial: SocialSessionClearing {
@@ -232,5 +242,58 @@ struct CoupleRepositoryTests {
         }
         #expect(await events.next() == .unlinked)
         #expect(try await h.store.current()?.space.id == "p2")
+    }
+
+    @Test("FR-CAL-04 AC2 나 색은 내 userId로 상대 색은 상대 userId로 바뀐 것만 보낸다")
+    func colors() async throws {
+        let h = try Harness()
+        await h.refresh(to: me("c1", .couple))
+        h.coupleRemote.space.withLock { $0 = Space(id: "c1", type: .couple, togetherColor: "pick-green", startDate: nil, linkedAt: nil, members: [SpaceMember(userId: "u1", nickname: "주코", color: "pick-rose", hasProfileImage: false, profileImageVersion: nil)]) }
+        try await h.couple.updateColors(ColorChange(me: "pick-rose", together: "pick-green"))
+        let sent = h.coupleRemote.sentColors.withLock { $0 }
+        #expect(sent?.members == [MemberColor(userId: "u1", color: "pick-rose")])
+        #expect(sent?.together == "pick-green")
+        let stored = try await h.store.current()
+        #expect(stored?.space.myColor == "pick-rose")
+        #expect(stored?.space.togetherColor == "pick-green")
+    }
+
+    @Test("FR-CAL-04 AC2 바꾼 것이 없으면 요청하지 않는다")
+    func noColorChange() async throws {
+        let h = try Harness()
+        try await h.couple.updateColors(ColorChange())
+        #expect(h.coupleRemote.sentColors.withLock { $0 } == nil)
+    }
+
+    @Test("FR-COUPLE-05 AC1 연결 해제는 DELETE couple 뒤 앱을 초기화한다")
+    func unlink() async throws {
+        let h = try Harness()
+        await h.refresh(to: me("p1", .personal))
+        await h.refresh(to: me("c1", .couple))
+        h.remote.next.withLock { $0 = me("p2", .personal) }
+        var events = h.repository.spaceChanges().makeAsyncIterator()
+        try await h.couple.unlink()
+        #expect(await events.next() == .unlinked)
+        #expect(h.tokens.current() != nil)
+    }
+
+    @Test("API 4.5 1단계 DELETE couple의 NOT_COUPLE은 이미 해제된 것으로 보고 초기화한다")
+    func unlinkNotCouple() async throws {
+        let h = try Harness()
+        await h.refresh(to: me("c1", .couple))
+        h.coupleRemote.unlinkError.withLock { $0 = .api(ApiError(code: "NOT_COUPLE")) }
+        h.remote.next.withLock { $0 = me("p2", .personal) }
+        var events = h.repository.spaceChanges().makeAsyncIterator()
+        try await h.couple.unlink()
+        #expect(await events.next() == .unlinked)
+    }
+
+    @Test("D-124 연결 해제가 서버 오류면 초기화하지 않는다")
+    func unlinkFails() async throws {
+        let h = try Harness()
+        await h.refresh(to: me("c1", .couple))
+        h.coupleRemote.unlinkError.withLock { $0 = .api(.internalError()) }
+        await #expect(throws: DataError.self) { try await h.couple.unlink() }
+        #expect(try await h.store.current()?.space.id == "c1")
     }
 }

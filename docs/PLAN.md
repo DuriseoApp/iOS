@@ -2,15 +2,15 @@
 
 작업 단위 하나가 PR 하나예요. 단위가 끝나면 이 표의 상태를 같은 PR에서 바꿔요. 화면·기능 내용은 Docs를 보고, 여기에는 순서와 범위만 적어요. 서버는 이미 모든 API가 개발 서버에 있어요(Server 단위 1~8 완료). 순서와 나눔은 Android(`../Android/docs/PLAN.md`)와 같게 했고, iOS에 없는 것(푸시, 알림 설정, Play 인앱 업데이트)은 뺐어요 (PRD D-191, Q-26~Q-28).
 
-**지금 위치: 단위 3-1(커플 연결 흐름) PR 완료 (#5), 머지 대기. 다음은 3-2.** 진행 기록은 작업 중인 단위만 `docs/progress/`에 두고, 끝난 단위는 `docs/progress/archive/`로 옮겨요 (다음 단위를 시작할 때, `/dev-unit`).
+**지금 위치: 단위 3-2(전체 메뉴 커플 부분) PR 완료, 머지 대기.** 진행 기록은 작업 중인 단위만 `docs/progress/`에 두고, 끝난 단위는 `docs/progress/archive/`로 옮겨요 (다음 단위를 시작할 때, `/dev-unit`).
 
 | 단위 | 범위 | 기준 | 상태 |
 | --- | --- | --- | --- |
 | 키트 | 에이전트 지침, Skill, XcodeGen 프로젝트, SPM 패키지 4개 빈 타깃, 빌드 3종 xcconfig, macOS CI | D-192, D-195 | PR 완료 (#2) |
 | 1 | 기반: 기기 저장소 GRDB, 결과 타입 `throws(DataError)`, 글꼴 앱에 넣기(사용자 결정), 디자인 토큰 반영(`CoreDesignSystem`), 하단 탭 2개, `AppContainer`·`AppConfig`(Info.plist 값), 응답 형식 1.1·오류 변환, 공통 요청 헤더(iOS 값), 온라인 확인, `LocalDate`·`AppClock`, 로거, 테스트 도구(가짜 `URLProtocol`) | design-system, tokens.json, API.md 1장·5장, D-194, NFR-OFF, NFR-COPY | PR 완료 (#3) |
 | 2 | 인증: SCR-START-01, 게스트 시작, Google·카카오 로그인, 게스트 연동·기존 계정 로그인, Keychain 토큰·자동 갱신·세션 끊김, 로그아웃, 탈퇴, 내 정보, 시간대 갱신, SCR-SET-01의 계정 부분, "최근 사용" 배지(FR-AUTH-10) | FR-AUTH, SCR-START-01, SCR-SET-01, API 3.1·4.1~4.3·4.6~4.7 | 머지 완료 (#4) |
-| 3-1 | 커플 연결 흐름: SCR-COUPLE-01~04, 초대코드, 연결, 기록 가져오기, 처음 만난 날 시트, 해제 감지·앱 초기화, 로그인 뒤 분기 (사용자 결정으로 단위 3을 둘로 나눔) | FR-COUPLE-01~04·05 AC3·06, FR-AUTH-02 AC1·03 AC4·04 AC2·05 AC3, FR-CAL-04 AC1 | PR 완료 (#5) |
-| 3-2 | 전체 메뉴 커플 부분: 프로필 카드, 연결 정보·연결 해제, 처음 만난 날 수정, 우리 색상(SCR-SET-03) | FR-SET-01, FR-COUPLE-05 AC1, FR-CAL-04 AC2~AC7 | 대기 |
+| 3-1 | 커플 연결 흐름: SCR-COUPLE-01~04, 초대코드, 연결, 기록 가져오기, 처음 만난 날 시트, 해제 감지·앱 초기화, 로그인 뒤 분기 (사용자 결정으로 단위 3을 둘로 나눔) | FR-COUPLE-01~04·05 AC3·06, FR-AUTH-02 AC1·03 AC4·04 AC2·05 AC3, FR-CAL-04 AC1 | 머지 완료 (#5) |
+| 3-2 | 전체 메뉴 커플 부분: 프로필 카드, 연결 정보·연결 해제, 처음 만난 날 수정, 우리 색상(SCR-SET-03) | FR-SET-01, FR-COUPLE-05 AC1, FR-CAL-04 AC2~AC7 | PR 완료 |
 | 4 | 캘린더: SCR-CAL-01~03, 일정, 일정 알림 설정(서버 저장, iOS는 푸시가 없어 상대 기기에서만 울림), 날짜 범위, 튜토리얼(FR-CAL-06) | FR-CAL | 대기 |
 | 5 | 기념일: SCR-ANNIV-01~02, 자동·직접 기념일, 캘린더 표시 | FR-ANNIV | 대기 |
 | 6 | 메모: SCR-MEMO-01~04, 고정, 즐겨찾기 | FR-MEMO | 대기 |

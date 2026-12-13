@@ -71,4 +71,21 @@ struct CoupleAPITests {
         #expect(sent.keys.sorted() == ["startDate"])
         #expect(sent["startDate"] as? String == "2024-05-01")
     }
+
+    @Test("API PATCH space colors는 바뀐 필드만 보낸다")
+    func colors() async throws {
+        let host = StubURLProtocol.register(.response(status: 200, body: Data(#"{"id":"c1","type":"COUPLE","togetherColor":"pick-green","startDate":null,"linkedAt":null,"members":[]}"#.utf8)))
+        _ = try await client(host).updateColors(members: [], together: "pick-green")
+        let request = try #require(StubURLProtocol.requests(host: host).first)
+        #expect(request.url?.path == "/api/v1/space/colors")
+        let sent = try body(request)
+        #expect(sent.keys.sorted() == ["together"])
+    }
+
+    @Test("API DELETE couple은 204를 성공으로 본다")
+    func unlink() async throws {
+        let host = StubURLProtocol.register(.response(status: 204, body: Data()))
+        try await client(host).unlink()
+        #expect(StubURLProtocol.requests(host: host).first?.httpMethod == "DELETE")
+    }
 }

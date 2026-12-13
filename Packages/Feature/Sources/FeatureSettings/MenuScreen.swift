@@ -25,7 +25,9 @@ public struct MenuScreen: View {
                             actionTitle: String(localized: "settings.guestBanner.action", bundle: .module)
                         ) { send(.tapAccount) }
                     }
-                    if state.me != nil {
+                    if let me = state.me {
+                        profileCard(me)
+                        decoSection
                         settingsSection
                     }
                     if state.showsLogout {
@@ -36,6 +38,16 @@ public struct MenuScreen: View {
             }
         }
         .background(DuriseoColor.surface0.ignoresSafeArea())
+        .overlay {
+            if state.isStartDatePickerOpen {
+                StartDatePickerSheet(
+                    selected: state.me?.space.startDate,
+                    today: state.today,
+                    onSave: { send(.startDateSaved($0)) },
+                    onDismiss: { send(.dismissStartDate) }
+                )
+            }
+        }
         .duriseoOverlays(
             dialog: state.isLogoutDialogOpen ? LogoutDialog.content : nil,
             isLoading: state.isLoading,
@@ -45,36 +57,69 @@ public struct MenuScreen: View {
         )
     }
 
+    private func sectionTitle(_ key: LocalizedStringKey) -> some View {
+        Text(key, bundle: .module)
+            .duriseoTextStyle(.label)
+            .foregroundStyle(DuriseoColor.ink500)
+            .padding(.bottom, DuriseoBoard.Menu.sectionTitleGap)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    /// 메뉴 행 (design-system "메뉴 행": 높이 56, 아이콘 22 + 글자 16 / 500, 오른쪽 값과 화살표)
+    private func menuRow<Value: View>(_ icon: DuriseoIcon, _ title: LocalizedStringKey, action: @escaping () -> Void, @ViewBuilder value: () -> Value) -> some View {
+        Button(action: action) {
+            HStack(spacing: DuriseoSpacing.space2) {
+                HStack(spacing: DuriseoBoard.Menu.rowIconGap) {
+                    icon.image
+                        .resizable()
+                        .frame(width: DuriseoBoard.Menu.rowIcon, height: DuriseoBoard.Menu.rowIcon)
+                        .accessibilityHidden(true)
+                    Text(title, bundle: .module)
+                        .duriseoTextStyle(.menuRow)
+                }
+                .foregroundStyle(DuriseoColor.ink900)
+                Spacer(minLength: 0)
+                value()
+                DuriseoIcon.chevronRight.image
+                    .resizable()
+                    .frame(width: DuriseoBoard.Menu.chevron, height: DuriseoBoard.Menu.chevron)
+                    .foregroundStyle(DuriseoColor.ink400)
+                    .accessibilityHidden(true)
+            }
+            .frame(height: DuriseoBoard.Menu.mainRowHeight)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var decoSection: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            sectionTitle("settings.section.deco")
+            menuRow(.palette, "settings.colors", action: { send(.tapColors) }) {
+                HStack(spacing: DuriseoBoard.Profile.colorDotGap) {
+                    DuriseoColorDot(personColors.me, size: DuriseoBoard.Profile.colorDot)
+                    DuriseoColorDot(personColors.partner, size: DuriseoBoard.Profile.colorDot)
+                    DuriseoColorDot(personColors.together, size: DuriseoBoard.Profile.colorDot)
+                }
+                .padding(.trailing, DuriseoBoard.Profile.colorDotsTrailing - DuriseoSpacing.space2)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("settings.colors.description", bundle: .module))
+            }
+        }
+    }
+
     private var settingsSection: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("settings.section.settings", bundle: .module)
-                .duriseoTextStyle(.label)
-                .foregroundStyle(DuriseoColor.ink500)
-                .padding(.bottom, DuriseoBoard.Menu.sectionTitleGap)
-                .accessibilityAddTraits(.isHeader)
-            Button { send(.tapAccount) } label: {
-                HStack(spacing: DuriseoSpacing.space2) {
-                    HStack(spacing: DuriseoBoard.Menu.rowIconGap) {
-                        DuriseoIcon.person.image
-                            .resizable()
-                            .frame(width: DuriseoBoard.Menu.rowIcon, height: DuriseoBoard.Menu.rowIcon)
-                            .accessibilityHidden(true)
-                        Text("settings.account", bundle: .module)
-                            .duriseoTextStyle(.menuRow)
-                    }
-                    .foregroundStyle(DuriseoColor.ink900)
-                    Spacer(minLength: 0)
-                    accountValue
-                    DuriseoIcon.chevronRight.image
-                        .resizable()
-                        .frame(width: DuriseoBoard.Menu.chevron, height: DuriseoBoard.Menu.chevron)
-                        .foregroundStyle(DuriseoColor.ink400)
-                        .accessibilityHidden(true)
-                }
-                .frame(height: DuriseoBoard.Menu.mainRowHeight)
-                .contentShape(Rectangle())
+            sectionTitle("settings.section.settings")
+            // iOS에는 알림 설정 행이 없다 (FR-SET-01 AC3)
+            menuRow(.link, "settings.connection", action: { send(.tapConnection) }) {
+                Text(state.isCouple ? "settings.connection.connected" : "settings.connection.alone", bundle: .module)
+                    .duriseoTextStyle(.footnote)
+                    .foregroundStyle(DuriseoColor.ink500)
             }
-            .buttonStyle(.plain)
+            menuRow(.person, "settings.account", action: { send(.tapAccount) }) {
+                accountValue
+            }
         }
     }
 
@@ -93,6 +138,93 @@ public struct MenuScreen: View {
         }
     }
 
+    // MARK: 프로필 카드 (design-system "프로필 카드·연결 상태 카드")
+
+    @Environment(\.personColors) private var personColors
+
+    private func profileCard(_ me: Me) -> some View {
+        VStack(spacing: DuriseoBoard.Profile.cardSpacing) {
+            HStack(alignment: .top, spacing: 0) {
+                person(letter: String(localized: "profile.letter.me", bundle: .module), name: me.nickname, tag: "profile.tag.me", color: personColors.me)
+                    .frame(maxWidth: .infinity)
+                middle
+                if state.isCouple {
+                    person(letter: String(localized: "profile.letter.partner", bundle: .module), name: me.space.partner?.nickname ?? "", tag: "profile.tag.partner", color: personColors.partner)
+                        .frame(maxWidth: .infinity)
+                } else {
+                    VStack(spacing: DuriseoSpacing.space2) {
+                        DuriseoEmptyAvatar(size: DuriseoBoard.Profile.avatar)
+                        Text("profile.partnerEmpty", bundle: .module)
+                            .duriseoTextStyle(DuriseoTextStyle.profileName.with(weight: 600))
+                            .foregroundStyle(DuriseoColor.ink600)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            if let start = me.space.startDate, state.isCouple {
+                Text("profile.togetherSince \(DuriseoDateText.yearMonthDay(year: start.year, month: start.month, day: start.day))", bundle: .module)
+                    .duriseoTextStyle(.footnote)
+                    .foregroundStyle(DuriseoColor.ink600)
+                    .multilineTextAlignment(.center)
+            }
+            // [내 프로필 수정]은 단위 8까지 그리지 않는다 (사용자 결정 3). 남은 버튼 하나는 가로 전체
+            if state.isCouple {
+                Button { send(.tapEditStartDate) } label: { Text("profile.editStartDate", bundle: .module) }
+                    .buttonStyle(ProfileCardButtonStyle(filled: false))
+            } else {
+                Button { send(.tapConnectPartner) } label: { Text("profile.connectPartner", bundle: .module) }
+                    .buttonStyle(ProfileCardButtonStyle(filled: true))
+            }
+        }
+        .padding(DuriseoBoard.Profile.cardPadding)
+        .background(RoundedRectangle(cornerRadius: DuriseoRadius.xxl, style: .continuous).fill(DuriseoColor.surface100))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text(state.isCouple ? "profile.label.couple" : "profile.label.alone", bundle: .module))
+    }
+
+    @ViewBuilder
+    private var middle: some View {
+        if state.isCouple {
+            if let days = state.daysTogether {
+                VStack(spacing: DuriseoBoard.Profile.middleGap) {
+                    DuriseoLogo.mark.resizable().frame(width: DuriseoBoard.Profile.mark.width, height: DuriseoBoard.Profile.mark.height)
+                    Text("profile.dday \(days)", bundle: .module)
+                        .duriseoTextStyle(.dday)
+                        .foregroundStyle(DuriseoColor.brand700)
+                }
+                .padding(.top, DuriseoBoard.Profile.middleTop)
+                .frame(minWidth: DuriseoBoard.Profile.middleMinWidth)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("profile.dday.description \(days)", bundle: .module))
+            } else {
+                // 처음 만난 날 없는 커플 (D-99): 마크만 아바타 높이 가운데
+                DuriseoLogo.mark.resizable().frame(width: DuriseoBoard.Profile.mark.width, height: DuriseoBoard.Profile.mark.height)
+                    .frame(minWidth: DuriseoBoard.Profile.middleMinWidth, minHeight: DuriseoBoard.Profile.avatar)
+                    .accessibilityHidden(true)
+            }
+        } else {
+            DuriseoDashedGap()
+                .frame(width: DuriseoBoard.Profile.middleMinWidth, height: DuriseoBoard.Profile.avatar)
+        }
+    }
+
+    private func person(letter: String, name: String, tag: LocalizedStringKey, color: TokenColor) -> some View {
+        VStack(spacing: DuriseoSpacing.space2) {
+            DuriseoAvatar(letter: letter, color: color, size: DuriseoBoard.Profile.avatar, fontSize: DuriseoBoard.Profile.avatarFont)
+            Text(name)
+                .duriseoTextStyle(.profileName)
+                .foregroundStyle(DuriseoColor.ink900)
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .frame(maxWidth: DuriseoBoard.Profile.nameMaxWidth)
+            HStack(spacing: DuriseoBoard.Profile.tagGap) {
+                DuriseoColorDot(color, size: DuriseoBoard.Profile.tagDot)
+                Text(tag, bundle: .module).duriseoTextStyle(.tag)
+            }
+            .foregroundStyle(DuriseoColor.ink600)
+        }
+    }
+
     private var logoutRow: some View {
         VStack(spacing: 0) {
             Rectangle().fill(DuriseoColor.line100).frame(height: 1)
@@ -105,6 +237,22 @@ public struct MenuScreen: View {
             }
             .buttonStyle(.plain)
         }
+    }
+}
+
+/// 프로필 카드 버튼: 높이 44, 모서리 12, 14 / 600 (`Menu.dc.html` 62~64행). 채움은 `brand-500` + 흰 글자 700
+struct ProfileCardButtonStyle: ButtonStyle {
+    let filled: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .duriseoTextStyle(filled ? DuriseoTextStyle.smallButton.with(weight: 700) : .smallButton)
+            .foregroundStyle(filled ? DuriseoColor.onBrand : DuriseoColor.ink900)
+            .frame(maxWidth: .infinity)
+            .frame(height: DuriseoSize.buttonSmall)
+            .background(RoundedRectangle(cornerRadius: DuriseoRadius.sm, style: .continuous).fill(filled ? DuriseoColor.brand500 : DuriseoColor.surface0))
+            .overlay { if !filled { RoundedRectangle(cornerRadius: DuriseoRadius.sm, style: .continuous).strokeBorder(DuriseoColor.line200, lineWidth: 1) } }
+            .opacity(configuration.isPressed ? 0.85 : 1)
     }
 }
 
@@ -122,7 +270,7 @@ enum LogoutDialog {
 
 /// Preview·테스트용 내 정보
 enum SampleMe {
-    static func make(guest: Bool, provider: SocialProvider = .google, couple: Bool = false) -> Me {
+    static func make(guest: Bool, provider: SocialProvider = .google, couple: Bool = false, startDate: LocalDate? = nil) -> Me {
         Me(
             id: "0192f3a1-7c2e-7b8d-9a41-3f5e6d7c8b9a",
             accountType: guest ? .guest : .member,
@@ -135,7 +283,7 @@ enum SampleMe {
             space: MeSpace(
                 id: "s1", type: couple ? .couple : .personal, myColor: "pick-orange",
                 partner: couple ? MePartner(id: "u2", nickname: "민지", color: "pick-blue", hasProfileImage: false, profileImageVersion: nil) : nil,
-                togetherColor: couple ? "pick-purple" : nil, startDate: nil, linkedAt: nil, importPending: false, importCounts: nil
+                togetherColor: couple ? "pick-purple" : nil, startDate: startDate, linkedAt: couple ? Date(timeIntervalSince1970: 1_792_218_600) : nil, importPending: false, importCounts: nil
             )
         )
     }
@@ -147,6 +295,18 @@ enum SampleMe {
 
 #Preview("전체 메뉴 회원") {
     MenuScreen(state: MenuState(me: SampleMe.make(guest: false))) { _ in }.onAppear { DuriseoFonts.register() }
+}
+
+#Preview("전체 메뉴 커플") {
+    MenuScreen(state: MenuState(me: SampleMe.make(guest: false, couple: true, startDate: LocalDate(year: 2024, month: 5, day: 1)), today: LocalDate(year: 2026, month: 10, day: 17)!)) { _ in }.onAppear { DuriseoFonts.register() }
+}
+
+#Preview("전체 메뉴 처음 만난 날 없음") {
+    MenuScreen(state: MenuState(me: SampleMe.make(guest: false, couple: true))) { _ in }.onAppear { DuriseoFonts.register() }
+}
+
+#Preview("전체 메뉴 처음 만난 날 시트") {
+    MenuScreen(state: MenuState(me: SampleMe.make(guest: false, couple: true), isStartDatePickerOpen: true)) { _ in }.onAppear { DuriseoFonts.register() }
 }
 
 #Preview("전체 메뉴 로그아웃 확인") {

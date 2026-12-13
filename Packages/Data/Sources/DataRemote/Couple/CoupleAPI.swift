@@ -9,6 +9,19 @@ public protocol CoupleRemote: Sendable {
     func join(code: String) async throws(DataError) -> CoupleJoinResult
     func decideImport(_ importRecords: Bool) async throws(DataError)
     func updateStartDate(_ date: LocalDate) async throws(DataError) -> Space
+    func updateColors(members: [MemberColor], together: String?) async throws(DataError) -> Space
+    func unlink() async throws(DataError)
+}
+
+/// `PATCH /space/colors`의 `members[]` 한 칸
+public struct MemberColor: Encodable, Equatable, Sendable {
+    public let userId: String
+    public let color: String
+
+    public init(userId: String, color: String) {
+        self.userId = userId
+        self.color = color
+    }
 }
 
 public struct CoupleAPI: CoupleRemote {
@@ -51,6 +64,30 @@ public struct CoupleAPI: CoupleRemote {
 
     public func decideImport(_ importRecords: Bool) async throws(DataError) {
         try await client.send(try APIRequest.json(.post, "/couple/import", body: ImportBody(import: importRecords)))
+    }
+
+    private struct ColorsBody: Encodable {
+        let members: [MemberColor]?
+        let together: String?
+
+        // 없는 필드는 보내지 않는다 (바꾸지 않음, API 3.2)
+        func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(members, forKey: .members)
+            try container.encodeIfPresent(together, forKey: .together)
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case members, together
+        }
+    }
+
+    public func updateColors(members: [MemberColor], together: String?) async throws(DataError) -> Space {
+        try await client.send(try APIRequest.json(.patch, "/space/colors", body: ColorsBody(members: members.isEmpty ? nil : members, together: together)))
+    }
+
+    public func unlink() async throws(DataError) {
+        try await client.send(APIRequest(method: .delete, path: "/couple"))
     }
 
     public func updateStartDate(_ date: LocalDate) async throws(DataError) -> Space {

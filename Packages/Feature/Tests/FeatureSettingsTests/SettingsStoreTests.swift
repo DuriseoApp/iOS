@@ -23,7 +23,7 @@ private func waitForMe(_ condition: @MainActor () -> Bool) async {
 struct MenuStoreTests {
     @Test("FR-AUTH-04 AC1 게스트는 전체 메뉴 맨 위에 안내 배너가 보인다")
     func guestBanner() async {
-        let store = MenuStore(auth: FakeAuthRepository(signedIn: true), me: FakeMeRepository(me: SampleMe.make(guest: true)))
+        let store = MenuStore(auth: FakeAuthRepository(signedIn: true), me: FakeMeRepository(me: SampleMe.make(guest: true)), couple: FakeCoupleRepository(), clock: FixedClock(Date(timeIntervalSince1970: 1_792_218_600)))
         store.send(.appeared)
         await waitForMe { store.state.me != nil }
         #expect(store.state.showsGuestBanner)
@@ -31,7 +31,7 @@ struct MenuStoreTests {
 
     @Test("FR-AUTH-05 AC2 게스트에게는 로그아웃이 보이지 않는다")
     func guestNoLogout() async {
-        let store = MenuStore(auth: FakeAuthRepository(signedIn: true), me: FakeMeRepository(me: SampleMe.make(guest: true)))
+        let store = MenuStore(auth: FakeAuthRepository(signedIn: true), me: FakeMeRepository(me: SampleMe.make(guest: true)), couple: FakeCoupleRepository(), clock: FixedClock(Date(timeIntervalSince1970: 1_792_218_600)))
         store.send(.appeared)
         await waitForMe { store.state.me != nil }
         #expect(!store.state.showsLogout)
@@ -39,7 +39,7 @@ struct MenuStoreTests {
 
     @Test("FR-SET-01 AC1 계정 행은 회원이면 로그인 수단을 보여 주고 로그아웃이 보인다")
     func member() async {
-        let store = MenuStore(auth: FakeAuthRepository(signedIn: true), me: FakeMeRepository(me: SampleMe.make(guest: false, provider: .kakao)))
+        let store = MenuStore(auth: FakeAuthRepository(signedIn: true), me: FakeMeRepository(me: SampleMe.make(guest: false, provider: .kakao)), couple: FakeCoupleRepository(), clock: FixedClock(Date(timeIntervalSince1970: 1_792_218_600)))
         store.send(.appeared)
         await waitForMe { store.state.me != nil }
         #expect(store.state.showsLogout)
@@ -50,13 +50,13 @@ struct MenuStoreTests {
     @Test("FR-SET-01 AC3 iOS 전체 메뉴에는 알림 설정 행이 없다")
     func noNotificationRow() {
         // 전체 메뉴에서 갈 수 있는 곳은 계정뿐이고 알림 설정(SCR-SET-02)으로 가는 효과가 없다
-        #expect(MenuEffect.allCases == [.openAccount, .close, .signedOut])
+        #expect(MenuEffect.allCases == [.openAccount, .openColors, .openConnectionInfo, .openCoupleConnect, .close, .signedOut])
     }
 
     @Test("FR-AUTH-05 AC1 로그아웃을 확인하면 로그아웃하고 시작 화면으로 간다")
     func logout() async {
         let auth = FakeAuthRepository(signedIn: true)
-        let store = MenuStore(auth: auth, me: FakeMeRepository(me: SampleMe.make(guest: false)))
+        let store = MenuStore(auth: auth, me: FakeMeRepository(me: SampleMe.make(guest: false)), couple: FakeCoupleRepository(), clock: FixedClock(Date(timeIntervalSince1970: 1_792_218_600)))
         store.send(.tapLogout)
         #expect(store.state.isLogoutDialogOpen)
         store.send(.confirmLogout)
@@ -70,7 +70,7 @@ struct MenuStoreTests {
     func logoutFails() async {
         let auth = FakeAuthRepository(signedIn: true)
         auth.fail(with: .api(.internalError()))
-        let store = MenuStore(auth: auth, me: FakeMeRepository(me: SampleMe.make(guest: false)))
+        let store = MenuStore(auth: auth, me: FakeMeRepository(me: SampleMe.make(guest: false)), couple: FakeCoupleRepository(), clock: FixedClock(Date(timeIntervalSince1970: 1_792_218_600)))
         store.send(.tapLogout)
         store.send(.confirmLogout)
         await store.waitForTasks()
@@ -82,7 +82,7 @@ struct MenuStoreTests {
     func logoutSessionEnded() async {
         let auth = FakeAuthRepository(signedIn: true)
         auth.fail(with: .api(ApiError(code: "SESSION_INVALID")))
-        let store = MenuStore(auth: auth, me: FakeMeRepository(me: SampleMe.make(guest: false)))
+        let store = MenuStore(auth: auth, me: FakeMeRepository(me: SampleMe.make(guest: false)), couple: FakeCoupleRepository(), clock: FixedClock(Date(timeIntervalSince1970: 1_792_218_600)))
         store.send(.tapLogout)
         store.send(.confirmLogout)
         await store.waitForTasks()
@@ -92,7 +92,7 @@ struct MenuStoreTests {
     @Test("Q-14 내 정보가 없고 다시 읽기도 실패하면 공통 오류를 보여 준다")
     func noMe() async {
         let me = FakeMeRepository(me: nil, refreshOK: false)
-        let store = MenuStore(auth: FakeAuthRepository(signedIn: true), me: me)
+        let store = MenuStore(auth: FakeAuthRepository(signedIn: true), me: me, couple: FakeCoupleRepository(), clock: FixedClock(Date(timeIntervalSince1970: 1_792_218_600)))
         store.send(.appeared)
         await store.waitForTasks()
         #expect(me.refreshes == 1)
