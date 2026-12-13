@@ -10,6 +10,14 @@ final class StubURLProtocol: URLProtocol {
 
     private static let replies = OSAllocatedUnfairLock(initialState: [String: Reply]())
     private static let recorded = OSAllocatedUnfairLock(initialState: [String: [URLRequest]]())
+    private static let handlers = OSAllocatedUnfairLock(initialState: [String: @Sendable (URLRequest) -> Reply]())
+
+    /// 요청마다 응답을 고르는 호스트 (갱신·다시 보내기 테스트)
+    static func register(handler: @escaping @Sendable (URLRequest) -> Reply) -> String {
+        let host = "stub-\(UUID().uuidString.lowercased()).test"
+        handlers.withLock { $0[host] = handler }
+        return host
+    }
 
     /// 새 호스트를 만들고 그 호스트의 응답을 정한다
     static func register(_ reply: Reply) -> String {
@@ -41,7 +49,8 @@ final class StubURLProtocol: URLProtocol {
         let host = copy.url?.host ?? ""
         Self.recorded.withLock { $0[host, default: []].append(copy) }
 
-        switch Self.replies.withLock({ $0[host] }) {
+        let reply = Self.handlers.withLock({ $0[host] }).map { $0(copy) } ?? Self.replies.withLock({ $0[host] })
+        switch reply {
         case .response(let status, let body):
             let response = HTTPURLResponse(url: copy.url!, statusCode: status, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
             client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)

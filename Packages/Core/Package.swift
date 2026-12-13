@@ -13,9 +13,18 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../Domain"),
+        // 소셜 로그인 SDK (단위 2 결정 5). 버전은 CI로 확인한 최신 안정판
+        .package(url: "https://github.com/google/GoogleSignIn-iOS.git", .upToNextMinor(from: "10.1.0")),
+        .package(url: "https://github.com/kakao/kakao-ios-sdk.git", .upToNextMinor(from: "2.30.0")),
     ],
     targets: [
-        .target(name: "CoreCommon", dependencies: [.product(name: "Domain", package: "Domain")]),
+        .target(name: "CoreCommon", dependencies: [
+            .product(name: "Domain", package: "Domain"),
+            .product(name: "GoogleSignIn", package: "GoogleSignIn-iOS"),
+            .product(name: "KakaoSDKCommon", package: "kakao-ios-sdk"),
+            .product(name: "KakaoSDKAuth", package: "kakao-ios-sdk"),
+            .product(name: "KakaoSDKUser", package: "kakao-ios-sdk"),
+        ]),
         .testTarget(name: "CoreCommonTests", dependencies: ["CoreCommon"]),
         .target(name: "CoreDesignSystem", dependencies: [.product(name: "Domain", package: "Domain")], resources: [.process("Resources")]),
         .testTarget(name: "CoreDesignSystemTests", dependencies: ["CoreDesignSystem", .product(name: "Domain", package: "Domain")]),

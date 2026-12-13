@@ -14,6 +14,8 @@ struct DuriseoApp: App {
     var body: some Scene {
         WindowGroup {
             RootView(dependencies: container.mainDependencies)
+                // Google·카카오 로그인 뒤 돌아온 URL (단위 2 결정 5·6)
+                .onOpenURL { url in container.socialSignIn.handle(url) }
         }
     }
 }

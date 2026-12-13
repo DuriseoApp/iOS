@@ -59,6 +59,20 @@ targets:
         # 빌드별 설정값 (Config/*.xcconfig → 여기 → 앱이 Bundle.main에서 읽어요, 단위 1의 AppConfig)
         DuriseoApiHost: $(DURISEO_API_HOST)
         DuriseoAdsMode: $(DURISEO_ADS_MODE)
+        # 소셜 로그인 (단위 2 결정 5·6). 값이 비면 그 로그인만 실패해요
+        DuriseoGoogleClientID: $(DURISEO_GOOGLE_IOS_CLIENT_ID)
+        DuriseoGoogleServerClientID: $(DURISEO_GOOGLE_SERVER_CLIENT_ID)
+        DuriseoKakaoNativeAppKey: $(DURISEO_KAKAO_NATIVE_APP_KEY)
+        CFBundleURLTypes:
+          - CFBundleURLName: google-sign-in
+            CFBundleURLSchemes:
+              - $(DURISEO_GOOGLE_REVERSED_CLIENT_ID)
+          - CFBundleURLName: kakao-login
+            CFBundleURLSchemes:
+              - kakao$(DURISEO_KAKAO_NATIVE_APP_KEY)
+        LSApplicationQueriesSchemes:
+          - kakaokompassauth
+          - kakaolink
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.duriseo.ios
@@ -81,6 +95,10 @@ targets:
         product: DataRepository
       - package: Feature
         product: FeatureMain
+      - package: Feature
+        product: FeatureAuth
+      - package: Feature
+        product: FeatureSettings
 
 schemes:
   Duriseo:

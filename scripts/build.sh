@@ -29,6 +29,8 @@ for config in "${configs[@]}"; do
   grep -E "error:|warning: |\*\* BUILD" "$log" | sort -u | tail -60 || true
   echo "::endgroup::"
   if [ "$status" -ne 0 ]; then
+    # 링크 실패는 위 요약에 원인이 안 보여서 주변 줄을 같이 보여 줘요
+    grep -E -A8 "Undefined symbols|duplicate symbol|ld: error|ld: symbol" "$log" | head -80 || true
     echo "::error title=빌드 실패::$config 빌드가 실패했어요 ($log)"
     exit "$status"
   fi

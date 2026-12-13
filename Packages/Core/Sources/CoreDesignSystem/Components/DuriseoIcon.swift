@@ -6,9 +6,30 @@ public enum DuriseoIcon: String, Sendable {
     case tabCalendar = "TabCalendar"
     /// `tab-memo.svg`
     case tabMemo = "TabMemo"
+    /// 사람 (`Menu.dc.html` 계정 행, `Main.dc.html` 게스트 버튼)
+    case person = "Person"
+    /// 정보: 원 + 느낌표 (게스트 안내 배너)
+    case info = "Info"
+    /// 메뉴 행 화살표 (선 2)
+    case chevronRight = "ChevronRight"
+    /// 뒤로 가기 (`Account.dc.html` 앱바)
+    case back = "Back"
+    /// 닫기 (`Menu.dc.html` 앱바)
+    case close = "Close"
+    /// 체크 (선 2.2, 로그인 카드)
+    case check = "Check"
+    /// 전체 메뉴 가로줄 3개 (`Calendar.dc.html` 앱바)
+    case menu = "Menu"
 
     public var image: Image {
         Image(rawValue, bundle: .module).renderingMode(.template)
+    }
+}
+
+/// 시작 화면 로고 112×72 (`design/logo/duriseo-mark-start.svg`). 브랜드 고정색이라 템플릿이 아니다
+public enum DuriseoLogo {
+    public static var start: Image {
+        Image("StartLogo", bundle: .module).renderingMode(.original)
     }
 }
 

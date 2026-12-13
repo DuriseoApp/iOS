@@ -80,4 +80,20 @@ struct ErrorMessageTests {
     func common(code: String) {
         #expect(DataError.api(ApiError(code: code)).message == "문제가 생겼어요. 잠시 후 다시 시도해 주세요")
     }
+
+    @Test("FR-AUTH-02 AC3 세션이 끊긴 오류는 화면 스낵바를 띄우지 않는다", arguments: ["SESSION_REPLACED", "SESSION_INVALID"])
+    func sessionErrorsHaveNoSnackbar(code: String) {
+        #expect(DataError.api(ApiError(code: code)).snackbarMessage == nil)
+        #expect(DataError.offline.snackbarMessage == "인터넷 연결이 필요해요")
+    }
+
+    @Test("단위 2 시작 화면 아이콘과 로고는 디자인 시스템에 있다", arguments: [DuriseoIcon.person, .info, .chevronRight, .back, .close, .check, .menu])
+    func authIcons(icon: DuriseoIcon) {
+        #expect(UIImage(named: icon.rawValue, in: DesignSystemResources.bundle, with: nil) != nil)
+    }
+
+    @Test("단위 2 시작 화면 로고 파일이 있다")
+    func startLogo() {
+        #expect(UIImage(named: "StartLogo", in: DesignSystemResources.bundle, with: nil) != nil)
+    }
 }

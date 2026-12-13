@@ -28,6 +28,23 @@ public final class DuriseoDatabase: Sendable {
 
     /// 스키마 변경 기록. 출시 전에는 스키마가 바뀌면 지우고 다시 만들어도 되고, 출시 후에는 마이그레이션을 꼭 더한다 (add-api Skill 4장)
     static var migrator: DatabaseMigrator {
-        DatabaseMigrator()
+        var migrator = DatabaseMigrator()
+        // 내 정보 한 행 (단위 2). 화면이 구독할 값이라 서버 응답을 JSON으로 통째로 둔다
+        migrator.registerMigration("v1-me") { db in
+            try db.create(table: "me") { table in
+                table.primaryKey("slot", .integer)
+                table.column("payload", .blob).notNull()
+            }
+        }
+        return migrator
+    }
+
+    /// 로그아웃·탈퇴·세션 끊김 때 기기 데이터를 모두 지운다 (FR-AUTH-04 AC2, FR-AUTH-05 AC4, D-51)
+    public func clearAll() async throws {
+        try await writer.write { db in
+            for table in try String.fetchAll(db, sql: "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'grdb_%'") {
+                try db.execute(sql: "DELETE FROM \(table.quotedDatabaseIdentifier)")
+            }
+        }
     }
 }

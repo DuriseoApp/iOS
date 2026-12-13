@@ -20,12 +20,21 @@ public struct AppConfig: Equatable, Sendable {
     public let appVersion: String
     /// `CFBundleVersion` (공통 헤더 `X-App-Build`, 정수만 쓴다 D-194)
     public let appBuild: String
+    /// Google 로그인 iOS 클라이언트 ID. 비어 있으면 Google 로그인을 할 수 없다 (단위 2 결정 5)
+    public let googleClientID: String
+    /// 서버(웹) 클라이언트 ID. ID 토큰의 대상(aud)이 서버가 되게 한다
+    public let googleServerClientID: String
+    /// 카카오 네이티브 앱 키. 비어 있으면 카카오 SDK를 초기화하지 않는다
+    public let kakaoNativeAppKey: String
 
-    public init(apiHost: String, adsMode: AdsMode, appVersion: String, appBuild: String) {
+    public init(apiHost: String, adsMode: AdsMode, appVersion: String, appBuild: String, googleClientID: String = "", googleServerClientID: String = "", kakaoNativeAppKey: String = "") {
         self.apiHost = apiHost
         self.adsMode = adsMode
         self.appVersion = appVersion
         self.appBuild = appBuild
+        self.googleClientID = googleClientID
+        self.googleServerClientID = googleServerClientID
+        self.kakaoNativeAppKey = kakaoNativeAppKey
     }
 
     /// `Bundle.main.infoDictionary`에서 읽는다. 값이 없으면 빈 문자열, 모르는 광고 모드면 광고 없음
@@ -37,7 +46,10 @@ public struct AppConfig: Equatable, Sendable {
             apiHost: value(InfoKey.apiHost),
             adsMode: AdsMode(rawValue: value(InfoKey.adsMode)) ?? .off,
             appVersion: value("CFBundleShortVersionString"),
-            appBuild: value("CFBundleVersion")
+            appBuild: value("CFBundleVersion"),
+            googleClientID: value(InfoKey.googleClientID),
+            googleServerClientID: value(InfoKey.googleServerClientID),
+            kakaoNativeAppKey: value(InfoKey.kakaoNativeAppKey)
         )
     }
 
@@ -45,5 +57,8 @@ public struct AppConfig: Equatable, Sendable {
     public enum InfoKey {
         public static let apiHost = "DuriseoApiHost"
         public static let adsMode = "DuriseoAdsMode"
+        public static let googleClientID = "DuriseoGoogleClientID"
+        public static let googleServerClientID = "DuriseoGoogleServerClientID"
+        public static let kakaoNativeAppKey = "DuriseoKakaoNativeAppKey"
     }
 }

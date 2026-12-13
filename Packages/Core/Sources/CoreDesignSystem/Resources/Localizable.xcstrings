@@ -1,26 +1,14 @@
 {
   "sourceLanguage": "ko",
   "strings": {
-    "error.offline": {
-      "comment": "오프라인에서 쓰기를 시도했을 때 스낵바 (PRD NFR-OFF-02, SCREENS 공통 \"오프라인 안내\")",
+    "action.cancel": {
+      "comment": "다이얼로그 취소 버튼 (SCREENS 공통 \"다이얼로그\")",
       "extractionState": "manual",
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "인터넷 연결이 필요해요"
-          }
-        }
-      }
-    },
-    "error.common": {
-      "comment": "서버 오류·모르는 오류 코드 스낵바 (SCREENS 공통 \"공통 오류\")",
-      "extractionState": "manual",
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "문제가 생겼어요. 잠시 후 다시 시도해 주세요"
+            "value": "취소"
           }
         }
       }
@@ -37,26 +25,50 @@
         }
       }
     },
-    "pick-orange": {
-      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #e0612f)",
+    "error.common": {
+      "comment": "서버 오류·모르는 오류 코드 스낵바 (SCREENS 공통 \"공통 오류\")",
       "extractionState": "manual",
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "주황"
+            "value": "문제가 생겼어요. 잠시 후 다시 시도해 주세요"
           }
         }
       }
     },
-    "pick-rose": {
-      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #d6336c)",
+    "error.offline": {
+      "comment": "오프라인에서 쓰기를 시도했을 때 스낵바 (PRD NFR-OFF-02, SCREENS 공통 \"오프라인 안내\")",
       "extractionState": "manual",
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "로즈"
+            "value": "인터넷 연결이 필요해요"
+          }
+        }
+      }
+    },
+    "nav.back": {
+      "comment": "앱바 뒤로 가기 접근성 문구 (SCREENS 공통 \"접근성 문구\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤로 가기"
+          }
+        }
+      }
+    },
+    "nav.close": {
+      "comment": "앱바 닫기·다이얼로그 뒤 막 접근성 문구 (SCREENS 공통 \"접근성 문구\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
           }
         }
       }
@@ -73,42 +85,6 @@
         }
       }
     },
-    "pick-mustard": {
-      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #b8860b)",
-      "extractionState": "manual",
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "머스터드"
-          }
-        }
-      }
-    },
-    "pick-green": {
-      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #2f9e44)",
-      "extractionState": "manual",
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "초록"
-          }
-        }
-      }
-    },
-    "pick-teal": {
-      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #0c8599)",
-      "extractionState": "manual",
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "청록"
-          }
-        }
-      }
-    },
     "pick-blue": {
       "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #2f6fdb)",
       "extractionState": "manual",
@@ -117,30 +93,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "파랑"
-          }
-        }
-      }
-    },
-    "pick-purple": {
-      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #6d4ae0)",
-      "extractionState": "manual",
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "보라"
-          }
-        }
-      }
-    },
-    "pick-magenta": {
-      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #ae3ec9)",
-      "extractionState": "manual",
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "자주"
           }
         }
       }
@@ -169,6 +121,18 @@
         }
       }
     },
+    "pick-green": {
+      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #2f9e44)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초록"
+          }
+        }
+      }
+    },
     "pick-ink": {
       "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #1c1a22)",
       "extractionState": "manual",
@@ -177,6 +141,78 @@
           "stringUnit": {
             "state": "translated",
             "value": "먹색"
+          }
+        }
+      }
+    },
+    "pick-magenta": {
+      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #ae3ec9)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자주"
+          }
+        }
+      }
+    },
+    "pick-mustard": {
+      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #b8860b)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "머스터드"
+          }
+        }
+      }
+    },
+    "pick-orange": {
+      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #e0612f)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주황"
+          }
+        }
+      }
+    },
+    "pick-purple": {
+      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #6d4ae0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보라"
+          }
+        }
+      }
+    },
+    "pick-rose": {
+      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #d6336c)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로즈"
+          }
+        }
+      }
+    },
+    "pick-teal": {
+      "comment": "우리 색상 팔레트 색 이름 (tokens color.pick, #0c8599)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청록"
           }
         }
       }

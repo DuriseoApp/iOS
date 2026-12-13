@@ -1,0 +1,306 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "start.appName": {
+      "comment": "앱 이름 (SCREENS SCR-START-01, 보드 Main.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "둘이서"
+          }
+        }
+      }
+    },
+    "start.buttonLastUsed %@": {
+      "comment": "FR-AUTH-10 배지가 붙은 버튼의 VoiceOver 문구 (Android start_button_last_used_description)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, 최근 사용"
+          }
+        }
+      }
+    },
+    "start.chip.calendar": {
+      "comment": "기능 칩 (SCREENS SCR-START-01, 보드 Main.dc.html 31행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쉐어 캘린더"
+          }
+        }
+      }
+    },
+    "start.chip.memo": {
+      "comment": "기능 칩 (SCREENS SCR-START-01, 보드 Main.dc.html 33행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모장"
+          }
+        }
+      }
+    },
+    "start.chip.notice": {
+      "comment": "기능 칩 (SCREENS SCR-START-01, 보드 Main.dc.html 32행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공지사항"
+          }
+        }
+      }
+    },
+    "start.consent.middle": {
+      "comment": "FR-AUTH-08 동의 문구 가운데",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "과 "
+          }
+        }
+      }
+    },
+    "start.consent.prefix": {
+      "comment": "FR-AUTH-08 AC1 동의 문구 앞부분 (링크를 나누려고 조각으로 둔다. 이어 붙이면 SCREENS 문구 그대로)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작하면 만 14세 이상이며, "
+          }
+        }
+      }
+    },
+    "start.consent.privacy": {
+      "comment": "FR-AUTH-08 링크 (D-154)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인정보처리방침"
+          }
+        }
+      }
+    },
+    "start.consent.suffix": {
+      "comment": "FR-AUTH-08 동의 문구 끝",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에 동의하는 것으로 봐요."
+          }
+        }
+      }
+    },
+    "start.consent.terms": {
+      "comment": "FR-AUTH-08 링크 (D-154)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이용약관"
+          }
+        }
+      }
+    },
+    "start.continueGoogle": {
+      "comment": "Google 로그인 버튼 (SCREENS SCR-START-01, 보드 Main.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google로 계속하기"
+          }
+        }
+      }
+    },
+    "start.continueKakao": {
+      "comment": "카카오 로그인 버튼 (SCREENS SCR-START-01, 보드 Main.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카카오로 계속하기"
+          }
+        }
+      }
+    },
+    "start.easyStart": {
+      "comment": "로그인 묶음 제목 (SCREENS SCR-START-01, 보드 Main.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "간편하게 시작하기"
+          }
+        }
+      }
+    },
+    "start.guest": {
+      "comment": "게스트 버튼 (SCREENS SCR-START-01, 보드 Main.dc.html, FR-AUTH-01)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게스트로 시작하기"
+          }
+        }
+      }
+    },
+    "start.guestDescription": {
+      "comment": "게스트 설명 (SCREENS SCR-START-01, 보드 Main.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인 없이 바로 써볼 수 있어요. 나중에 메뉴 › 계정에서 로그인하면 지금까지의 기록이 그대로 옮겨져요."
+          }
+        }
+      }
+    },
+    "start.intro": {
+      "comment": "소개 (SCREENS SCR-START-01, 보드 Main.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정도, 공지도, 메모도\n우리 둘만 보는 공간에."
+          }
+        }
+      }
+    },
+    "start.lastUsedBadge": {
+      "comment": "FR-AUTH-10 AC1 최근 사용 배지 (D-188)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 사용"
+          }
+        }
+      }
+    },
+    "start.logo": {
+      "comment": "로고 접근성 문구 (SCREENS SCR-START-01, 보드 Main.dc.html 20행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 원이 겹친 둘이서 로고"
+          }
+        }
+      }
+    },
+    "start.method.google": {
+      "comment": "FR-AUTH-10 수단 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google"
+          }
+        }
+      }
+    },
+    "start.method.kakao": {
+      "comment": "FR-AUTH-10 수단 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카카오"
+          }
+        }
+      }
+    },
+    "start.or": {
+      "comment": "구분선 (SCREENS SCR-START-01, 보드 Main.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "또는"
+          }
+        }
+      }
+    },
+    "start.otherMethod.body %@": {
+      "comment": "FR-AUTH-10 AC3 다른 수단 확인 다이얼로그 본문 (누른 수단)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 계정으로 로그인하면 새 계정이 만들어질 수 있어요. %@로 계속할까요?"
+          }
+        }
+      }
+    },
+    "start.otherMethod.confirm %@": {
+      "comment": "FR-AUTH-10 AC3 다른 수단 확인 버튼 (누른 수단)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@로 계속"
+          }
+        }
+      }
+    },
+    "start.otherMethod.title %@": {
+      "comment": "FR-AUTH-10 AC3 다른 수단 확인 다이얼로그 제목 (기억한 수단)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기에서는 %@로 로그인했어요"
+          }
+        }
+      }
+    },
+    "start.sessionReplaced": {
+      "comment": "FR-AUTH-02 AC3 다른 기기 로그인 스낵바 (D-51)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 기기에서 로그인해서 로그아웃됐어요"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
