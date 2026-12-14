@@ -118,7 +118,7 @@ public struct DuriseoCoachMark: View {
                 .foregroundStyle(DuriseoColor.ink900)
                 .fixedSize(horizontal: false, vertical: true)
                 // 화면 낭독기는 문구를 두 번 누르면 다음 단계로 (덮개 누르기와 같음)
-                .accessibilityAction(onNext)
+                .accessibilityAction { onNext() }
         }
         .padding(Metrics.bubblePadding)
         .background(RoundedRectangle(cornerRadius: DuriseoRadius.lg, style: .continuous).fill(DuriseoColor.surface0))
