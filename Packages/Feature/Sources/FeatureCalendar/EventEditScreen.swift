@@ -83,8 +83,8 @@ struct EventEditScreen: View {
             Text("event.edit.titleLabel", bundle: .module)
                 .duriseoTextStyle(.label)
                 .foregroundStyle(DuriseoColor.ink600)
-            TextField(text: Binding(get: { state.title }, set: { send(.titleChanged($0)) })) {
-                Text("event.edit.titlePlaceholder", bundle: .module)
+            TextField(text: Binding(get: { state.title }, set: { send(.titleChanged($0)) }), prompt: Text("event.edit.titlePlaceholder", bundle: .module)) {
+                Text("event.edit.titleLabel", bundle: .module)
             }
             .duriseoTextStyle(.titleInput)
             .foregroundStyle(DuriseoColor.ink900)
@@ -304,8 +304,8 @@ struct EventEditScreen: View {
             Text("event.edit.noteLabel", bundle: .module)
                 .duriseoTextStyle(.label)
                 .foregroundStyle(DuriseoColor.ink600)
-            TextField(text: Binding(get: { state.note }, set: { send(.noteChanged($0)) }), axis: .vertical) {
-                Text("event.edit.notePlaceholder", bundle: .module)
+            TextField(text: Binding(get: { state.note }, set: { send(.noteChanged($0)) }), prompt: Text("event.edit.notePlaceholder", bundle: .module), axis: .vertical) {
+                Text("event.edit.noteLabel", bundle: .module)
             }
             .lineLimit(2...)
             .duriseoTextStyle(.eventMemo)
