@@ -201,13 +201,14 @@ struct CalendarScreen: View {
     private var grid: some View {
         let days = state.month.gridDays
         let byDay = state.eventsByDay
+        let annByDay = state.anniversariesByDay
         let weeks = days.count / 7
         return VStack(spacing: 0) {
             ForEach(0..<weeks, id: \.self) { week in
                 HStack(spacing: 0) {
                     ForEach(0..<7, id: \.self) { column in
                         let day = days[week * 7 + column]
-                        dayCell(day, events: byDay[day] ?? [], column: column)
+                        dayCell(day, events: byDay[day] ?? [], anniversaries: annByDay[day] ?? [], column: column)
                     }
                 }
             }
@@ -221,7 +222,7 @@ struct CalendarScreen: View {
         }
     }
 
-    private func dayCell(_ day: LocalDate, events: [Event], column: Int) -> some View {
+    private func dayCell(_ day: LocalDate, events: [Event], anniversaries: [AnniversaryOccurrence], column: Int) -> some View {
         let inMonth = CalendarMonth.containing(day) == state.month
         let circle = Board.circleCollapsed + (Board.circleExpanded - Board.circleCollapsed) * fold
         let dotsOpacity = max(0, 1 - 2 * fold)
@@ -231,8 +232,8 @@ struct CalendarScreen: View {
                 dayNumber(day, inMonth: inMonth, column: column, size: circle)
                 ZStack(alignment: .top) {
                     if inMonth {
-                        dots(events).opacity(dotsOpacity)
-                        bars(events).opacity(barsOpacity)
+                        dots(events, hasAnniversary: !anniversaries.isEmpty).opacity(dotsOpacity)
+                        bars(events, anniversaries: anniversaries).opacity(barsOpacity)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .top)
@@ -249,7 +250,7 @@ struct CalendarScreen: View {
         }
         .buttonStyle(.plain)
         .disabled(!inMonth)
-        .accessibilityLabel(dayLabel(day, events: events))
+        .accessibilityLabel(dayLabel(day, events: events, anniversaries: anniversaries))
         .accessibilityAddTraits(day == state.selected ? .isSelected : [])
         .accessibilityAction(named: Text("calendar.addAction", bundle: .module)) { send(.addOnDay(day)) }
         .accessibilityHidden(!inMonth)
@@ -280,18 +281,38 @@ struct CalendarScreen: View {
             }
     }
 
-    private func dots(_ events: [Event]) -> some View {
+    /// 기념일이 있으면 `brand-500` 고리 하나 + 사람 색 점 2개 (D-65)
+    private func dots(_ events: [Event], hasAnniversary: Bool) -> some View {
         HStack(spacing: Board.dotGap) {
-            ForEach(state.dotTargets(for: events), id: \.self) { target in
+            if hasAnniversary {
+                Circle()
+                    .strokeBorder(DuriseoColor.brand500, lineWidth: Board.ringWidth)
+                    .frame(width: Board.ring, height: Board.ring)
+            }
+            ForEach(state.dotTargets(for: events, hasAnniversary: hasAnniversary), id: \.self) { target in
                 DuriseoColorDot(color(of: target), size: Board.dot)
             }
         }
         .frame(height: Board.dotRow)
     }
 
-    private func bars(_ events: [Event]) -> some View {
-        VStack(alignment: .leading, spacing: Board.barGap) {
-            ForEach(events.prefix(Board.maxBars)) { event in
+    /// 펼친 칸 막대: 기념일 먼저, 모두 합쳐 2개 + "+N" (D-157)
+    private func bars(_ events: [Event], anniversaries: [AnniversaryOccurrence]) -> some View {
+        let total = anniversaries.count + events.count
+        let shownAnniversaries = Array(anniversaries.prefix(Board.maxBars))
+        let shownEvents = Array(events.prefix(Board.maxBars - shownAnniversaries.count))
+        return VStack(alignment: .leading, spacing: Board.barGap) {
+            ForEach(Array(shownAnniversaries.enumerated()), id: \.offset) { _, anniversary in
+                Text(anniversary.name)
+                    .duriseoTextStyle(DuriseoTextStyle.dayBar.with(weight: 700))
+                    .foregroundStyle(DuriseoColor.brand700)
+                    .lineLimit(1)
+                    .padding(.horizontal, Board.barPadding)
+                    .frame(maxWidth: .infinity, minHeight: Board.barHeight, maxHeight: Board.barHeight, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: Board.barRadius, style: .continuous).fill(DuriseoColor.brand50))
+                    .overlay(RoundedRectangle(cornerRadius: Board.barRadius, style: .continuous).strokeBorder(DuriseoColor.brand500, lineWidth: 1))
+            }
+            ForEach(shownEvents) { event in
                 let token = color(of: state.target(of: event))
                 Text(event.title)
                     .duriseoTextStyle(.dayBar)
@@ -301,8 +322,8 @@ struct CalendarScreen: View {
                     .frame(maxWidth: .infinity, minHeight: Board.barHeight, maxHeight: Board.barHeight, alignment: .leading)
                     .background(RoundedRectangle(cornerRadius: Board.barRadius, style: .continuous).fill(token.color))
             }
-            if events.count > Board.maxBars {
-                Text("calendar.more \(String(events.count - Board.maxBars))", bundle: .module)
+            if total > Board.maxBars {
+                Text("calendar.more \(String(total - Board.maxBars))", bundle: .module)
                     .duriseoTextStyle(.dayBar)
                     .foregroundStyle(DuriseoColor.ink600)
                     .padding(.horizontal, Board.barPadding)
@@ -312,8 +333,11 @@ struct CalendarScreen: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func dayLabel(_ day: LocalDate, events: [Event]) -> Text {
+    private func dayLabel(_ day: LocalDate, events: [Event], anniversaries: [AnniversaryOccurrence]) -> Text {
         var text = String(localized: "calendar.dayLabel \(String(day.month)) \(String(day.day))", bundle: .module)
+        if !anniversaries.isEmpty {
+            text += String(localized: "calendar.dayLabel.anniversaries \(anniversaries.map(\.name).joined(separator: ", "))", bundle: .module)
+        }
         if !events.isEmpty {
             let summary = events.map { event in
                 String(localized: "calendar.eventSummary \(targetLabel(state.target(of: event))) \(event.title)", bundle: .module)
@@ -378,6 +402,7 @@ struct CalendarScreen: View {
     private var daySection: some View {
         let weeks = state.month.gridDays.count / 7
         let events = state.selectedEvents
+        let anniversaries = state.selectedAnniversaries
         return VStack(spacing: 0) {
             VStack(spacing: 0) {
                 Capsule()
@@ -387,18 +412,18 @@ struct CalendarScreen: View {
                     .frame(height: Board.handleArea)
                     .contentShape(Rectangle())
                     .accessibilityHidden(true)
-                dayHeader(count: events.count)
+                dayHeader(count: events.count + anniversaries.count)
             }
             .gesture(foldDrag(weeks: weeks))
             if state.isExpanded {
                 ScrollView {
-                    dayContent(events)
+                    dayContent(events, anniversaries: anniversaries)
                 }
                 .scrollDisabled(true)
                 .gesture(foldDrag(weeks: weeks))
             } else {
                 ScrollView {
-                    dayContent(events)
+                    dayContent(events, anniversaries: anniversaries)
                 }
                 .refreshable { await refresh() }
             }
@@ -435,8 +460,8 @@ struct CalendarScreen: View {
     }
 
     @ViewBuilder
-    private func dayContent(_ events: [Event]) -> some View {
-        if events.isEmpty {
+    private func dayContent(_ events: [Event], anniversaries: [AnniversaryOccurrence]) -> some View {
+        if events.isEmpty, anniversaries.isEmpty {
             VStack(spacing: Board.emptyGap) {
                 Text("calendar.empty", bundle: .module)
                     .duriseoTextStyle(.bodySmall)
@@ -453,16 +478,104 @@ struct CalendarScreen: View {
             .padding(.vertical, Board.emptyPadding)
         } else if state.isExpanded {
             LazyVStack(spacing: Board.rowGap) {
+                ForEach(Array(anniversaries.enumerated()), id: \.offset) { anniversaryRow($0.element) }
                 ForEach(events) { eventRow($0) }
             }
             .padding(.horizontal, Board.listPadding)
             .padding(.bottom, Board.listBottomExpanded)
         } else {
             LazyVStack(spacing: Board.cardGap) {
+                ForEach(Array(anniversaries.enumerated()), id: \.offset) { anniversaryCard($0.element) }
                 ForEach(events) { eventCard($0) }
             }
             .padding(.horizontal, Board.listPadding)
             .padding(.bottom, Board.listBottom)
+        }
+    }
+
+    /// 기념일 카드 (SCR-CAL-01 "기념일 카드", D-157): "기념일" 표시, 이름, 보조 줄, 자동은 그날의 D+N 알약·직접은 사람 태그. 누르면 SCR-ANNIV-01
+    private func anniversaryCard(_ anniversary: AnniversaryOccurrence) -> some View {
+        Button { send(.tapAnniversaries) } label: {
+            HStack(alignment: .top, spacing: Board.cardSpacing) {
+                Text("calendar.anniversary", bundle: .module)
+                    .duriseoTextStyle(.eventTime)
+                    .foregroundStyle(DuriseoColor.brand700)
+                    .frame(width: Board.timeWidth, alignment: .leading)
+                    .padding(.top, Board.timeTop)
+                VStack(alignment: .leading, spacing: Board.cardTextGap) {
+                    Text(anniversary.name)
+                        .duriseoTextStyle(.eventTitle)
+                        .foregroundStyle(DuriseoColor.ink900)
+                    Text(anniversaryMeta(anniversary))
+                        .duriseoTextStyle(.eventNote)
+                        .foregroundStyle(DuriseoColor.ink600)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                anniversaryTag(anniversary)
+            }
+            .padding(Board.cardPadding)
+            .background(RoundedRectangle(cornerRadius: DuriseoRadius.lg, style: .continuous).fill(DuriseoColor.brand50))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func anniversaryRow(_ anniversary: AnniversaryOccurrence) -> some View {
+        Button { send(.tapAnniversaries) } label: {
+            HStack(spacing: Board.rowSpacing) {
+                Circle()
+                    .strokeBorder(DuriseoColor.brand500, lineWidth: Board.rowRingWidth)
+                    .frame(width: Board.rowMark, height: Board.rowMark)
+                Text("calendar.anniversary", bundle: .module)
+                    .duriseoTextStyle(.personTag)
+                    .foregroundStyle(DuriseoColor.brand700)
+                    .frame(width: Board.rowTimeWidth, alignment: .leading)
+                Text(anniversary.name)
+                    .duriseoTextStyle(.eventRowTitle)
+                    .foregroundStyle(DuriseoColor.ink900)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text(anniversaryTagText(anniversary))
+                    .duriseoTextStyle(.personTag)
+                    .foregroundStyle(DuriseoColor.ink600)
+            }
+            .padding(.horizontal, Board.rowPadding)
+            .frame(height: Board.rowHeight)
+            .background(RoundedRectangle(cornerRadius: Board.rowRadius, style: .continuous).fill(DuriseoColor.brand50))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// 보조 줄 (D-157): "자동 기념일" / "내가·상대가 만든 기념일", 매년이면 " · 매년"
+    private func anniversaryMeta(_ anniversary: AnniversaryOccurrence) -> String {
+        let base: String = switch state.target(of: anniversary) {
+        case nil: String(localized: "anniversary.meta.auto", bundle: .module)
+        case .me: String(localized: "anniversary.meta.mine", bundle: .module)
+        default: String(localized: "anniversary.meta.partner", bundle: .module)
+        }
+        return anniversary.repeatsYearly ? String(localized: "anniversary.meta.yearly \(base)", bundle: .module) : base
+    }
+
+    private func anniversaryTagText(_ anniversary: AnniversaryOccurrence) -> String {
+        if let target = state.target(of: anniversary) { return targetLabel(target) }
+        if let number = state.dayNumber(of: anniversary) { return String(localized: "anniversary.dayNumber \(String(number))", bundle: .module) }
+        return ""
+    }
+
+    @ViewBuilder
+    private func anniversaryTag(_ anniversary: AnniversaryOccurrence) -> some View {
+        if let target = state.target(of: anniversary) {
+            personTag(target)
+        } else if let number = state.dayNumber(of: anniversary) {
+            Text("anniversary.dayNumber \(String(number))", bundle: .module)
+                .duriseoTextStyle(.personTag)
+                .foregroundStyle(DuriseoColor.ink900)
+                .padding(Board.dayNumberTagPadding)
+                .background(Capsule().fill(DuriseoColor.surface0))
+                .overlay(Capsule().strokeBorder(DuriseoColor.line200, lineWidth: 1))
         }
     }
 
@@ -698,10 +811,18 @@ enum CalendarSample {
         event("6", "엄마 생신", .allDay(start: LocalDate(year: 2026, month: 10, day: 24)!, end: LocalDate(year: 2026, month: 10, day: 24)!)),
     ]
 
-    static func state(me: Me = me(), expanded: Bool = false, selected: LocalDate = today, monthPicker: Bool = false, startDateSheet: Bool = false, snackbar: Bool = false, tutorial: Int? = nil) -> CalendarState {
+    /// 미리보기용 기념일: 자동 900일과 상대가 만든 매년 기념일이 같은 날
+    static let anniversaries: [AnniversaryOccurrence] = [
+        AnniversaryOccurrence(anniversaryId: nil, kind: .auto, name: "900일", date: LocalDate(year: 2026, month: 10, day: 17)!, daysLeft: 5, repeatsYearly: false, authorId: nil),
+        AnniversaryOccurrence(anniversaryId: "a1", kind: .custom, name: "처음 여행 간 날", date: LocalDate(year: 2026, month: 10, day: 17)!, daysLeft: 5, repeatsYearly: true, authorId: "partner"),
+        AnniversaryOccurrence(anniversaryId: "a2", kind: .custom, name: "엄마 생신", date: LocalDate(year: 2026, month: 10, day: 24)!, daysLeft: 12, repeatsYearly: true, authorId: "me"),
+    ]
+
+    static func state(me: Me = me(), expanded: Bool = false, selected: LocalDate = today, monthPicker: Bool = false, startDateSheet: Bool = false, snackbar: Bool = false, tutorial: Int? = nil, anniversaries: [AnniversaryOccurrence] = []) -> CalendarState {
         var state = CalendarState(today: today, timeZone: seoul)
         state.me = me
         state.events = events
+        state.anniversaries = anniversaries
         state.selected = selected
         state.isExpanded = expanded
         state.isMonthPickerOpen = monthPicker
@@ -736,6 +857,8 @@ private struct CalendarPreview: View {
 #Preview("캘린더 펼친 상태") { CalendarPreview(state: CalendarSample.state(expanded: true)) }
 #Preview("캘린더 개인 공간") { CalendarPreview(state: CalendarSample.state(me: CalendarSample.me(couple: false))) }
 #Preview("캘린더 처음 만난 날 없음") { CalendarPreview(state: CalendarSample.state(me: CalendarSample.me(startDate: nil))) }
+#Preview("캘린더 기념일 있는 날") { CalendarPreview(state: CalendarSample.state(selected: LocalDate(year: 2026, month: 10, day: 17)!, anniversaries: CalendarSample.anniversaries)) }
+#Preview("캘린더 기념일 펼친 상태") { CalendarPreview(state: CalendarSample.state(expanded: true, anniversaries: CalendarSample.anniversaries)) }
 #Preview("캘린더 빈 날") { CalendarPreview(state: CalendarSample.state(selected: LocalDate(year: 2026, month: 10, day: 14)!)) }
 #Preview("캘린더 연도와 월 시트") { CalendarPreview(state: CalendarSample.state(monthPicker: true)) }
 #Preview("캘린더 처음 만난 날 시트") { CalendarPreview(state: CalendarSample.state(me: CalendarSample.me(startDate: nil), startDateSheet: true)) }

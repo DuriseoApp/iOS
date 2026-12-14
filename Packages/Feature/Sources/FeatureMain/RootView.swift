@@ -2,6 +2,7 @@ import CoreCommon
 import CoreDesignSystem
 import Domain
 import FeatureAuth
+import FeatureAnniversary
 import FeatureCalendar
 import FeatureCouple
 import FeatureSettings
@@ -15,16 +16,18 @@ public struct MainDependencies: Sendable {
     public let me: any MeRepository
     public let couple: any CoupleRepository
     public let events: any EventRepository
+    public let anniversaries: any AnniversaryRepository
     public let tutorial: any TutorialRepository
     public let socialSignIn: any SocialSignIn
 
-    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, tutorial: any TutorialRepository, socialSignIn: any SocialSignIn) {
+    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, tutorial: any TutorialRepository, socialSignIn: any SocialSignIn) {
         self.networkMonitor = networkMonitor
         self.clock = clock
         self.auth = auth
         self.me = me
         self.couple = couple
         self.events = events
+        self.anniversaries = anniversaries
         self.tutorial = tutorial
         self.socialSignIn = socialSignIn
     }
@@ -33,8 +36,12 @@ public struct MainDependencies: Sendable {
         CoupleDependencies(auth: auth, me: me, couple: couple, networkMonitor: networkMonitor, clock: clock)
     }
 
+    var anniversaryDependencies: AnniversaryDependencies {
+        AnniversaryDependencies(me: me, anniversaries: anniversaries, couple: couple, clock: clock)
+    }
+
     var calendarDependencies: CalendarDependencies {
-        CalendarDependencies(me: me, events: events, couple: couple, tutorial: tutorial, clock: clock)
+        CalendarDependencies(me: me, events: events, anniversaries: anniversaries, couple: couple, tutorial: tutorial, clock: clock)
     }
 }
 
