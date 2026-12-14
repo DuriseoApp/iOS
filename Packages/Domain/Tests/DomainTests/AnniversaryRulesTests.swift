@@ -39,3 +39,26 @@ struct AnniversaryRulesTests {
         #expect(value.daysLeft == -3)
     }
 }
+
+@Suite("직접 기념일 작성 규칙 (FR-ANNIV-03, D-104, D-122)")
+struct AnniversaryEditRulesTests {
+    @Test("D-104 이름은 앞뒤 공백을 지우고 공백만 있으면 없는 것이다")
+    func name() {
+        #expect(AnniversaryRules.normalizeName("  처음 여행  ") == "처음 여행")
+        #expect(!AnniversaryRules.isNameValid("   "))
+        #expect(AnniversaryRules.isNameValid(" 가 "))
+    }
+
+    @Test("D-122 이름은 30 코드 포인트에서 더 입력되지 않는다")
+    func maxLength() {
+        let long = String(repeating: "가", count: 35)
+        #expect(AnniversaryRules.nameLength(AnniversaryRules.limitName(long)) == 30)
+        #expect(AnniversaryRules.limitName("짧은 이름") == "짧은 이름")
+    }
+
+    @Test("D-156 바꾼 것이 없으면 비어 있다")
+    func emptyPatch() {
+        #expect(AnniversaryPatch().isEmpty)
+        #expect(!AnniversaryPatch(repeatsYearly: false).isEmpty)
+    }
+}

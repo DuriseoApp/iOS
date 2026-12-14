@@ -61,9 +61,9 @@ public enum AnniversaryListIntent: Sendable {
     /// 앱으로 돌아왔다 (Q-27)
     case becameActive
     case tapBack
-    /// 앱바 추가 버튼·빈 화면 [기념일 추가]: SCR-ANNIV-02 (5-2)
+    /// 앱바 추가 버튼·빈 화면 [기념일 추가]: SCR-ANNIV-02
     case tapAdd
-    /// 다가오는 기념일 항목: 내가 만든 직접 기념일만 SCR-ANNIV-02 (5-2). 자동·상대 것은 반응 없음 (FR-ANNIV-02 AC3, FR-ANNIV-03 AC2)
+    /// 다가오는 기념일 항목: 내가 만든 직접 기념일만 SCR-ANNIV-02. 자동·상대 것은 반응 없음 (FR-ANNIV-02 AC3, FR-ANNIV-03 AC2)
     case tapItem(AnniversaryOccurrence)
     /// 지난 기념일 항목: 내가 만든 것만 (D-71)
     case tapPastItem(PastAnniversary)
@@ -75,10 +75,16 @@ public enum AnniversaryListIntent: Sendable {
     case startDateSaved(LocalDate)
     case dismissStartDate
     case snackbarDismissed
+    /// 위 작성·수정 화면이 닫히며 남긴 문구 (D-121)
+    case showMessage(String)
 }
 
 public enum AnniversaryListEffect: Equatable, Sendable {
     case close
+    /// SCR-ANNIV-02 새로 만들기
+    case openNew
+    /// SCR-ANNIV-02 고치기 (내가 만든 직접 기념일만)
+    case openEdit(AnniversaryEditTarget)
 }
 
 @MainActor @Observable
@@ -127,9 +133,17 @@ public final class AnniversaryListStore {
             refreshAll()
         case .tapBack:
             effectContinuation.yield(.close)
-        case .tapAdd, .tapItem, .tapPastItem:
-            // SCR-ANNIV-02는 5-2에서 잇는다
-            break
+        case .tapAdd:
+            effectContinuation.yield(.openNew)
+        case .tapItem(let item):
+            guard state.canEdit(item), let id = item.anniversaryId else { return }
+            effectContinuation.yield(.openEdit(AnniversaryEditTarget(id: id, name: item.name, date: item.date, repeatsYearly: item.repeatsYearly)))
+        case .tapPastItem(let item):
+            // 지난 기념일은 1회성이다 (API.md 3.3 `GET /anniversaries/past`)
+            guard state.isMine(item) else { return }
+            effectContinuation.yield(.openEdit(AnniversaryEditTarget(id: item.anniversaryId, name: item.name, date: item.date, repeatsYearly: false)))
+        case .showMessage(let text):
+            state.snackbar = SnackbarMessage(text)
         case .togglePast:
             state.isPastOpen.toggle()
         case .reachedUpcomingEnd:

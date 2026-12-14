@@ -534,3 +534,27 @@ public extension DuriseoBoard {
         public static let itemChevron: CGFloat = 18
     }
 }
+
+/// 직접 기념일 작성·수정의 보드 값 (`AnniversaryEdit.dc.html`, SCREENS SCR-ANNIV-02)
+public extension DuriseoBoard {
+    enum AnniversaryEdit {
+        /// 본문: 위 8, 좌우 20, 아래 28, 묶음 사이 24
+        public static let bodyPadding = EdgeInsets(top: 8, leading: 20, bottom: 28, trailing: 20)
+        public static let sectionGap: CGFloat = 24
+        /// 이름표와 입력 칸 사이 8, 입력 칸 높이 52, 좌우 16, 모서리 14
+        public static let labelGap: CGFloat = 8
+        public static let inputHeight: CGFloat = 52
+        public static let inputPadding: CGFloat = 16
+        public static let inputRadius: CGFloat = 14
+        /// 날짜·매년 반복 상자: 모서리 16, 줄 높이 56, 좌우 16, 아이콘 20, 아이콘과 글 사이 12. 매년 반복 줄은 위아래 10
+        public static let boxRadius: CGFloat = 16
+        public static let rowHeight: CGFloat = 56
+        public static let rowPadding: CGFloat = 16
+        public static let yearlyVertical: CGFloat = 10
+        public static let rowIcon: CGFloat = 20
+        public static let rowIconGap: CGFloat = 12
+        /// [기념일 삭제]: 높이 52, 모서리 16
+        public static let deleteHeight: CGFloat = 52
+        public static let deleteRadius: CGFloat = 16
+    }
+}

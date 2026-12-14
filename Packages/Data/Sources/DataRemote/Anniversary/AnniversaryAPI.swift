@@ -9,6 +9,12 @@ public protocol AnniversaryRemote: Sendable {
     func upcoming(cursor: String?, size: Int) async throws(DataError) -> PageResponse<AnniversaryOccurrence>
     /// `GET /anniversaries/past?cursor=&size=`
     func past(cursor: String?, size: Int) async throws(DataError) -> CountedPageResponse<PastAnniversary>
+    /// `POST /anniversaries` → 201 `Anniversary` (본문은 쓰지 않는다. 목록을 다시 받는다)
+    func create(_ anniversary: NewAnniversary) async throws(DataError)
+    /// `PATCH /anniversaries/{id}` (바꾼 필드만) → 200 `Anniversary`
+    func update(id: String, _ patch: AnniversaryPatch) async throws(DataError)
+    /// `DELETE /anniversaries/{id}` → 204
+    func delete(id: String) async throws(DataError)
 }
 
 public struct AnniversaryAPI: AnniversaryRemote {
@@ -33,6 +39,38 @@ public struct AnniversaryAPI: AnniversaryRemote {
 
     public func past(cursor: String?, size: Int) async throws(DataError) -> CountedPageResponse<PastAnniversary> {
         try await client.send(APIRequest(method: .get, path: "/anniversaries/past", query: Self.page(cursor, size)))
+    }
+
+    public func create(_ anniversary: NewAnniversary) async throws(DataError) {
+        let body = Body(name: anniversary.name, date: anniversary.date, repeatsYearly: anniversary.repeatsYearly)
+        try await client.send(try APIRequest.json(.post, "/anniversaries", body: body))
+    }
+
+    public func update(id: String, _ patch: AnniversaryPatch) async throws(DataError) {
+        let body = Body(name: patch.name, date: patch.date, repeatsYearly: patch.repeatsYearly)
+        try await client.send(try APIRequest.json(.patch, "/anniversaries/\(id)", body: body))
+    }
+
+    public func delete(id: String) async throws(DataError) {
+        try await client.send(APIRequest(method: .delete, path: "/anniversaries/\(id)"))
+    }
+
+    /// 없는 필드는 보내지 않는다 (`PATCH`는 바꾼 필드만, D-156)
+    private struct Body: Encodable {
+        let name: String?
+        let date: LocalDate?
+        let repeatsYearly: Bool?
+
+        func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(name, forKey: .name)
+            try container.encodeIfPresent(date, forKey: .date)
+            try container.encodeIfPresent(repeatsYearly, forKey: .repeatsYearly)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name, date, repeatsYearly
+        }
     }
 
     /// 커서는 해석하지 않고 앞 응답의 `nextCursor`를 그대로 보낸다. 없으면 첫 페이지 (API.md 1.1)

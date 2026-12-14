@@ -73,8 +73,38 @@ public struct PastAnniversaries: Equatable, Sendable {
     }
 }
 
+/// 새 직접 기념일 (`POST /anniversaries`, FR-ANNIV-03 AC1). 이름은 앞뒤 공백을 지운 값이다
+public struct NewAnniversary: Equatable, Sendable {
+    public let name: String
+    public let date: LocalDate
+    public let repeatsYearly: Bool
+
+    public init(name: String, date: LocalDate, repeatsYearly: Bool) {
+        self.name = name
+        self.date = date
+        self.repeatsYearly = repeatsYearly
+    }
+}
+
+/// 직접 기념일에서 바꾼 필드만 (`PATCH /anniversaries/{id}`, D-156). nil은 보내지 않는다
+public struct AnniversaryPatch: Equatable, Sendable {
+    public var name: String?
+    public var date: LocalDate?
+    public var repeatsYearly: Bool?
+
+    public init(name: String? = nil, date: LocalDate? = nil, repeatsYearly: Bool? = nil) {
+        self.name = name
+        self.date = date
+        self.repeatsYearly = repeatsYearly
+    }
+
+    public var isEmpty: Bool { name == nil && date == nil && repeatsYearly == nil }
+}
+
 /// 기념일 (FR-ANNIV). 화면은 기기 저장소 값(`observe…`)만 구독하고 서버 값은 `refresh…`·`loadMore…`가 넣는다.
-/// 같은 날 순서(자동 일수 → 자동 주년 → 직접, Q-15)는 서버 응답 순서 그대로 둔다
+/// 같은 날 순서(자동 일수 → 자동 주년 → 직접, Q-15)는 서버 응답 순서 그대로 둔다.
+/// 쓰기는 온라인에서만 한다(아니면 `DataError.offline`). 성공하면 다가오는·지난 목록과 마지막으로 불러온 달을 다시 받는다.
+/// 404 `NOT_FOUND`면 기기의 그 기념일을 지우고, 403 `NOT_AUTHOR`면 다시 불러온 뒤 오류를 던진다 (D-121)
 public protocol AnniversaryRepository: Sendable {
     /// 기기에 저장된 그 달 근처의 기념일 (앞뒤 하루 여유, 날짜순·서버 순서)
     func observeMonth(_ month: CalendarMonth) -> AsyncStream<[AnniversaryOccurrence]>
@@ -88,6 +118,12 @@ public protocol AnniversaryRepository: Sendable {
     func observePast() -> AsyncStream<PastAnniversaries>
     func refreshPast() async throws(DataError)
     func loadMorePast() async throws(DataError)
+    /// `POST /anniversaries`
+    func create(_ anniversary: NewAnniversary) async throws(DataError)
+    /// `PATCH /anniversaries/{id}` (바꾼 필드만)
+    func update(id: String, _ patch: AnniversaryPatch) async throws(DataError)
+    /// `DELETE /anniversaries/{id}`
+    func delete(id: String) async throws(DataError)
 }
 
 /// 기념일 화면 규칙 (FR-ANNIV-02 AC6, FR-ANNIV-04 AC1, D-117)
@@ -107,5 +143,31 @@ public enum AnniversaryRules {
     /// 직접 기념일을 고칠 수 있는지: 작성자만 (FR-ANNIV-03 AC2). 자동은 늘 아니다 (FR-ANNIV-02 AC3)
     public static func canEdit(_ occurrence: AnniversaryOccurrence, myId: String) -> Bool {
         occurrence.kind == .custom && occurrence.anniversaryId != nil && occurrence.authorId == myId
+    }
+}
+
+/// 직접 기념일 작성·수정 규칙 (FR-ANNIV-03, SCR-ANNIV-02)
+public extension AnniversaryRules {
+    /// 이름 최대 길이 (코드 포인트, D-122, API.md 3.3 "쓰기 규칙")
+    static let nameMax = 30
+
+    /// 앞뒤 공백을 지운 이름 (D-104)
+    static func normalizeName(_ name: String) -> String {
+        name.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// 공백만 있으면 이름이 없는 것이다 (D-104, D-122)
+    static func isNameValid(_ name: String) -> Bool {
+        !normalizeName(name).isEmpty
+    }
+
+    /// 앞에서부터 30 코드 포인트까지 자른다. 더 입력되지 않게 할 때 쓴다 (D-122)
+    static func limitName(_ name: String) -> String {
+        EventRules.limit(name, max: nameMax)
+    }
+
+    /// 글자 수 표시 "N / 30"의 N (코드 포인트)
+    static func nameLength(_ name: String) -> Int {
+        name.unicodeScalars.count
     }
 }

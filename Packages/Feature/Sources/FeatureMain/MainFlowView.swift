@@ -14,6 +14,7 @@ struct MainFlowView: View {
         case edit(String)
         case colors
         case anniversaries
+        case anniversaryEdit(AnniversaryEditMode)
     }
 
     private let dependencies: MainDependencies
@@ -24,6 +25,7 @@ struct MainFlowView: View {
     @State private var calendar: CalendarStore
     /// 위 화면이 닫히며 일정 상세에 남긴 안내 (탭 없는 화면이라 위에서 40)
     @State private var detailMessage: SnackbarMessage?
+    @State private var anniversaryMessage: SnackbarMessage?
 
     init(dependencies: MainDependencies, isCovered: Bool, openMenu: @escaping () -> Void) {
         self.dependencies = dependencies
@@ -68,9 +70,17 @@ struct MainFlowView: View {
         case .colors:
             ColorSettingsView(dependencies: settings) { close(count: 1, message: nil) }
         case .anniversaries:
-            AnniversaryListView(dependencies: dependencies.anniversaryDependencies) { effect in
+            AnniversaryListView(dependencies: dependencies.anniversaryDependencies, message: anniversaryMessage) { effect in
                 switch effect {
                 case .close: close(count: 1, message: nil)
+                case .openNew: path.append(.anniversaryEdit(.new))
+                case .openEdit(let target): path.append(.anniversaryEdit(.edit(target)))
+                }
+            }
+        case .anniversaryEdit(let mode):
+            AnniversaryEditView(mode: mode, dependencies: dependencies.anniversaryDependencies) { effect in
+                switch effect {
+                case .close(let message): close(count: 1, message: message)
                 }
             }
         }
@@ -91,6 +101,8 @@ struct MainFlowView: View {
         guard let message else { return }
         if case .detail = path.last {
             detailMessage = SnackbarMessage(message)
+        } else if case .anniversaries = path.last {
+            anniversaryMessage = SnackbarMessage(message)
         } else if path.isEmpty {
             calendar.send(.showMessage(message))
         }

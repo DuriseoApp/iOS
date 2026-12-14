@@ -90,6 +90,37 @@ public struct AnniversaryStore: Sendable {
         }
     }
 
+    // MARK: 지우기
+
+    /// 서버에 없는 직접 기념일(404)을 캘린더·다가오는·지난 목록에서 지운다 (D-121). 지난 목록에서 지우면 `totalCount`도 줄인다
+    public func delete(anniversaryId id: String) async throws {
+        try await database.writer.write { db in
+            for row in try Row.fetchAll(db, sql: "SELECT rowId, payload FROM anniversary_month") {
+                let payload: Data = row["payload"]
+                if (try? Self.decoder.decode(AnniversaryOccurrence.self, from: payload))?.anniversaryId == id {
+                    try db.execute(sql: "DELETE FROM anniversary_month WHERE rowId = ?", arguments: [row["rowId"] as Int64])
+                }
+            }
+            for row in try Row.fetchAll(db, sql: "SELECT position, payload FROM anniversary_upcoming") {
+                let payload: Data = row["payload"]
+                if (try? Self.decoder.decode(AnniversaryOccurrence.self, from: payload))?.anniversaryId == id {
+                    try db.execute(sql: "DELETE FROM anniversary_upcoming WHERE position = ?", arguments: [row["position"] as Int64])
+                }
+            }
+            var removed = 0
+            for row in try Row.fetchAll(db, sql: "SELECT position, payload FROM anniversary_past") {
+                let payload: Data = row["payload"]
+                if (try? Self.decoder.decode(PastAnniversary.self, from: payload))?.anniversaryId == id {
+                    try db.execute(sql: "DELETE FROM anniversary_past WHERE position = ?", arguments: [row["position"] as Int64])
+                    removed += 1
+                }
+            }
+            if removed > 0, let meta = try Self.meta(db, key: "pastCursor") {
+                try Self.setMeta(db, key: "pastCursor", text: meta.text, number: max(0, (meta.number ?? 0) - removed))
+            }
+        }
+    }
+
     // MARK: 공통
 
     private func observe<Value: Equatable & Sendable>(default fallback: Value, _ fetch: @escaping @Sendable (Database) throws -> Value) -> AsyncStream<Value> {
