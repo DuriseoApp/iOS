@@ -1,6 +1,6 @@
 # 단위 4: 캘린더
 
-> 브랜치: `feat/4-2-event-detail-edit` · PR: 4-1 #7(머지) · 상태: 4-2 범위 확인 중
+> 브랜치: `feat/4-2-event-detail-edit` · PR: 4-1 #7(머지), 4-2 #8 · 상태: 4-2 PR 완료
 > 기준: PRD v0.24 (Docs main `780fa99`), SCREENS.md SCR-CAL-01~03(캔버스 버전 45), API.md 3.3 일정, 1.1, 5장, design-system(하단 탭, FAB, 스낵바)
 
 사용자 결정 (2026-12-13):
@@ -91,11 +91,20 @@
 - (4-1) 펼친 칸의 위 줄 색: 보드 `#F1EEF4`는 토큰에 없어 가장 가까운 `line-100`을 쓴다.
 - (4-1) 화면에 들어온 것으로 보는 때: 처음 나타날 때, 캘린더 탭으로 돌아올 때, 전체 메뉴를 닫을 때, 앱으로 돌아올 때(Q-27).
 
+- (4-2) 시간 시트는 iOS 기본 `DatePicker(.wheel, .hourAndMinute)`(한국어 지역 고정)로 오전·오후·시·분 휠을 그린다. 분은 1분 단위.
+- (4-2) 스위치(하루 종일, 상대에게 알림 보내기)는 iOS 기본 `Toggle`(색 `brand-500`). 보드는 52×32 직접 그림이지만 iOS 기본 크기 51×31과 거의 같다.
+- (4-2) 날짜 칸 두 번 누르기 간격: UIKit은 기본값을 내주지 않아 Android `ViewConfiguration` 기본 300ms와 맞췄다(`DuriseoBoard.EventEdit.doubleTapInterval`).
+- (4-2) 일정 상세는 들어올 때 `GET /events/{id}`로 다시 읽는다. 404면 닫고 공통 오류, 그 밖의 실패(오프라인 포함)는 조용히 기기 값을 보여 준다(D-112와 같은 읽기 규칙).
+- (4-2) 위 화면이 닫히며 남긴 안내(알림 설정 실패, 404·403)는 드러난 화면이 보여 준다: 일정 상세면 위에서 40, 캘린더 홈이면 하단 탭 위.
+- (4-2) 쌓인 화면의 효과는 `.task` 대신 화면과 같은 수명의 `EffectRelay`가 받는다. `.task` 구독은 위에 화면이 쌓일 때 끊기고 AsyncStream이 끝나 돌아와도 다시 받을 수 없다.
+
 ## 다음 단계용 메모
 
 - (4-1) Domain `Event/`: `Event`(API 모양 그대로 Codable, `EventTiming`), `ReminderOption`, `EventTarget`, `EventRepository`(`observeMonth`·`refreshMonth`), `CalendarMonth`(범위·`gridDays`·`day(keeping:)`), `EventRules`(대상·걸친 날·정렬·점), `LocalDate.adding(days:)`·`weekday`.
 - (4-1) Data: `EventAPI`(`GET /events`), `EventStore`(GRDB `event` 테이블: id, startDay, endDay(종일은 날짜, 시간 일정은 UTC 날짜), payload JSON), `EventRepositoryImpl`(요청은 앞뒤 하루 여유, 지우는 범위는 그 달). 4-2에서 쓰기 API를 더할 때 성공 응답을 `EventStore`에 넣는 함수(upsert·delete)를 더한다.
 - (4-1) Feature: `CalendarStore`/`CalendarScreen`/`CalendarViews`(`CalendarView`, `CalendarOverlays`, `CalendarDependencies`). 시트·덮개는 `MainView`가 하단 탭 위에 `CalendarOverlays`로 그린다. 4-2에서 `CalendarEffect`에 일정 열기·새로 추가를 더하고 `tapAdd`·`tapEvent`·날짜 칸 두 번 누르기(D-173)를 잇는다. 탭 이동은 `FeatureMain`에서 한다.
+- (4-2) Domain: `NewEvent`, `EventPatch`(`NoteChange`), `EventRepository`에 `observeEvent`·`refreshEvent`·`create`·`update`·`delete`·`setReminder`, `EventRules`(제목·메모 길이, 종료 검사, 권한, 기본 시각). Data: `EventAPI` 쓰기 6개, `EventStore.upsert`·`delete`·`observe(id:)`, 리포지토리가 404면 기기에서 지우고 403 `NOT_AUTHOR`(수정·삭제)면 다시 읽는다.
+- (4-2) Feature: `EventDetailStore`/`EventDetailScreen`, `EventEditStore`/`EventEditScreen`(`TimeWheelSheet`, `ReminderChips`, `FlowLayout`), `EventFormat`. 이동은 `FeatureMain/MainFlowView`(NavigationStack: 상세·새로 추가·수정·우리 색상). 처음 만난 날 시트는 `StartDatePickerSheet(kind: .eventDate(title:))`로 일정 날짜 시트도 그린다.
 - (4-1) 보드 수치는 `DuriseoBoard.CalendarHome`, 글자 스타일은 `calendarTitle` 등(`DuriseoBoardStyles.swift` 끝).
 
 ## 리뷰 기록
@@ -105,4 +114,5 @@
 
 ## 남은 일
 
-- 4-2, 4-3
+- 4-3 튜토리얼
+- 일정 알림 푸시에서 들어오기(FR-NOTI-03)는 iOS에 없다(D-191). 알림 목록에서 들어오기는 단위 7

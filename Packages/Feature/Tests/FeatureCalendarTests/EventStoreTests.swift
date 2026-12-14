@@ -31,8 +31,8 @@ private func event(_ id: String = "e", author: String = "me", together: Bool = f
     return Event(id: id, title: "저녁", note: note, timing: timing, isTogether: together, authorId: author, updatedBy: nil, reminder: reminder.map { EventReminder(option: $0, fireAt: now) }, createdAt: .distantPast, updatedAt: .distantPast)
 }
 
-private let notFound = DataError.api(ApiError(code: "NOT_FOUND"))
-private let notAuthor = DataError.api(ApiError(code: "NOT_AUTHOR"))
+private let notFoundError = DataError.api(ApiError(code: "NOT_FOUND"))
+private let notAuthorError = DataError.api(ApiError(code: "NOT_AUTHOR"))
 
 @MainActor
 private func settle() async {
@@ -143,7 +143,7 @@ struct EventDetailStoreTests {
     @Test("D-111 상세 요청이 404면 닫고 앞 화면에 공통 오류")
     func notFound() async {
         let events = FakeEventRepository()
-        events.fail("get", with: notFound)
+        events.fail("get", with: notFoundError)
         let store = EventDetailStore(id: "e", me: FakeMeRepository(me: me()), events: events, timeZone: seoul)
         var effects = store.effects.makeAsyncIterator()
         store.send(.appeared)
@@ -185,7 +185,7 @@ struct EventDetailStoreTests {
     @Test("D-121 삭제가 403이면 공통 오류를 보여 주고 화면에 남는다")
     func notAuthor() async {
         let events = FakeEventRepository()
-        events.fail("delete", with: notAuthor)
+        events.fail("delete", with: notAuthorError)
         let store = await make(event(author: "partner", together: true), events: events)
         store.send(.confirmDelete)
         await store.waitForTasks()
@@ -468,7 +468,7 @@ struct EventEditStoreTests {
     func editNotFound() async {
         let events = FakeEventRepository()
         events.store(event(), id: "e")
-        events.fail("update", with: notFound)
+        events.fail("update", with: notFoundError)
         let store = await make(.edit("e"), events: events)
         var effects = store.effects.makeAsyncIterator()
         store.send(.titleChanged("x"))
@@ -480,7 +480,7 @@ struct EventEditStoreTests {
     func editNotAuthor() async {
         let events = FakeEventRepository()
         events.store(event(author: "partner", together: true), id: "e")
-        events.fail("update", with: notAuthor)
+        events.fail("update", with: notAuthorError)
         let store = await make(.edit("e"), events: events)
         var effects = store.effects.makeAsyncIterator()
         store.send(.titleChanged("x"))
