@@ -138,3 +138,59 @@ struct EventCodingTests {
         #expect(try decoder.decode(Event.self, from: encoder.encode(original)) == original)
     }
 }
+
+@Suite("일정 작성 규칙 (FR-CAL-02, FR-CAL-03, NFR-LIMIT-01)")
+struct EventEditRulesTests {
+    @Test("NFR-LIMIT-01 길이는 코드 포인트로 자른다")
+    func limit() {
+        #expect(EventRules.limit("가나다라", max: 3) == "가나다")
+        #expect(EventRules.limit("👍🏻ab", max: 3) == "👍🏻a")
+        #expect(EventRules.limit("짧음", max: 50) == "짧음")
+    }
+
+    @Test("D-89 제목은 앞뒤 공백을 지우고 공백뿐이면 없는 것이다")
+    func title() {
+        #expect(EventRules.normalizeTitle("  저녁 \n") == "저녁")
+        #expect(!EventRules.isTitleValid(" \t "))
+        #expect(EventRules.isTitleValid(" a "))
+    }
+
+    @Test("FR-CAL-02 AC8 D-114 Q-17 기본 시각은 다음 정시부터 1시간, 늦은 밤은 23:00~23:59")
+    func defaultTime() {
+        let morning = EventRules.defaultTimes(currentHour: 9)
+        #expect(morning.start == (10, 0) && morning.end == (11, 0))
+        let ten = EventRules.defaultTimes(currentHour: 22)
+        #expect(ten.start == (23, 0) && ten.end == (23, 59))
+        let late = EventRules.defaultTimes(currentHour: 23)
+        #expect(late.start == (23, 0) && late.end == (23, 59))
+        let nine = EventRules.defaultTimes(currentHour: 21)
+        #expect(nine.start == (22, 0) && nine.end == (23, 0))
+    }
+
+    @Test("FR-CAL-03 AC1 AC2 AC4 수정은 작성자와 함께 일정, 대상 바꾸기는 작성자만")
+    func canEdit() {
+        let mine = event("1", .allDay(start: day(2026, 1, 1), end: day(2026, 1, 1)))
+        let partnerTogether = event("2", .allDay(start: day(2026, 1, 1), end: day(2026, 1, 1)), author: "p", together: true)
+        let partnerOnly = event("3", .allDay(start: day(2026, 1, 1), end: day(2026, 1, 1)), author: "p")
+        #expect(EventRules.canEdit(mine, myId: "me") && EventRules.canChangeTarget(mine, myId: "me"))
+        #expect(EventRules.canEdit(partnerTogether, myId: "me") && !EventRules.canChangeTarget(partnerTogether, myId: "me"))
+        #expect(!EventRules.canEdit(partnerOnly, myId: "me"))
+    }
+
+    @Test("FR-CAL-02 AC3 종료가 시작과 같으면 되고 이르면 안 된다")
+    func endValid() {
+        #expect(EventRules.isEndValid(.allDay(start: day(2026, 1, 2), end: day(2026, 1, 2))))
+        #expect(!EventRules.isEndValid(.allDay(start: day(2026, 1, 2), end: day(2026, 1, 1))))
+        let start = Date(timeIntervalSince1970: 100)
+        #expect(EventRules.isEndValid(.timed(start: start, end: start)))
+        #expect(!EventRules.isEndValid(.timed(start: start, end: start.addingTimeInterval(-60))))
+    }
+
+    @Test("D-74 고를 수 있는 날짜는 1950-01-01 ~ 2050-12-31")
+    func selectable() {
+        #expect(EventRules.isSelectable(day(1950, 1, 1)))
+        #expect(EventRules.isSelectable(day(2050, 12, 31)))
+        #expect(!EventRules.isSelectable(day(1949, 12, 31)))
+        #expect(!EventRules.isSelectable(day(2051, 1, 1)))
+    }
+}

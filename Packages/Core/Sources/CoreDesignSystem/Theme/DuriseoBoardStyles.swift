@@ -347,3 +347,127 @@ public extension DuriseoBoard {
         public static let swipeDistance: CGFloat = 50
     }
 }
+
+/// 일정 상세·작성의 보드 값 (`EventDetail.dc.html`, `AddEvent.dc.html`, SCREENS SCR-CAL-02·03)
+public extension DuriseoTextStyle {
+    /// 일정 상세 제목 24 / 1.35 / 700, 자간 -0.01em (design-system "일정 상세 제목". 토큰에 없는 보드 값)
+    static let eventDetailTitle = DuriseoTextStyle(size: 24, lineHeight: 32.4, weight: 700, letterSpacingEm: -0.01, relativeTo: .title2)
+    /// 앱바 "수정"·"저장" 16 / 700
+    static let appBarAction = DuriseoTextStyle(size: 16, lineHeight: 22, weight: 700, relativeTo: .body)
+    /// 알림 칩 14 (고르면 600, 아니면 500)
+    static let reminderChip = DuriseoTextStyle(size: 14, lineHeight: 20, weight: 500, relativeTo: .callout)
+    /// 상세 메모 15 / 1.6
+    static let eventMemo = DuriseoTextStyle(size: 15, lineHeight: 24, weight: 400, relativeTo: .body)
+    /// 작성 화면 제목 칸 17
+    static let titleInput = DuriseoTextStyle(size: 17, lineHeight: 24, weight: 400, relativeTo: .headline)
+    /// 날짜·시간 칩 15 / 600
+    static let dateChip = DuriseoTextStyle(size: 15, lineHeight: 22, weight: 600, relativeTo: .subheadline)
+    /// 대상 칸 15 (고르면 700, 아니면 500)
+    static let whoBox = DuriseoTextStyle(size: 15, lineHeight: 22, weight: 500, relativeTo: .subheadline)
+    /// 작성 화면 행 글자 15
+    static let formRow = DuriseoTextStyle(size: 15, lineHeight: 22, weight: 400, relativeTo: .subheadline)
+}
+
+public extension DuriseoBoard {
+    enum EventDetail {
+        /// 본문: 위 4, 좌우 20, 아래 28, 묶음 사이 20, 제목 묶음 사이 10
+        public static let bodyPadding = EdgeInsets(top: 4, leading: 20, bottom: 28, trailing: 20)
+        public static let sectionGap: CGFloat = 20
+        public static let titleGap: CGFloat = 10
+        /// 대상 알약: 안쪽 3·8·3·10, 점 8, 사이 5
+        public static let whoPadding = EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 10)
+        public static let whoDot: CGFloat = 8
+        public static let whoGap: CGFloat = 5
+        /// 정보 묶음: 모서리 16, 줄 최소 52(작성 줄 56), 안쪽 14·16(작성 줄 12·16), 사이 12, 아이콘 20(위 1), 이름 칸 52
+        public static let infoRadius: CGFloat = 16
+        public static let rowMinHeight: CGFloat = 52
+        public static let authorRowMinHeight: CGFloat = 56
+        public static let rowPadding = EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 16)
+        public static let authorRowPadding = EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16)
+        public static let rowSpacing: CGFloat = 12
+        public static let rowIcon: CGFloat = 20
+        public static let labelWidth: CGFloat = 52
+        /// 메모: 제목과 사이 8, 안쪽 14·16, 모서리 14
+        public static let memoGap: CGFloat = 8
+        public static let memoPadding = EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 16)
+        public static let memoRadius: CGFloat = 14
+        /// 내 알림: 제목과 칩 사이 10, 제목 아이콘 16·사이 6, 칩 높이 40·좌우 14·사이 8
+        public static let reminderGap: CGFloat = 10
+        public static let reminderIcon: CGFloat = 16
+        public static let reminderIconGap: CGFloat = 6
+        public static let chipHeight: CGFloat = 40
+        public static let chipPadding: CGFloat = 14
+        public static let chipGap: CGFloat = 8
+        /// 삭제 줄: 안쪽 12·20·32, 버튼 높이 52, 모서리 14
+        public static let deleteBarPadding = EdgeInsets(top: 12, leading: 20, bottom: 32, trailing: 20)
+        public static let deleteHeight: CGFloat = 52
+        public static let deleteRadius: CGFloat = 14
+        /// 앱바 글자 버튼: 높이 48, 좌우 14. 앱바 좌우 8
+        public static let textButtonPadding: CGFloat = 14
+        public static let appBarPadding: CGFloat = 8
+        /// 탭이 없는 화면의 스낵바: 위에서 40 (사용자 결정 2026-11-06)
+        public static let snackbarTop: CGFloat = 40
+    }
+
+    enum EventEdit {
+        /// 본문: 위 8, 좌우 20, 아래 24, 묶음 사이 20, 이름과 칸 사이 8
+        public static let bodyPadding = EdgeInsets(top: 8, leading: 20, bottom: 24, trailing: 20)
+        public static let sectionGap: CGFloat = 20
+        public static let labelGap: CGFloat = 8
+        /// 제목 칸: 높이 52, 좌우 16, 모서리 14
+        public static let inputHeight: CGFloat = 52
+        public static let inputPadding: CGFloat = 16
+        public static let inputRadius: CGFloat = 14
+        /// 색상 변경 링크: 높이 36, 왼쪽 10, 아이콘 16, 사이 4
+        public static let colorLinkHeight: CGFloat = 36
+        public static let colorLinkLeading: CGFloat = 10
+        public static let colorLinkIcon: CGFloat = 16
+        public static let colorLinkGap: CGFloat = 4
+        /// 대상 칸: 높이 48, 모서리 14, 사이 8(두 칸 사이도 8), 점 14, 체크 16, 고르면 테두리 2
+        public static let whoHeight: CGFloat = 48
+        public static let whoRadius: CGFloat = 14
+        public static let whoGap: CGFloat = 6
+        public static let whoColumnGap: CGFloat = 8
+        public static let whoDot: CGFloat = 14
+        public static let whoCheck: CGFloat = 16
+        public static let whoSelectedBorder: CGFloat = 2
+        /// 읽기 전용 대상: 높이 36, 좌우 12, 모서리 12, 점 10, 사이 6, 안내와 사이 10
+        public static let readOnlyHeight: CGFloat = 36
+        public static let readOnlyPadding: CGFloat = 12
+        public static let readOnlyRadius: CGFloat = 12
+        public static let readOnlyDot: CGFloat = 10
+        public static let readOnlyGap: CGFloat = 6
+        public static let readOnlyNoteGap: CGFloat = 10
+        /// 일정 묶음: 모서리 16, 줄 56, 왼쪽 16·오른쪽 10(날짜 줄), 이름 아이콘 20·사이 12, 종료 이름 왼쪽 32
+        public static let boxRadius: CGFloat = 16
+        public static let rowHeight: CGFloat = 56
+        public static let rowLeading: CGFloat = 16
+        public static let dateRowTrailing: CGFloat = 10
+        public static let rowIcon: CGFloat = 20
+        public static let rowIconGap: CGFloat = 12
+        public static let endLabelLeading: CGFloat = 32
+        /// 날짜·시간 칩: 높이 36, 좌우 10, 모서리 10, 사이 6, 오류 테두리 1.5
+        public static let chipHeight: CGFloat = 36
+        public static let chipPadding: CGFloat = 10
+        public static let chipRadius: CGFloat = 10
+        public static let chipGap: CGFloat = 6
+        public static let chipErrorBorder: CGFloat = 1.5
+        /// 종료 오류 줄: 안쪽 0·16·12·48, 아이콘 16, 사이 6
+        public static let errorPadding = EdgeInsets(top: 0, leading: 48, bottom: 12, trailing: 16)
+        public static let errorIcon: CGFloat = 16
+        public static let errorGap: CGFloat = 6
+        /// 메모 칸: 안쪽 14·16, 두 줄 높이
+        public static let memoPadding = EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 16)
+        public static let memoMinHeight: CGFloat = 76
+        /// 알림 보내기 카드: 안쪽 14·16, 모서리 16, 사이 12, 글자 사이 2
+        public static let notifyPadding = EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 16)
+        public static let notifyRadius: CGFloat = 16
+        public static let notifyGap: CGFloat = 12
+        public static let notifyTextGap: CGFloat = 2
+        /// 알림 시트: 제목과 설명 사이 6, 칩 위 4·아래 8
+        public static let sheetTitleGap: CGFloat = 6
+        public static let sheetChipsPadding = EdgeInsets(top: 4, leading: 0, bottom: 8, trailing: 0)
+        /// 두 번 누르기 간격 (D-173 "플랫폼 기본값": UIKit은 값을 내주지 않아 Android `ViewConfiguration` 기본 300ms와 맞춘다)
+        public static let doubleTapInterval: TimeInterval = 0.3
+    }
+}

@@ -42,6 +42,46 @@ public struct EventStore: Sendable {
         }
     }
 
+    /// 일정 하나를 넣거나 바꾼다 (쓰기 응답, `GET /events/{id}`)
+    public func upsert(_ event: Event) async throws {
+        let keys = Self.dayKeys(of: event)
+        let payload = try Self.encoder.encode(event)
+        try await database.writer.write { db in
+            try db.execute(sql: "INSERT OR REPLACE INTO event (id, startDay, endDay, payload) VALUES (?, ?, ?, ?)", arguments: [event.id, keys.start, keys.end, payload])
+        }
+    }
+
+    public func delete(id: String) async throws {
+        try await database.writer.write { db in
+            try db.execute(sql: "DELETE FROM event WHERE id = ?", arguments: [id])
+        }
+    }
+
+    /// 저장된 일정 하나. 없으면 nil
+    public func current(id: String) async throws -> Event? {
+        let payload = try await database.writer.read { db in
+            try Data.fetchOne(db, sql: "SELECT payload FROM event WHERE id = ?", arguments: [id])
+        }
+        return payload.flatMap { try? Self.decoder.decode(Event.self, from: $0) }
+    }
+
+    /// 일정 하나. 지워지면 nil을 내보낸다
+    public func observe(id: String) -> AsyncStream<Event?> {
+        let observation = ValueObservation.tracking { db in
+            try Data.fetchOne(db, sql: "SELECT payload FROM event WHERE id = ?", arguments: [id])
+        }
+        .removeDuplicates()
+        let writer = database.writer
+        return AsyncStream { continuation in
+            let cancellable = observation.start(in: writer, scheduling: .async(onQueue: .main)) { _ in
+                continuation.yield(nil)
+            } onChange: { payload in
+                continuation.yield(payload.flatMap { try? Self.decoder.decode(Event.self, from: $0) })
+            }
+            continuation.onTermination = { _ in cancellable.cancel() }
+        }
+    }
+
     static func dayKeys(of event: Event) -> (start: Int, end: Int) {
         let utc = TimeZone(identifier: "UTC")!
         return (EventRules.firstDay(of: event, in: utc).daysSince1970, EventRules.lastDay(of: event, in: utc).daysSince1970)

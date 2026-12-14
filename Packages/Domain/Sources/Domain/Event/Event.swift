@@ -136,10 +136,69 @@ public enum EventTarget: Equatable, Hashable, Sendable {
     case together
 }
 
-/// 일정 (FR-CAL). 화면은 `observeMonth`만 구독하고 서버 값은 `refreshMonth`가 기기 저장소에 넣는다 (docs/ARCHITECTURE.md 2장)
+/// 새 일정 (`POST /events`). 개인 공간이면 `isTogether`·`notifyPartner`를 보내지 않는다(nil)
+public struct NewEvent: Equatable, Sendable {
+    public let title: String
+    public let note: String?
+    public let timing: EventTiming
+    public let isTogether: Bool?
+    public let notifyPartner: Bool?
+
+    public init(title: String, note: String?, timing: EventTiming, isTogether: Bool?, notifyPartner: Bool?) {
+        self.title = title
+        self.note = note
+        self.timing = timing
+        self.isTogether = isTogether
+        self.notifyPartner = notifyPartner
+    }
+}
+
+/// 일정 메모 바꾸기 (`PATCH`에서 `note: null`은 지우기, 없으면 그대로)
+public enum NoteChange: Equatable, Sendable {
+    case keep
+    case clear
+    case set(String)
+}
+
+/// 일정 수정 (`PATCH /events/{id}`). nil·`.keep`인 필드는 보내지 않는다. `timing`을 보내면 `isAllDay`·`start`·`end`를 함께 보낸다
+public struct EventPatch: Equatable, Sendable {
+    public var title: String?
+    public var note: NoteChange
+    public var timing: EventTiming?
+    public var isTogether: Bool?
+
+    public init(title: String? = nil, note: NoteChange = .keep, timing: EventTiming? = nil, isTogether: Bool? = nil) {
+        self.title = title
+        self.note = note
+        self.timing = timing
+        self.isTogether = isTogether
+    }
+
+    public var isEmpty: Bool { title == nil && note == .keep && timing == nil && isTogether == nil }
+}
+
+/// 일정 (FR-CAL). 화면은 기기 저장소 값(`observe…`)만 구독하고, 서버 값은 각 함수가 기기 저장소에 넣는다 (docs/ARCHITECTURE.md 2장).
+/// 쓰기는 온라인에서만 한다(아니면 `DataError.offline`). 404 `NOT_FOUND`면 기기의 그 일정을 지우고, 403 `NOT_AUTHOR`면 그 일정을 다시 읽은 뒤 오류를 던진다 (D-111, D-121)
 public protocol EventRepository: Sendable {
     /// 기기에 저장된 일정 중 그 달에 걸칠 수 있는 것 (앞뒤 하루 여유. 날짜별 나눔은 `EventRules`가 기기 시간대로 한다)
     func observeMonth(_ month: CalendarMonth) -> AsyncStream<[Event]>
     /// 그 달의 `GET /events`(앞뒤 하루 여유, Q-19)를 받아 그 달에 걸친 저장된 일정을 바꾼다 (NFR-SYNC-02)
     func refreshMonth(_ month: CalendarMonth) async throws(DataError)
+    /// 기기에 저장된 일정 하나. 지워지면 nil
+    func observeEvent(id: String) -> AsyncStream<Event?>
+    /// `GET /events/{id}`로 다시 읽어 저장한다
+    func refreshEvent(id: String) async throws(DataError)
+    /// `POST /events`
+    func create(_ event: NewEvent) async throws(DataError) -> Event
+    /// `PATCH /events/{id}`
+    func update(id: String, _ patch: EventPatch) async throws(DataError) -> Event
+    /// `DELETE /events/{id}`
+    func delete(id: String) async throws(DataError)
+    /// 내 알림: 값이면 `PUT …/reminder`, nil이면 `DELETE …/reminder` (FR-CAL-05)
+    func setReminder(id: String, _ option: ReminderOption?) async throws(DataError)
+}
+
+public extension ReminderOption {
+    /// 종일 일정의 선택지인지 (FR-CAL-05 AC1·AC2)
+    var isForAllDay: Bool { self == .allDay9AM || self == .allDayPrev9AM }
 }

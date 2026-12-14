@@ -74,7 +74,10 @@ public enum CalendarIntent: Sendable {
     case appeared
     /// 앱으로 돌아왔다: 보이는 달을 다시 불러온다 (Q-27 기본값)
     case becameActive
+    /// 날짜 칸 누르기: 바로 고르고, 같은 칸을 빨리 한 번 더 누르면 그 날로 "새로 추가" (D-173)
     case selectDay(LocalDate)
+    /// 날짜 칸의 접근성 동작 "새로 추가" (D-173)
+    case addOnDay(LocalDate)
     case previousMonth
     case nextMonth
     /// 월 제목: "연도와 월" 시트 (D-167)
@@ -90,15 +93,19 @@ public enum CalendarIntent: Sendable {
     case tapNotifications
     /// "함께한 지 D+N ›"·"기념일 ›": SCR-ANNIV-01은 단위 5
     case tapAnniversaries
-    /// FAB·"이 날에 추가하기": SCR-CAL-03은 4-2
+    /// FAB·"이 날에 추가하기": 선택한 날로 SCR-CAL-03 (FR-CAL-02 AC9)
     case tapAdd
-    /// 일정 카드: SCR-CAL-02는 4-2
+    /// 일정 카드: SCR-CAL-02
     case tapEvent(String)
+    /// 위 화면(일정 상세·작성)이 닫히며 남긴 안내
+    case showMessage(String)
     case snackbarDismissed
 }
 
 public enum CalendarEffect: Equatable, Sendable {
     case openMenu
+    case openEvent(String)
+    case newEvent(LocalDate)
 }
 
 @MainActor @Observable
@@ -115,6 +122,8 @@ public final class CalendarStore {
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var meTask: Task<Void, Never>?
     @ObservationIgnored private var monthTask: Task<Void, Never>?
+    /// 마지막으로 누른 날짜 칸과 시각 (두 번 누르기, D-173)
+    @ObservationIgnored private var lastTap: (day: LocalDate, at: Date)?
 
     public init(me: any MeRepository, events: any EventRepository, couple: any CoupleRepository, clock: any AppClock, timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
         meRepository = me
@@ -147,6 +156,17 @@ public final class CalendarStore {
         case .selectDay(let day):
             guard CalendarMonth.containing(day) == state.month else { return }
             state.selected = day
+            let now = clock.now
+            if let last = lastTap, last.day == day, now.timeIntervalSince(last.at) <= DuriseoBoard.EventEdit.doubleTapInterval {
+                lastTap = nil
+                effectContinuation.yield(.newEvent(day))
+            } else {
+                lastTap = (day, now)
+            }
+        case .addOnDay(let day):
+            guard CalendarMonth.containing(day) == state.month else { return }
+            state.selected = day
+            effectContinuation.yield(.newEvent(day))
         case .previousMonth:
             if let month = state.month.previous { move(to: month) }
         case .nextMonth:
@@ -168,7 +188,13 @@ public final class CalendarStore {
             if !state.isLoading { state.isStartDatePickerOpen = false }
         case .tapMenu:
             effectContinuation.yield(.openMenu)
-        case .tapNotifications, .tapAnniversaries, .tapAdd, .tapEvent:
+        case .tapAdd:
+            effectContinuation.yield(.newEvent(state.selected))
+        case .tapEvent(let id):
+            effectContinuation.yield(.openEvent(id))
+        case .showMessage(let text):
+            state.snackbar = SnackbarMessage(text)
+        case .tapNotifications, .tapAnniversaries:
             break
         case .snackbarDismissed:
             state.snackbar = nil

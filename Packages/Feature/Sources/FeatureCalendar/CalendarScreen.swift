@@ -245,6 +245,7 @@ struct CalendarScreen: View {
         .disabled(!inMonth)
         .accessibilityLabel(dayLabel(day, events: events))
         .accessibilityAddTraits(day == state.selected ? .isSelected : [])
+        .accessibilityAction(named: Text("calendar.addAction", bundle: .module)) { send(.addOnDay(day)) }
         .accessibilityHidden(!inMonth)
     }
 
