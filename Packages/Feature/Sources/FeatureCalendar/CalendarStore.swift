@@ -20,6 +20,8 @@ public struct CalendarState: Equatable, Sendable {
     /// 처음 만난 날 저장 중 (요청 중 덮개)
     public var isLoading = false
     public var snackbar: SnackbarMessage?
+    /// 튜토리얼 단계 1~5. nil이면 없음 (FR-CAL-06)
+    public var tutorialStep: Int?
 
     public init(today: LocalDate, timeZone: TimeZone) {
         self.today = today
@@ -89,6 +91,14 @@ public enum CalendarIntent: Sendable {
     case startDateSaved(LocalDate)
     case dismissStartDate
     case tapMenu
+    /// 캘린더가 가려졌다 (다른 탭, 전체 메뉴, 일정 화면, 연결 완료 시트)
+    case disappeared
+    /// 튜토리얼: 아무 곳이나 누르면 다음, 5단계에서 닫힘 (FR-CAL-06 AC3)
+    case tutorialNext
+    /// 튜토리얼 [건너뛰기] (FR-CAL-06 AC3)
+    case tutorialSkip
+    /// 전체 메뉴 "튜토리얼 다시 보기": 본 기록과 상관없이 1단계부터 (FR-SET-02 AC5, D-169. 메뉴 행은 단위 8)
+    case showTutorial
     /// 알림 버튼: SCR-NOTI-01은 단위 7 (사용자 결정 4: 지금은 동작 없음)
     case tapNotifications
     /// "함께한 지 D+N ›"·"기념일 ›": SCR-ANNIV-01은 단위 5
@@ -116,6 +126,7 @@ public final class CalendarStore {
     private let meRepository: any MeRepository
     private let events: any EventRepository
     private let couple: any CoupleRepository
+    private let tutorial: any TutorialRepository
     private let clock: any AppClock
     private let timeZone: @Sendable () -> TimeZone
     private let effectContinuation: AsyncStream<CalendarEffect>.Continuation
@@ -124,11 +135,14 @@ public final class CalendarStore {
     @ObservationIgnored private var monthTask: Task<Void, Never>?
     /// 마지막으로 누른 날짜 칸과 시각 (두 번 누르기, D-173)
     @ObservationIgnored private var lastTap: (day: LocalDate, at: Date)?
+    @ObservationIgnored private var isVisible = false
+    @ObservationIgnored private var tutorialReplayRequested = false
 
-    public init(me: any MeRepository, events: any EventRepository, couple: any CoupleRepository, clock: any AppClock, timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
+    public init(me: any MeRepository, events: any EventRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock, timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
         meRepository = me
         self.events = events
         self.couple = couple
+        self.tutorial = tutorial
         self.clock = clock
         self.timeZone = timeZone
         let zone = timeZone()
@@ -150,6 +164,8 @@ public final class CalendarStore {
             startObservingMe()
             if monthTask == nil { observeMonth() }
             refreshMonth()
+            isVisible = true
+            evaluateTutorial()
         case .becameActive:
             updateToday()
             refreshMonth()
@@ -188,6 +204,18 @@ public final class CalendarStore {
             if !state.isLoading { state.isStartDatePickerOpen = false }
         case .tapMenu:
             effectContinuation.yield(.openMenu)
+        case .disappeared:
+            // 단계는 두고 가리기만 한다 (MainView가 보일 때만 그린다)
+            isVisible = false
+        case .tutorialNext:
+            if let step = state.tutorialStep {
+                state.tutorialStep = step < Self.tutorialSteps ? step + 1 : nil
+            }
+        case .tutorialSkip:
+            state.tutorialStep = nil
+        case .showTutorial:
+            tutorialReplayRequested = true
+            evaluateTutorial()
         case .tapAdd:
             effectContinuation.yield(.newEvent(state.selected))
         case .tapEvent(let id):
@@ -198,6 +226,20 @@ public final class CalendarStore {
             break
         case .snackbarDismissed:
             state.snackbar = nil
+        }
+    }
+
+    static let tutorialSteps = 5
+
+    /// 캘린더가 보이고 시트가 없을 때: 다시 보기 요청이 있으면, 아니면 이 기기에서 처음이면 1단계부터 (FR-CAL-06 AC1·AC4, D-169).
+    /// 처음 띄울 때 본 것으로 저장한다
+    private func evaluateTutorial() {
+        guard isVisible, state.tutorialStep == nil, !state.isMonthPickerOpen, !state.isStartDatePickerOpen, !state.isLoading else { return }
+        if tutorialReplayRequested {
+            tutorialReplayRequested = false
+            state.tutorialStep = 1
+        } else if tutorial.markCalendarTutorialShownIfFirst() {
+            state.tutorialStep = 1
         }
     }
 

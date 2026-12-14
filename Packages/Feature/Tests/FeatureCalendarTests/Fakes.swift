@@ -190,3 +190,21 @@ final class FakeEventRepository: EventRepository, @unchecked Sendable {
         try record("reminder \(id) \(option?.rawValue ?? "none")", key: "reminder")
     }
 }
+
+final class FakeTutorialRepository: TutorialRepository, @unchecked Sendable {
+    let first = OSAllocatedUnfairLock(initialState: false)
+    let asked = OSAllocatedUnfairLock(initialState: 0)
+
+    /// - Parameter firstTime: 이 기기에서 처음인지 (기본은 이미 봄)
+    init(firstTime: Bool = false) {
+        first.withLock { $0 = firstTime }
+    }
+
+    func markCalendarTutorialShownIfFirst() -> Bool {
+        asked.withLock { $0 += 1 }
+        return first.withLock { value in
+            defer { value = false }
+            return value
+        }
+    }
+}

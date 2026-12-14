@@ -51,6 +51,9 @@ public struct DuriseoBottomNav: View {
         .accessibilityLabel(String(localized: "bottomNav.accessibilityLabel", bundle: .module))
     }
 
+    /// 하단 탭 칸의 코치 마크 대상 이름
+    public static func coachMarkID(_ itemID: String) -> String { "bottomNav.\(itemID)" }
+
     private func tab(_ item: DuriseoBottomNavItem, selected: Bool) -> some View {
         Button {
             onSelect(item.id)
@@ -71,6 +74,8 @@ public struct DuriseoBottomNav: View {
                     .foregroundStyle(selected ? DuriseoColor.ink900 : DuriseoColor.ink500)
                     .lineLimit(1)
             }
+            // 튜토리얼 구멍은 탭 칸 전체가 아니라 아이콘 알약과 이름을 감싼다 (SCREENS SCR-CAL-01 "튜토리얼" 4단계)
+            .coachMarkTarget(Self.coachMarkID(item.id))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
         }
