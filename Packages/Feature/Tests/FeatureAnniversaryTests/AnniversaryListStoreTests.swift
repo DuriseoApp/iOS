@@ -123,7 +123,8 @@ struct AnniversaryListStoreTests {
         store.send(.togglePast)
         #expect(store.state.isPastOpen)
         #expect(store.state.isMine(past.items[0]))
-        #expect(!(await make()).state.showsPast)
+        let none = await make()
+        #expect(!none.state.showsPast)
     }
 
     @Test("FR-ANNIV-04 AC4 처음 만난 날이 없는 커플은 안내 카드를 보이고 저장하면 PATCH space")
