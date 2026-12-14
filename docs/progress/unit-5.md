@@ -1,6 +1,6 @@
 # 단위 5: 기념일
 
-> 브랜치: `feat/5-anniversary`(5-1), `feat/5-anniversary-edit`(5-2) · PR: #10 (5-1, 머지 완료) · 상태: 5-2 구현 중 (CI 확인)
+> 브랜치: `feat/5-anniversary`(5-1), `feat/5-anniversary-edit`(5-2) · PR: #10 (5-1, 머지 완료), #11 (5-2) · 상태: 5-2 PR 완료 (#11)
 > 기준: PRD v0.24 (FR-ANNIV-01~04, FR-CAL-01 AC2·AC8, D-65, D-71, D-75, D-104~D-106, D-117, D-121~D-123, D-156, D-157, Q-15, Q-19), SCREENS.md SCR-CAL-01·SCR-ANNIV-01·02, API.md 3.3 기념일 6개 경로·"같은 날 순서"·"커서 정렬 키"
 
 사용자 결정 (2026-12-14):
@@ -35,17 +35,17 @@
 
 | ID | 내용 | 테스트 |
 | --- | --- | --- |
-| API `POST /anniversaries` | `{name, date, repeatsYearly}` → 201. 성공하면 다가오는·지난 목록과 마지막으로 본 달을 다시 받는다 | `AnniversaryAPITests` create / `AnniversaryRepositoryTests` createRefreshes |
+| API `POST /anniversaries` | `{name, date, repeatsYearly}` → 201. 성공하면 다가오는·지난 목록과 마지막으로 본 달을 다시 받는다 | `AnniversaryAPITests` create / `AnniversaryRepositoryTests` createRefreshes, writeOffline |
 | API `PATCH /anniversaries/{id}` | 바꾼 필드만 보낸다 (D-156) | `AnniversaryAPITests` update / `AnniversaryRepositoryTests` updateRefreshes |
-| API `DELETE /anniversaries/{id}` | 204 | `AnniversaryAPITests` delete / `AnniversaryRepositoryTests` deleteRefreshes |
-| FR-ANNIV-03 AC1, D-104 | 이름(앞뒤 공백 지움)·날짜·"매년 반복"으로 저장. 쓰기는 온라인에서만 (NFR-OFF-02) | `AnniversaryEditStoreTests` create, trimsName, offline |
-| FR-ANNIV-03 AC4, D-122 | 새로 열면 날짜 오늘(기기 기준)·매년 반복 켜짐. 지운 뒤 빈 이름이면 [저장] 비활성, 30자에서 더 입력되지 않음, 글자 수 "N / 30" | `AnniversaryEditStoreTests` defaults, saveDisabled, maxLength |
-| D-156 | 수정 화면의 날짜 칸은 누른 항목의 발생일. 바꾼 필드만 보내고, 바꾼 것이 없으면 요청 없이 닫기 | `AnniversaryEditStoreTests` patchOnlyChanged, noChangeCloses |
-| FR-ANNIV-03 AC2, D-71 | 진입: 앱바 추가 버튼·빈 화면 [기념일 추가](새로), 다가오는 목록의 내 직접 기념일·지난 기념일의 내 항목(수정). 자동·상대 것은 열리지 않음 | `AnniversaryListStoreTests` openNew, openEdit, openPast, partnerNotOpen |
-| SCR-ANNIV-02 삭제 | [기념일 삭제] → 확인 다이얼로그 "기념일을 삭제할까요?" / "[이름]이(가) 캘린더와 기념일 목록에서 사라져요."(D-161) [취소] [삭제](`danger-700`) | `AnniversaryEditStoreTests` deleteConfirm, deleteCancel |
+| API `DELETE /anniversaries/{id}` | 204 | `AnniversaryAPITests` delete / `AnniversaryRepositoryTests` updateRefreshes |
+| FR-ANNIV-03 AC1, D-104 | 이름(앞뒤 공백 지움)·날짜·"매년 반복"으로 저장. 쓰기는 온라인에서만 (NFR-OFF-02) | `AnniversaryEditStoreTests` create, offline / `AnniversaryEditRulesTests` name |
+| FR-ANNIV-03 AC4, D-122 | 새로 열면 날짜 오늘(기기 기준)·매년 반복 켜짐. 지운 뒤 빈 이름이면 [저장] 비활성, 30자에서 더 입력되지 않음, 글자 수 "N / 30" | `AnniversaryEditStoreTests` defaults, saveDisabled, maxLength / `AnniversaryEditRulesTests` maxLength |
+| D-156 | 수정 화면의 날짜 칸은 누른 항목의 발생일. 바꾼 필드만 보내고, 바꾼 것이 없으면 요청 없이 닫기 | `AnniversaryEditStoreTests` patchOnlyChanged, patchDate, noChangeCloses / `AnniversaryEditRulesTests` emptyPatch |
+| FR-ANNIV-03 AC2, D-71 | 진입: 앱바 추가 버튼·빈 화면 [기념일 추가](새로), 다가오는 목록의 내 직접 기념일·지난 기념일의 내 항목(수정). 자동·상대 것은 열리지 않음 | `AnniversaryListStoreTests` openNew, openEdit, openPast, partnerNotOpen, showMessage |
+| SCR-ANNIV-02 삭제 | [기념일 삭제] → 확인 다이얼로그 "기념일을 삭제할까요?" / "[이름]이(가) 캘린더와 기념일 목록에서 사라져요."(D-161) [취소] [삭제](`danger-700`) | `AnniversaryEditStoreTests` deleteConfirm, deleteBody |
 | FR-ANNIV-03 AC5, D-121 | 404 → 기기의 그 기념일을 지우고 닫은 뒤 공통 오류(목록 화면 위 40). 403 `NOT_AUTHOR` → 공통 오류, 다시 불러오기, 수정 화면 닫기 | `AnniversaryEditStoreTests` notFound, notAuthor / `AnniversaryRepositoryTests` notFoundDeletesLocal, notAuthorRefreshes |
-| 공간별 안내 | 커플·개인 공간 안내 문구 (SCREENS 그대로) | `AnniversaryEditStoreTests` guide / Preview |
-| SCR-ANNIV-02 | 앱바(닫기, "기념일 추가"/"기념일 수정", 저장), 날짜 시트(1950~2050, 4-2의 날짜 시트), 스낵바 위 40, 요청 중 덮개 | Preview 기념일 추가, 기념일 수정, 기념일 추가 개인 공간, 기념일 삭제 확인, 기념일 저장 못 함(이름 없음) |
+| 공간별 안내 | 커플·개인 공간 안내 문구 (SCREENS 그대로) | `AnniversaryEditStoreTests` guide / Preview 기념일 추가 개인 공간 |
+| SCR-ANNIV-02, D-74 | 앱바(닫기, "기념일 추가"/"기념일 수정", 저장), 날짜 시트(1950~2050, 4-2의 날짜 시트, 제목 "날짜"), 스낵바 위 40, 요청 중 덮개 | `AnniversaryEditStoreTests` dateRange / Preview 기념일 추가, 기념일 수정, 기념일 추가 개인 공간, 기념일 삭제 확인, 기념일 저장 못 함 (이름 없음) |
 
 **5-2에서 하지 않는 것**: 저장 뒤 알림 권한 요청(FR-NOTI-01 AC1. iOS는 푸시가 없음, D-191), 기념일 알림·알림 목록에서 들어오기(단위 7), 목록 광고(단위 10).
 
@@ -81,6 +81,10 @@
 - 달 기념일은 보이는 달 앞뒤 하루를 더 받는다 (Q-19). 처음 만난 날이 바뀌면(내 정보 구독) 캘린더는 그 달을, 기념일 목록은 첫 페이지부터 다시 받는다 (FR-ANNIV-02 AC3).
 - 효과 전달 도우미 `StoreHolder`·`EffectRelay`를 FeatureCalendar에서 `CoreCommon`으로 옮겨 기념일 목록도 같은 방식으로 쌓인 화면 효과를 받는다.
 - 추가 버튼·내 항목 누르기는 5-2에서 SCR-ANNIV-02로 잇는다 (지금은 반응 없음).
+- (5-2) 쓰기 성공 뒤 리포지토리가 다가오는·지난 목록과 마지막으로 불러온 달을 다시 받는다 (Android `refreshAll`과 같음). 403 `NOT_AUTHOR`도 같은 다시 불러오기를 하고, 404는 캘린더·다가오는·지난 목록에서 그 `anniversaryId`를 지우고 `totalCount`를 줄인다.
+- (5-2) 404·403이면 작성 화면을 닫고 문구를 기념일 목록(위 40)에 넘긴다. 그 밖의 실패(오프라인 등)는 작성 화면에 남아 안내한다.
+- (5-2) 매년 반복 아이콘은 Docs에 아이콘 파일이 없어 보드(`AnniversaryEdit.dc.html`) 인라인 SVG를 `Repeat` 자산으로 옮겼다 (design-system "아이콘": 보드 인라인 SVG가 원본).
+- (5-2) 날짜 시트 제목은 Android처럼 "날짜"(이름표 문구)를 쓴다. 시트 보드가 따로 없다.
 
 ## 다음 단계용 메모
 
@@ -92,8 +96,9 @@
 | 회차 | Critical | Major | 비고 |
 | --- | --- | --- | --- |
 | 1 (리드 diff 확인) | 0 | 0 | 보통 기능 단위. CI 초록불 뒤 리드가 문서 대조. 고친 것: 문서에 없는 접힘·펼침 읽기 문구를 넣지 않음, 없는 스타일 이름 수정 |
+| 5-2 (리드 diff 확인) | 0 | 0 | 보통 기능 단위. 문구·필드·오류 처리를 SCREENS·API.md와 대조. CI 첫 회 초록불 |
 
 ## 남은 일
 
-- 5-2 직접 기념일 작성·수정·삭제 (SCR-ANNIV-02)
+- 맥에서 확인(5-2): 작성·수정·삭제, 매년 반복 수정 뒤 등록일이 그대로인지(날짜 안 바꿈), 글자 수 표시, 삭제 확인, 상대가 지운 기념일 수정 시 안내
 - 맥에서 확인: 캘린더 기념일 카드·고리·막대, 기념일 목록 5개 상태와 디자인 비교, 당겨서 새로고침, 스크롤 끝 다음 페이지
