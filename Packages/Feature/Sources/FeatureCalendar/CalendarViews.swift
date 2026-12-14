@@ -1,3 +1,4 @@
+import CoreCommon
 import CoreDesignSystem
 import Domain
 import SwiftUI
@@ -6,13 +7,15 @@ import SwiftUI
 public struct CalendarDependencies: Sendable {
     public let me: any MeRepository
     public let events: any EventRepository
+    public let anniversaries: any AnniversaryRepository
     public let couple: any CoupleRepository
     public let tutorial: any TutorialRepository
     public let clock: any AppClock
 
-    public init(me: any MeRepository, events: any EventRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock) {
+    public init(me: any MeRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock) {
         self.me = me
         self.events = events
+        self.anniversaries = anniversaries
         self.couple = couple
         self.tutorial = tutorial
         self.clock = clock
@@ -20,7 +23,7 @@ public struct CalendarDependencies: Sendable {
 
     @MainActor
     public func makeStore() -> CalendarStore {
-        CalendarStore(me: me, events: events, couple: couple, tutorial: tutorial, clock: clock)
+        CalendarStore(me: me, events: events, anniversaries: anniversaries, couple: couple, tutorial: tutorial, clock: clock)
     }
 }
 
@@ -108,37 +111,6 @@ struct CalendarTutorialTarget: Equatable {
         case 4: CalendarTutorialTarget(id: nil, text: String(localized: "calendar.tutorial.memoTab", bundle: .module), shape: .capsule)
         default: CalendarTutorialTarget(id: menu, text: String(localized: "calendar.tutorial.menu", bundle: .module), shape: .capsule)
         }
-    }
-}
-
-/// Store의 효과를 화면이 살아 있는 동안 받는다. `.task`로 구독하면 위에 다른 화면이 쌓일 때 구독이 끊기고(AsyncStream이 끝남) 돌아와도 다시 받을 수 없어서,
-/// 화면과 같은 수명의 객체가 한 번만 구독한다
-@MainActor
-final class EffectRelay<Effect: Sendable> {
-    var handler: ((Effect) -> Void)?
-    private var task: Task<Void, Never>?
-
-    init(_ stream: AsyncStream<Effect>) {
-        task = Task { [weak self] in
-            for await effect in stream {
-                self?.handler?(effect)
-            }
-        }
-    }
-
-    deinit {
-        task?.cancel()
-    }
-}
-
-@MainActor
-final class StoreHolder<Store, Effect: Sendable> {
-    let store: Store
-    let relay: EffectRelay<Effect>
-
-    init(_ store: Store, effects: AsyncStream<Effect>) {
-        self.store = store
-        relay = EffectRelay(effects)
     }
 }
 

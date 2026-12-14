@@ -1,5 +1,6 @@
 import CoreDesignSystem
 import Domain
+import FeatureAnniversary
 import FeatureCalendar
 import FeatureSettings
 import SwiftUI
@@ -12,6 +13,7 @@ struct MainFlowView: View {
         case new(LocalDate)
         case edit(String)
         case colors
+        case anniversaries
     }
 
     private let dependencies: MainDependencies
@@ -41,6 +43,7 @@ struct MainFlowView: View {
             for await effect in calendar.effects {
                 switch effect {
                 case .openMenu: openMenu()
+                case .openAnniversaries: path.append(.anniversaries)
                 case .openEvent(let id): path.append(.detail(id))
                 case .newEvent(let date): path.append(.new(date))
                 }
@@ -64,6 +67,12 @@ struct MainFlowView: View {
             EventEditView(mode: .edit(id), dependencies: dependencies.calendarDependencies, onEffect: handleEdit)
         case .colors:
             ColorSettingsView(dependencies: settings) { close(count: 1, message: nil) }
+        case .anniversaries:
+            AnniversaryListView(dependencies: dependencies.anniversaryDependencies) { effect in
+                switch effect {
+                case .close: close(count: 1, message: nil)
+                }
+            }
         }
     }
 

@@ -14,6 +14,8 @@ public struct CalendarState: Equatable, Sendable {
     public var isExpanded = false
     /// 기기에 저장된 그 달 근처의 일정 (앞뒤 하루 여유)
     public var events: [Event] = []
+    /// 기기에 저장된 그 달 근처의 기념일 (서버 순서 그대로, 같은 날 순서 Q-15)
+    public var anniversaries: [AnniversaryOccurrence] = []
     public var timeZone: TimeZone
     public var isMonthPickerOpen = false
     public var isStartDatePickerOpen = false
@@ -49,6 +51,27 @@ public struct CalendarState: Equatable, Sendable {
         EventRules.eventsByDay(events, in: month.firstDay...month.lastDay, timeZone: timeZone)
     }
 
+    /// 보이는 달의 날짜별 기념일 (서버 순서 그대로)
+    public var anniversariesByDay: [LocalDate: [AnniversaryOccurrence]] {
+        Dictionary(grouping: anniversaries.filter { CalendarMonth.containing($0.date) == month }, by: \.date)
+    }
+
+    public var selectedAnniversaries: [AnniversaryOccurrence] {
+        anniversariesByDay[selected] ?? []
+    }
+
+    /// 기념일 카드의 그날 D+N (자동 기념일, 처음 만난 날이 있을 때. FR-ANNIV-02 AC6, D-117)
+    public func dayNumber(of anniversary: AnniversaryOccurrence) -> Int? {
+        guard anniversary.isAuto, let start = me?.space.startDate else { return nil }
+        return AnniversaryRules.dayNumber(of: anniversary.date, startDate: start)
+    }
+
+    /// 직접 기념일의 대상 (나·상대). 자동은 nil
+    public func target(of anniversary: AnniversaryOccurrence) -> EventTarget? {
+        guard let author = anniversary.authorId else { return nil }
+        return author == me?.id ? .me : .partner
+    }
+
     public var selectedEvents: [Event] {
         eventsByDay[selected] ?? []
     }
@@ -59,9 +82,10 @@ public struct CalendarState: Equatable, Sendable {
     }
 
     /// 날짜 칸의 사람 색 점: 서로 다른 색 최대 3개 (D-118). 기념일 고리는 단위 5에서 더한다
-    public func dotTargets(for events: [Event]) -> [EventTarget] {
+    /// 기념일이 있는 날은 고리 하나 + 점 2개, 없으면 점 3개 (한 날 표시 최대 3, D-65)
+    public func dotTargets(for events: [Event], hasAnniversary: Bool = false) -> [EventTarget] {
         let space = me?.space
-        return EventRules.dotTargets(events, myId: me?.id ?? "", limit: 3) { target -> String in
+        return EventRules.dotTargets(events, myId: me?.id ?? "", limit: hasAnniversary ? 2 : 3) { target -> String in
             switch target {
             case .me: space?.myColor ?? "me"
             case .partner: space?.partner?.color ?? "partner"
@@ -101,7 +125,7 @@ public enum CalendarIntent: Sendable {
     case showTutorial
     /// 알림 버튼: SCR-NOTI-01은 단위 7 (사용자 결정 4: 지금은 동작 없음)
     case tapNotifications
-    /// "함께한 지 D+N ›"·"기념일 ›": SCR-ANNIV-01은 단위 5
+    /// "함께한 지 D+N ›"·"기념일 ›"·기념일 카드: SCR-ANNIV-01
     case tapAnniversaries
     /// FAB·"이 날에 추가하기": 선택한 날로 SCR-CAL-03 (FR-CAL-02 AC9)
     case tapAdd
@@ -114,6 +138,8 @@ public enum CalendarIntent: Sendable {
 
 public enum CalendarEffect: Equatable, Sendable {
     case openMenu
+    /// SCR-ANNIV-01 (앱바 D-day·"기념일" 링크, 기념일 카드)
+    case openAnniversaries
     case openEvent(String)
     case newEvent(LocalDate)
 }
@@ -125,6 +151,7 @@ public final class CalendarStore {
 
     private let meRepository: any MeRepository
     private let events: any EventRepository
+    private let anniversaryRepository: any AnniversaryRepository
     private let couple: any CoupleRepository
     private let tutorial: any TutorialRepository
     private let clock: any AppClock
@@ -133,14 +160,18 @@ public final class CalendarStore {
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var meTask: Task<Void, Never>?
     @ObservationIgnored private var monthTask: Task<Void, Never>?
+    @ObservationIgnored private var anniversaryTask: Task<Void, Never>?
+    /// 처음 만난 날이 바뀌면 자동 기념일이 바뀌어 다시 불러온다 (FR-ANNIV-02 AC3)
+    @ObservationIgnored private var lastStartDate: LocalDate??
     /// 마지막으로 누른 날짜 칸과 시각 (두 번 누르기, D-173)
     @ObservationIgnored private var lastTap: (day: LocalDate, at: Date)?
     @ObservationIgnored private var isVisible = false
     @ObservationIgnored private var tutorialReplayRequested = false
 
-    public init(me: any MeRepository, events: any EventRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock, timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
+    public init(me: any MeRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock, timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
         meRepository = me
         self.events = events
+        anniversaryRepository = anniversaries
         self.couple = couple
         self.tutorial = tutorial
         self.clock = clock
@@ -154,6 +185,7 @@ public final class CalendarStore {
         tasks.forEach { $0.cancel() }
         meTask?.cancel()
         monthTask?.cancel()
+        anniversaryTask?.cancel()
         effectContinuation.finish()
     }
 
@@ -222,7 +254,9 @@ public final class CalendarStore {
             effectContinuation.yield(.openEvent(id))
         case .showMessage(let text):
             state.snackbar = SnackbarMessage(text)
-        case .tapNotifications, .tapAnniversaries:
+        case .tapAnniversaries:
+            effectContinuation.yield(.openAnniversaries)
+        case .tapNotifications:
             break
         case .snackbarDismissed:
             state.snackbar = nil
@@ -247,7 +281,9 @@ public final class CalendarStore {
     public func refresh() async {
         let month = state.month
         let events = self.events
+        let anniversaries = anniversaryRepository
         try? await events.refreshMonth(month)
+        try? await anniversaries.refreshMonth(month)
     }
 
     private func updateToday() {
@@ -261,6 +297,7 @@ public final class CalendarStore {
         state.month = month
         state.selected = month.day(keeping: state.selected.day)
         state.events = []
+        state.anniversaries = []
         observeMonth()
         refreshMonth()
     }
@@ -270,7 +307,11 @@ public final class CalendarStore {
         let stream = meRepository.observeMe()
         meTask = Task { [weak self] in
             for await me in stream {
-                self?.state.me = me
+                guard let self else { return }
+                state.me = me
+                let startDate = me?.space.type == .couple ? me?.space.startDate : nil
+                if let last = lastStartDate, last != startDate { refreshAnniversaries() }
+                lastStartDate = .some(startDate)
             }
         }
     }
@@ -285,6 +326,14 @@ public final class CalendarStore {
                 state.events = events
             }
         }
+        anniversaryTask?.cancel()
+        let anniversaryStream = anniversaryRepository.observeMonth(month)
+        anniversaryTask = Task { [weak self] in
+            for await items in anniversaryStream {
+                guard let self, state.month == month else { return }
+                state.anniversaries = items
+            }
+        }
     }
 
     /// 보이는 달을 서버에서 다시 불러온다. 불러오는 중 표시가 없고 실패·오프라인은 안내하지 않는다 (FR-CAL-01 AC7, D-112)
@@ -293,6 +342,16 @@ public final class CalendarStore {
         let events = self.events
         tasks.append(Task {
             try? await events.refreshMonth(month)
+        })
+        refreshAnniversaries()
+    }
+
+    /// 보이는 달의 기념일을 다시 불러온다. 실패는 조용히 (D-112)
+    private func refreshAnniversaries() {
+        let month = state.month
+        let anniversaries = anniversaryRepository
+        tasks.append(Task {
+            try? await anniversaries.refreshMonth(month)
         })
     }
 

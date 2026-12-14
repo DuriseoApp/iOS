@@ -1,0 +1,426 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "anniversary.add": {
+      "comment": "SCR-ANNIV-01 추가 버튼 접근성 라벨, 빈 화면 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일 추가"
+          }
+        }
+      }
+    },
+    "anniversary.back": {
+      "comment": "SCR-ANNIV-01 뒤로 버튼 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤로 가기"
+          }
+        }
+      }
+    },
+    "anniversary.date.full %@ %@ %@ %@": {
+      "comment": "SCR-ANNIV-01 처음 만난 날 \"2026년 4월 7일 (화)\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@년 %2$@월 %3$@일 (%4$@)"
+          }
+        }
+      }
+    },
+    "anniversary.date.month %@": {
+      "comment": "SCR-ANNIV-01 날짜 블록 월",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@월"
+          }
+        }
+      }
+    },
+    "anniversary.dday %@": {
+      "comment": "SCR-ANNIV-01 남은 일수 배지",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D-%@"
+          }
+        }
+      }
+    },
+    "anniversary.dday.today": {
+      "comment": "SCR-ANNIV-01 오늘인 기념일 배지 (FR-ANNIV-04 AC1)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D-day"
+          }
+        }
+      }
+    },
+    "anniversary.empty": {
+      "comment": "SCR-ANNIV-01 빈 화면 (FR-ANNIV-04 AC2)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 기념일이 없어요"
+          }
+        }
+      }
+    },
+    "anniversary.foot.couple": {
+      "comment": "SCR-ANNIV-01 하단 안내 (커플, SCR-ANNIV-01.png 그대로)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100일 단위와 매년 돌아오는 날은 처음 만난 날로 자동 계산돼요. 직접 만든 기념일은 만든 사람만 고칠 수 있어요."
+          }
+        }
+      }
+    },
+    "anniversary.foot.solo": {
+      "comment": "SCR-ANNIV-01 하단 안내 (개인 공간)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 만든 기념일은 캘린더에도 보이고, 당일 오전 9시에 알려 드려요."
+          }
+        }
+      }
+    },
+    "anniversary.item %@ %@ %@": {
+      "comment": "SCR-ANNIV-01 목록 항목 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@월 %3$@일"
+          }
+        }
+      }
+    },
+    "anniversary.item.edit %@": {
+      "comment": "SCR-ANNIV-01 내가 만든 항목 접근성 라벨 (수정 가능)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, 수정"
+          }
+        }
+      }
+    },
+    "anniversary.meta.auto": {
+      "comment": "기념일 보조 줄 (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 기념일"
+          }
+        }
+      }
+    },
+    "anniversary.meta.mine": {
+      "comment": "기념일 보조 줄",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내가 만든 기념일"
+          }
+        }
+      }
+    },
+    "anniversary.meta.partner": {
+      "comment": "기념일 보조 줄",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대가 만든 기념일"
+          }
+        }
+      }
+    },
+    "anniversary.meta.yearly %@": {
+      "comment": "기념일 보조 줄 매년 반복",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 매년"
+          }
+        }
+      }
+    },
+    "anniversary.noStart.action": {
+      "comment": "SCR-ANNIV-01 처음 만난 날 없음 안내 카드 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 만난 날 입력"
+          }
+        }
+      }
+    },
+    "anniversary.noStart.description": {
+      "comment": "SCR-ANNIV-01 처음 만난 날 없음 안내 카드",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정하면 함께한 날과 100일, 1주년 같은 기념일을 자동으로 계산해요."
+          }
+        }
+      }
+    },
+    "anniversary.noStart.title": {
+      "comment": "SCR-ANNIV-01 처음 만난 날 없음 안내 카드 (FR-ANNIV-04 AC4)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 만난 날을 정해 주세요"
+          }
+        }
+      }
+    },
+    "anniversary.past.count %@": {
+      "comment": "SCR-ANNIV-01 지난 기념일 개수",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@개"
+          }
+        }
+      }
+    },
+    "anniversary.past.description %@": {
+      "comment": "SCR-ANNIV-01 지난 기념일 행 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지난 기념일 %@개"
+          }
+        }
+      }
+    },
+    "anniversary.past.title": {
+      "comment": "SCR-ANNIV-01 지난 기념일 행 (D-71)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지난 기념일"
+          }
+        }
+      }
+    },
+    "anniversary.title": {
+      "comment": "SCR-ANNIV-01 앱바 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일"
+          }
+        }
+      }
+    },
+    "anniversary.together": {
+      "comment": "SCR-ANNIV-01 함께한 날 카드 접근성 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께한 날"
+          }
+        }
+      }
+    },
+    "anniversary.together.day %@": {
+      "comment": "SCR-ANNIV-01 함께한 날 카드 D+N (FR-ANNIV-01)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D+%@"
+          }
+        }
+      }
+    },
+    "anniversary.together.label": {
+      "comment": "SCR-ANNIV-01 함께한 날 카드",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께한 지"
+          }
+        }
+      }
+    },
+    "anniversary.together.startDate %@": {
+      "comment": "SCR-ANNIV-01 함께한 날 카드",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 만난 날 %@"
+          }
+        }
+      }
+    },
+    "anniversary.upcoming.sort": {
+      "comment": "SCR-ANNIV-01 목록 정렬 표시",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가까운 순"
+          }
+        }
+      }
+    },
+    "anniversary.upcoming.title": {
+      "comment": "SCR-ANNIV-01 목록 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다가오는 기념일"
+          }
+        }
+      }
+    },
+    "weekday.0": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일"
+          }
+        }
+      }
+    },
+    "weekday.1": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월"
+          }
+        }
+      }
+    },
+    "weekday.2": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화"
+          }
+        }
+      }
+    },
+    "weekday.3": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수"
+          }
+        }
+      }
+    },
+    "weekday.4": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목"
+          }
+        }
+      }
+    },
+    "weekday.5": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금"
+          }
+        }
+      }
+    },
+    "weekday.6": {
+      "comment": "요일 한 글자 (일요일 0)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "토"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

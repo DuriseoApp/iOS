@@ -46,6 +46,28 @@ public final class DuriseoDatabase: Sendable {
             }
             try db.create(index: "event_days", on: "event", columns: ["startDay", "endDay"])
         }
+        // 기념일 (단위 5). 서버 응답 순서를 위치로 둔다 (AnniversaryStore)
+        migrator.registerMigration("v3-anniversary") { db in
+            try db.create(table: "anniversary_month") { table in
+                table.autoIncrementedPrimaryKey("rowId")
+                table.column("day", .integer).notNull().indexed()
+                table.column("position", .integer).notNull()
+                table.column("payload", .blob).notNull()
+            }
+            try db.create(table: "anniversary_upcoming") { table in
+                table.primaryKey("position", .integer)
+                table.column("payload", .blob).notNull()
+            }
+            try db.create(table: "anniversary_past") { table in
+                table.primaryKey("position", .integer)
+                table.column("payload", .blob).notNull()
+            }
+            try db.create(table: "anniversary_meta") { table in
+                table.primaryKey("key", .text)
+                table.column("text", .text)
+                table.column("number", .integer)
+            }
+        }
         return migrator
     }
 

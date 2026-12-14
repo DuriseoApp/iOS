@@ -471,3 +471,66 @@ public extension DuriseoBoard {
         public static let doubleTapInterval: TimeInterval = 0.3
     }
 }
+
+/// 캘린더 홈의 기념일 표시 (`Calendar.dc.html` 301~355행)
+public extension DuriseoBoard.CalendarHome {
+    /// 날짜 칸 고리 6, 선 1.5
+    static let ring: CGFloat = 6
+    static let ringWidth: CGFloat = 1.5
+    /// 펼친 목록 줄의 기념일 표시 고리 선 2
+    static let rowRingWidth: CGFloat = 2
+    /// 기념일 카드의 D+N 알약 (사람 태그와 같은 안쪽, 점 없음)
+    static let dayNumberTagPadding = EdgeInsets(top: 3, leading: 9, bottom: 3, trailing: 9)
+}
+
+/// 기념일 목록의 보드 값 (`Anniversaries.dc.html`, SCREENS SCR-ANNIV-01)
+public extension DuriseoTextStyle {
+    /// 함께한 날 카드 D+N 26 / 32 / 700
+    static let togetherDay = DuriseoTextStyle(size: 26, lineHeight: 32, weight: 700, relativeTo: .title)
+    /// 날짜 블록 월 11 / 600
+    static let dateBlockMonth = DuriseoTextStyle(size: 11, lineHeight: 14, weight: 600, relativeTo: .caption2)
+    /// 날짜 블록 일 18 / 22 / 700
+    static let dateBlockDay = DuriseoTextStyle(size: 18, lineHeight: 22, weight: 700, relativeTo: .headline)
+}
+
+public extension DuriseoBoard {
+    enum Anniversary {
+        /// 본문: 위 4, 좌우 20, 아래 28, 묶음 사이 24
+        public static let bodyPadding = EdgeInsets(top: 4, leading: 20, bottom: 28, trailing: 20)
+        public static let sectionGap: CGFloat = 24
+        /// 함께한 날 카드: 안쪽 22·20, 모서리 24, 사이 16, 겹친 원 56×38, 글자 사이 2
+        public static let cardPadding = EdgeInsets(top: 22, leading: 20, bottom: 22, trailing: 20)
+        public static let cardRadius: CGFloat = 24
+        public static let cardGap: CGFloat = 16
+        public static let marks = CGSize(width: 56, height: 38)
+        public static let cardTextGap: CGFloat = 2
+        /// 처음 만난 날 안내 카드: 안쪽 20, 사이 14, 글 사이 4, 버튼 높이 44·좌우 18·모서리 12
+        public static let noticePadding: CGFloat = 20
+        public static let noticeGap: CGFloat = 14
+        public static let noticeTextGap: CGFloat = 4
+        public static let actionHeight: CGFloat = 44
+        public static let actionPadding: CGFloat = 18
+        public static let actionRadius: CGFloat = 12
+        /// 목록: 제목과 사이 6, 줄 안쪽 위아래 12, 사이 14, 날짜 블록 48×52·모서리 14, 글 사이 3, 점 7·사이 6
+        public static let listGap: CGFloat = 6
+        public static let rowPadding: CGFloat = 12
+        public static let rowSpacing: CGFloat = 14
+        public static let dateBlock = CGSize(width: 48, height: 52)
+        public static let dateBlockRadius: CGFloat = 14
+        public static let rowTextGap: CGFloat = 3
+        public static let metaDot: CGFloat = 7
+        public static let metaGap: CGFloat = 6
+        /// D-N 배지: 안쪽 4·10
+        public static let badgePadding = EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10)
+        /// 빈 화면: 위 72·아래 24, 사이 14, 원 72, 아이콘 32
+        public static let emptyTop: CGFloat = 72
+        public static let emptyBottom: CGFloat = 24
+        public static let emptyGap: CGFloat = 14
+        public static let emptyCircle: CGFloat = 72
+        public static let emptyIcon: CGFloat = 32
+        /// 지난 기념일 행 높이 52, 펼침 화살표 20, 항목 › 18
+        public static let pastRowHeight: CGFloat = 52
+        public static let pastChevron: CGFloat = 20
+        public static let itemChevron: CGFloat = 18
+    }
+}

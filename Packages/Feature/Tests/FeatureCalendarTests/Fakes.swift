@@ -11,9 +11,20 @@ final class FakeMeRepository: MeRepository, @unchecked Sendable {
 
     var refreshes: Int { value.withLock { $0.refreshes } }
 
+    private let watchers = OSAllocatedUnfairLock<[AsyncStream<Me?>.Continuation]>(initialState: [])
+
     func observeMe() -> AsyncStream<Me?> {
         let me = value.withLock { $0.me }
-        return AsyncStream { $0.yield(me) }
+        return AsyncStream { continuation in
+            watchers.withLock { $0.append(continuation) }
+            continuation.yield(me)
+        }
+    }
+
+    /// 기기 저장소의 내 정보가 바뀐 것처럼 알린다
+    func emit(_ me: Me?) {
+        value.withLock { $0.me = me }
+        watchers.withLock { $0 }.forEach { $0.yield(me) }
     }
 
     func refreshMe() async -> Bool { value.withLock { $0.refreshes += 1; return $0.refreshOK } }
@@ -207,4 +218,57 @@ final class FakeTutorialRepository: TutorialRepository, @unchecked Sendable {
             return value
         }
     }
+}
+
+final class FakeAnniversaryRepository: AnniversaryRepository, @unchecked Sendable {
+    struct State {
+        var month: [AnniversaryOccurrence] = []
+        var upcoming = UpcomingAnniversaries(items: [], hasMore: false)
+        var past = PastAnniversaries(items: [], totalCount: 0, hasMore: false)
+        var calls: [String] = []
+        var error: DataError?
+    }
+
+    let lock = OSAllocatedUnfairLock(initialState: State())
+
+    init(month: [AnniversaryOccurrence] = [], upcoming: [AnniversaryOccurrence] = [], hasMore: Bool = false, past: PastAnniversaries? = nil) {
+        lock.withLock {
+            $0.month = month
+            $0.upcoming = UpcomingAnniversaries(items: upcoming, hasMore: hasMore)
+            if let past { $0.past = past }
+        }
+    }
+
+    var calls: [String] { lock.withLock { $0.calls } }
+
+    private func record(_ call: String) throws(DataError) {
+        let error = lock.withLock { s -> DataError? in
+            s.calls.append(call)
+            return s.error
+        }
+        if let error { throw error }
+    }
+
+    func observeMonth(_ month: CalendarMonth) -> AsyncStream<[AnniversaryOccurrence]> {
+        let items = lock.withLock { $0.month }
+        return AsyncStream { $0.yield(items) }
+    }
+
+    func refreshMonth(_ month: CalendarMonth) async throws(DataError) { try record("month \(month)") }
+
+    func observeUpcoming() -> AsyncStream<UpcomingAnniversaries> {
+        let value = lock.withLock { $0.upcoming }
+        return AsyncStream { $0.yield(value) }
+    }
+
+    func refreshUpcoming() async throws(DataError) { try record("upcoming") }
+    func loadMoreUpcoming() async throws(DataError) { try record("upcoming more") }
+
+    func observePast() -> AsyncStream<PastAnniversaries> {
+        let value = lock.withLock { $0.past }
+        return AsyncStream { $0.yield(value) }
+    }
+
+    func refreshPast() async throws(DataError) { try record("past") }
+    func loadMorePast() async throws(DataError) { try record("past more") }
 }

@@ -1,6 +1,66 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "anniversary.dayNumber %@": {
+      "comment": "자동 기념일 카드의 그날 D+N (D-117)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D+%@"
+          }
+        }
+      }
+    },
+    "anniversary.meta.auto": {
+      "comment": "기념일 보조 줄 (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 기념일"
+          }
+        }
+      }
+    },
+    "anniversary.meta.mine": {
+      "comment": "기념일 보조 줄",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내가 만든 기념일"
+          }
+        }
+      }
+    },
+    "anniversary.meta.partner": {
+      "comment": "기념일 보조 줄",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대가 만든 기념일"
+          }
+        }
+      }
+    },
+    "anniversary.meta.yearly %@": {
+      "comment": "기념일 보조 줄 매년 반복",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 매년"
+          }
+        }
+      }
+    },
     "calendar.addAction": {
       "comment": "SCR-CAL-01 날짜 칸 접근성 동작 (D-173)",
       "extractionState": "manual",
@@ -33,6 +93,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "종일"
+          }
+        }
+      }
+    },
+    "calendar.anniversary": {
+      "comment": "SCR-CAL-01 기념일 카드 왼쪽 표시",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일"
           }
         }
       }
@@ -105,6 +177,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@월 %2$@일"
+          }
+        }
+      }
+    },
+    "calendar.dayLabel.anniversaries %@": {
+      "comment": "SCR-CAL-01 날짜 칸 낭독의 기념일 부분 (Calendar.dc.html 332행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", 기념일 %@"
           }
         }
       }
