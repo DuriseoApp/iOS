@@ -1,6 +1,6 @@
 # 단위 4: 캘린더
 
-> 브랜치: `feat/4-3-calendar-tutorial` · PR: 4-1 #7, 4-2 #8(머지) · 상태: 4-3 PR 완료
+> 브랜치: `feat/4-3-calendar-tutorial` · PR: 4-1 #7, 4-2 #8(머지), 4-3 #9 · 상태: 4-3 PR 완료
 > 기준: PRD v0.24 (Docs main `780fa99`), SCREENS.md SCR-CAL-01~03(캔버스 버전 45), API.md 3.3 일정, 1.1, 5장, design-system(하단 탭, FAB, 스낵바)
 
 사용자 결정 (2026-12-13):
