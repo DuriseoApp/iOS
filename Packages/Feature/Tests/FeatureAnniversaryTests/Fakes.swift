@@ -227,6 +227,7 @@ final class FakeAnniversaryRepository: AnniversaryRepository, @unchecked Sendabl
         var past = PastAnniversaries(items: [], totalCount: 0, hasMore: false)
         var calls: [String] = []
         var error: DataError?
+        var writeError: DataError?
     }
 
     let lock = OSAllocatedUnfairLock(initialState: State())
@@ -271,4 +272,25 @@ final class FakeAnniversaryRepository: AnniversaryRepository, @unchecked Sendabl
 
     func refreshPast() async throws(DataError) { try record("past") }
     func loadMorePast() async throws(DataError) { try record("past more") }
+
+    /// 쓰기에서 던질 오류 (읽기 오류 `error`와 따로)
+    func failWrites(with error: DataError?) { lock.withLock { $0.writeError = error } }
+
+    private func write(_ call: String) throws(DataError) {
+        let error = lock.withLock { s -> DataError? in
+            s.calls.append(call)
+            return s.writeError
+        }
+        if let error { throw error }
+    }
+
+    func create(_ anniversary: NewAnniversary) async throws(DataError) {
+        try write("create \(anniversary.name) \(anniversary.date.isoString) \(anniversary.repeatsYearly)")
+    }
+
+    func update(id: String, _ patch: AnniversaryPatch) async throws(DataError) {
+        try write("update \(id) name=\(patch.name ?? "-") date=\(patch.date?.isoString ?? "-") yearly=\(patch.repeatsYearly.map(String.init) ?? "-")")
+    }
+
+    func delete(id: String) async throws(DataError) { try write("delete \(id)") }
 }

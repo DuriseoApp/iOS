@@ -49,6 +49,8 @@ public enum DuriseoIcon: String, Sendable {
     case plus = "Plus"
     /// 알림 버튼 (`Calendar.dc.html` 46행)
     case bell = "Bell"
+    /// 매년 반복 줄 (돌아가는 두 화살표, `AnniversaryEdit.dc.html` 39행)
+    case `repeat` = "Repeat"
 
     public var image: Image {
         Image(rawValue, bundle: .module).renderingMode(.template)

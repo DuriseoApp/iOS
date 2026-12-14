@@ -73,6 +73,186 @@
         }
       }
     },
+    "anniversary.delete.body %@": {
+      "comment": "SCR-ANNIV-02 삭제 확인 본문. 조사는 \"이(가)\" (D-161)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@이(가) 캘린더와 기념일 목록에서 사라져요."
+          }
+        }
+      }
+    },
+    "anniversary.delete.confirm": {
+      "comment": "SCR-ANNIV-02 삭제 확인 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제"
+          }
+        }
+      }
+    },
+    "anniversary.delete.title": {
+      "comment": "SCR-ANNIV-02 삭제 확인 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일을 삭제할까요?"
+          }
+        }
+      }
+    },
+    "anniversary.edit.close": {
+      "comment": "SCR-ANNIV-02 닫기 버튼 접근성 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    },
+    "anniversary.edit.count %@ %@": {
+      "comment": "SCR-ANNIV-02 이름 글자 수 (지금 / 최대)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "anniversary.edit.date": {
+      "comment": "SCR-ANNIV-02 날짜 줄, 날짜 시트 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜"
+          }
+        }
+      }
+    },
+    "anniversary.edit.delete": {
+      "comment": "SCR-ANNIV-02 삭제 버튼 (수정 모드)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일 삭제"
+          }
+        }
+      }
+    },
+    "anniversary.edit.guide.couple": {
+      "comment": "SCR-ANNIV-02 안내 (커플 공간)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캘린더와 기념일 목록에 표시되고, 당일 오전 9시에 두 사람 모두에게 알림이 가요. 2월 29일은 윤년이 아닌 해에 2월 28일로 표시돼요."
+          }
+        }
+      }
+    },
+    "anniversary.edit.guide.solo": {
+      "comment": "SCR-ANNIV-02 안내 (개인 공간)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캘린더와 기념일 목록에 표시되고, 당일 오전 9시에 알려 드려요. 2월 29일은 윤년이 아닌 해에 2월 28일로 표시돼요."
+          }
+        }
+      }
+    },
+    "anniversary.edit.name": {
+      "comment": "SCR-ANNIV-02 이름 칸 이름표",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름"
+          }
+        }
+      }
+    },
+    "anniversary.edit.placeholder": {
+      "comment": "SCR-ANNIV-02 이름 placeholder",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예) 처음 여행 간 날"
+          }
+        }
+      }
+    },
+    "anniversary.edit.save": {
+      "comment": "SCR-ANNIV-02 앱바 저장",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        }
+      }
+    },
+    "anniversary.edit.title.edit": {
+      "comment": "SCR-ANNIV-02 앱바 제목 (수정)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일 수정"
+          }
+        }
+      }
+    },
+    "anniversary.edit.title.new": {
+      "comment": "SCR-ANNIV-02 앱바 제목 (새로)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일 추가"
+          }
+        }
+      }
+    },
+    "anniversary.edit.yearly": {
+      "comment": "SCR-ANNIV-02 매년 반복 스위치",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매년 반복"
+          }
+        }
+      }
+    },
     "anniversary.empty": {
       "comment": "SCR-ANNIV-01 빈 화면 (FR-ANNIV-04 AC2)",
       "extractionState": "manual",

@@ -50,7 +50,7 @@ final class AppContainer {
         me = MeRepositoryImpl(remote: authAPI, store: MeStore(database: database), session: session, acknowledged: acknowledged, generation: generation)
         auth = AuthRepositoryImpl(remote: authAPI, tokenStorage: tokenStorage, session: session, me: me, settings: DeviceSettings(), networkMonitor: networkMonitor)
         couple = CoupleRepositoryImpl(remote: CoupleAPI(client: apiClient), me: me, generation: generation, networkMonitor: networkMonitor)
-        anniversaries = AnniversaryRepositoryImpl(remote: AnniversaryAPI(client: apiClient), store: AnniversaryStore(database: database), generation: generation)
+        anniversaries = AnniversaryRepositoryImpl(remote: AnniversaryAPI(client: apiClient), store: AnniversaryStore(database: database), generation: generation, networkMonitor: networkMonitor)
         events = EventRepositoryImpl(remote: EventAPI(client: apiClient), store: EventStore(database: database), generation: generation, networkMonitor: networkMonitor)
 
         socialSignIn = LiveSocialSignIn(config: config)

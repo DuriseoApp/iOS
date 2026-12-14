@@ -53,4 +53,56 @@ struct AnniversaryAPITests {
         let request = try #require(StubURLProtocol.requests(host: host).first)
         #expect(query(request) == ["size": "50"])
     }
+
+    private static let anniversaryJSON = #"{"id":"a1","name":"처음 여행 간 날","date":"2026-12-05","repeatsYearly":true,"authorId":"u1","createdAt":"2026-10-01T00:00:00Z","updatedAt":"2026-10-01T00:00:00Z"}"#
+
+    private func body(_ request: URLRequest) throws -> [String: Any] {
+        let data = try #require(request.httpBody ?? request.httpBodyStream.map { stream in
+            stream.open()
+            defer { stream.close() }
+            var data = Data()
+            var buffer = [UInt8](repeating: 0, count: 4096)
+            while stream.hasBytesAvailable {
+                let count = stream.read(&buffer, maxLength: buffer.count)
+                if count <= 0 { break }
+                data.append(buffer, count: count)
+            }
+            return data
+        })
+        return try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+    }
+
+    @Test("FR-ANNIV-03 AC1 API POST anniversaries는 이름 날짜 매년 반복을 보낸다")
+    func create() async throws {
+        let host = StubURLProtocol.register(.response(status: 201, body: Data(Self.anniversaryJSON.utf8)))
+        try await client(host).create(NewAnniversary(name: "처음 여행 간 날", date: LocalDate(year: 2026, month: 12, day: 5)!, repeatsYearly: true))
+        let request = try #require(StubURLProtocol.requests(host: host).first)
+        #expect(request.httpMethod == "POST")
+        #expect(request.url?.path == "/api/v1/anniversaries")
+        let json = try body(request)
+        #expect(json["name"] as? String == "처음 여행 간 날")
+        #expect(json["date"] as? String == "2026-12-05")
+        #expect(json["repeatsYearly"] as? Bool == true)
+    }
+
+    @Test("D-156 API PATCH anniversaries는 바꾼 필드만 보낸다")
+    func update() async throws {
+        let host = StubURLProtocol.register(.response(status: 200, body: Data(Self.anniversaryJSON.utf8)))
+        try await client(host).update(id: "a1", AnniversaryPatch(repeatsYearly: false))
+        let request = try #require(StubURLProtocol.requests(host: host).first)
+        #expect(request.httpMethod == "PATCH")
+        #expect(request.url?.path == "/api/v1/anniversaries/a1")
+        let json = try body(request)
+        #expect(json.keys.sorted() == ["repeatsYearly"])
+        #expect(json["repeatsYearly"] as? Bool == false)
+    }
+
+    @Test("API DELETE anniversaries id는 204")
+    func delete() async throws {
+        let host = StubURLProtocol.register(.response(status: 204, body: Data()))
+        try await client(host).delete(id: "a1")
+        let request = try #require(StubURLProtocol.requests(host: host).first)
+        #expect(request.httpMethod == "DELETE")
+        #expect(request.url?.path == "/api/v1/anniversaries/a1")
+    }
 }

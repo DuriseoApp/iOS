@@ -184,4 +184,46 @@ struct AnniversaryListStoreTests {
     func fullDate() {
         #expect(AnniversaryListScreen.fullDate(day(2026, 4, 7)) == "2026년 4월 7일 (화)")
     }
+
+    @Test("FR-ANNIV-03 AC1 추가 버튼은 새 기념일 화면을 연다")
+    func openNew() async {
+        let store = await make()
+        var effects = store.effects.makeAsyncIterator()
+        store.send(.tapAdd)
+        #expect(await effects.next() == .openNew)
+    }
+
+    @Test("FR-ANNIV-03 AC2 D-156 내가 만든 직접 기념일은 누른 항목의 발생일로 수정 화면을 연다")
+    func openEdit() async {
+        let store = await make()
+        var effects = store.effects.makeAsyncIterator()
+        store.send(.tapItem(custom("생일")))
+        #expect(await effects.next() == .openEdit(AnniversaryEditTarget(id: "생일", name: "생일", date: day(2026, 11, 20), repeatsYearly: true)))
+    }
+
+    @Test("FR-ANNIV-04 AC3 D-71 지난 기념일의 내 항목은 1회성으로 수정 화면을 연다")
+    func openPast() async {
+        let store = await make()
+        var effects = store.effects.makeAsyncIterator()
+        store.send(.tapPastItem(PastAnniversary(anniversaryId: "p", name: "영화", date: day(2026, 6, 14), authorId: "partner")))
+        store.send(.tapPastItem(PastAnniversary(anniversaryId: "p2", name: "여행", date: day(2026, 6, 1), authorId: "me")))
+        #expect(await effects.next() == .openEdit(AnniversaryEditTarget(id: "p2", name: "여행", date: day(2026, 6, 1), repeatsYearly: false)))
+    }
+
+    @Test("FR-ANNIV-02 AC3 FR-ANNIV-03 AC2 자동·상대 기념일은 열지 않는다")
+    func partnerNotOpen() async {
+        let store = await make()
+        var effects = store.effects.makeAsyncIterator()
+        store.send(.tapItem(auto("200일")))
+        store.send(.tapItem(custom("여행", by: "partner")))
+        store.send(.tapBack)
+        #expect(await effects.next() == .close)
+    }
+
+    @Test("D-121 위 화면이 남긴 문구를 안내한다")
+    func showMessage() async {
+        let store = await make()
+        store.send(.showMessage("문제가 생겼어요"))
+        #expect(store.state.snackbar?.text == "문제가 생겼어요")
+    }
 }
