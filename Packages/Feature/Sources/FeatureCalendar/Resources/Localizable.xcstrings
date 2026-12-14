@@ -1,6 +1,18 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "calendar.addAction": {
+      "comment": "SCR-CAL-01 날짜 칸 접근성 동작 (D-173)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로 추가"
+          }
+        }
+      }
+    },
     "calendar.addOnDay": {
       "comment": "SCR-CAL-01 선택한 날 빈 안내 링크",
       "extractionState": "manual",
@@ -397,6 +409,570 @@
         }
       }
     },
+    "event.back": {
+      "comment": "SCR-CAL-02 앱바 뒤로 버튼 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤로 가기"
+          }
+        }
+      }
+    },
+    "event.close": {
+      "comment": "SCR-CAL-03 앱바 닫기 버튼 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    },
+    "event.date %@ %@ %@": {
+      "comment": "일정 날짜 \"10월 12일 (월)\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@월 %2$@일 (%3$@)"
+          }
+        }
+      }
+    },
+    "event.dateTime %@ %@": {
+      "comment": "일정 날짜와 시각",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "event.delete.body": {
+      "comment": "SCR-CAL-02 삭제 다이얼로그 본문 (커플 공간)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제하면 상대 캘린더에서도 사라지고 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "event.delete.body.personal": {
+      "comment": "SCR-CAL-02 삭제 다이얼로그 본문 (개인 공간)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제하면 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "event.delete.confirm": {
+      "comment": "SCR-CAL-02 삭제 다이얼로그 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제"
+          }
+        }
+      }
+    },
+    "event.delete.title": {
+      "comment": "SCR-CAL-02 삭제 다이얼로그 제목 (D-109)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정을 삭제할까요?"
+          }
+        }
+      }
+    },
+    "event.detail.author": {
+      "comment": "SCR-CAL-02 작성자 줄",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작성"
+          }
+        }
+      }
+    },
+    "event.detail.delete": {
+      "comment": "SCR-CAL-02 삭제 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정 삭제"
+          }
+        }
+      }
+    },
+    "event.detail.edit": {
+      "comment": "SCR-CAL-02 앱바 수정",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수정"
+          }
+        }
+      }
+    },
+    "event.detail.end": {
+      "comment": "SCR-CAL-02 일시 종료 줄",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료"
+          }
+        }
+      }
+    },
+    "event.detail.info": {
+      "comment": "SCR-CAL-02 일정 정보 묶음 접근성 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정 정보"
+          }
+        }
+      }
+    },
+    "event.detail.note": {
+      "comment": "SCR-CAL-02 메모 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모"
+          }
+        }
+      }
+    },
+    "event.detail.readOnly": {
+      "comment": "SCR-CAL-02 상대가 만든 나 일정 안내 (FR-CAL-03 AC5)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대가 만든 일정은 상대만 고치거나 지울 수 있어요."
+          }
+        }
+      }
+    },
+    "event.detail.reminder": {
+      "comment": "SCR-CAL-02 내 알림 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 알림"
+          }
+        }
+      }
+    },
+    "event.detail.reminderHint": {
+      "comment": "SCR-CAL-02 내 알림 설명",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나에게만 와요"
+          }
+        }
+      }
+    },
+    "event.detail.start": {
+      "comment": "SCR-CAL-02 일시 시작 줄",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작"
+          }
+        }
+      }
+    },
+    "event.detail.title": {
+      "comment": "SCR-CAL-02 앱바 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정"
+          }
+        }
+      }
+    },
+    "event.edit.allDay": {
+      "comment": "SCR-CAL-03 하루 종일 스위치",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하루 종일"
+          }
+        }
+      }
+    },
+    "event.edit.colorChange": {
+      "comment": "SCR-CAL-03 우리 색상 링크",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "색상 변경"
+          }
+        }
+      }
+    },
+    "event.edit.done": {
+      "comment": "SCR-CAL-03 시간·알림 시트 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        }
+      }
+    },
+    "event.edit.end": {
+      "comment": "SCR-CAL-03 종료 행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료"
+          }
+        }
+      }
+    },
+    "event.edit.endDate %@": {
+      "comment": "SCR-CAL-03 종료 날짜 칩 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료 날짜 %@"
+          }
+        }
+      }
+    },
+    "event.edit.endDateSheet": {
+      "comment": "SCR-CAL-03 날짜 시트 제목 (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료 날짜"
+          }
+        }
+      }
+    },
+    "event.edit.endError": {
+      "comment": "SCR-CAL-03 종료 오류 (FR-CAL-02 AC3)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료는 시작보다 뒤여야 해요."
+          }
+        }
+      }
+    },
+    "event.edit.endTime %@": {
+      "comment": "SCR-CAL-03 종료 시간 칩 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료 시간 %@"
+          }
+        }
+      }
+    },
+    "event.edit.endTimeSheet": {
+      "comment": "SCR-CAL-03 시간 시트 제목 (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료 시간"
+          }
+        }
+      }
+    },
+    "event.edit.noteLabel": {
+      "comment": "SCR-CAL-03 메모 칸 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모"
+          }
+        }
+      }
+    },
+    "event.edit.notePlaceholder": {
+      "comment": "SCR-CAL-03 메모 placeholder",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대에게 남길 내용을 적어주세요"
+          }
+        }
+      }
+    },
+    "event.edit.notify": {
+      "comment": "SCR-CAL-03 알림 보내기 스위치 (FR-NOTI-04)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대에게 알림 보내기"
+          }
+        }
+      }
+    },
+    "event.edit.notifyDescription": {
+      "comment": "SCR-CAL-03 알림 보내기 설명",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장하면 상대에게 푸시 알림이 가요"
+          }
+        }
+      }
+    },
+    "event.edit.reminder": {
+      "comment": "SCR-CAL-03 내 알림 행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 알림"
+          }
+        }
+      }
+    },
+    "event.edit.save": {
+      "comment": "SCR-CAL-03 앱바 저장",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        }
+      }
+    },
+    "event.edit.start": {
+      "comment": "SCR-CAL-03 시작 행",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작"
+          }
+        }
+      }
+    },
+    "event.edit.startDate %@": {
+      "comment": "SCR-CAL-03 시작 날짜 칩 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작 날짜 %@"
+          }
+        }
+      }
+    },
+    "event.edit.startDateSheet": {
+      "comment": "SCR-CAL-03 날짜 시트 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작 날짜"
+          }
+        }
+      }
+    },
+    "event.edit.startTime %@": {
+      "comment": "SCR-CAL-03 시작 시간 칩 접근성 라벨",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작 시간 %@"
+          }
+        }
+      }
+    },
+    "event.edit.startTimeSheet": {
+      "comment": "SCR-CAL-03 시간 시트 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작 시간"
+          }
+        }
+      }
+    },
+    "event.edit.title.edit": {
+      "comment": "SCR-CAL-03 앱바 제목 (수정)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정 수정"
+          }
+        }
+      }
+    },
+    "event.edit.title.new": {
+      "comment": "SCR-CAL-03 앱바 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로 추가"
+          }
+        }
+      }
+    },
+    "event.edit.titleLabel": {
+      "comment": "SCR-CAL-03 제목 칸 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제목"
+          }
+        }
+      }
+    },
+    "event.edit.titlePlaceholder": {
+      "comment": "SCR-CAL-03 제목 placeholder",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예) 저녁 데이트"
+          }
+        }
+      }
+    },
+    "event.edit.togetherNote": {
+      "comment": "SCR-CAL-03 대상 선택 안내",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께 일정은 두 사람 모두 수정할 수 있어요."
+          }
+        }
+      }
+    },
+    "event.edit.who": {
+      "comment": "SCR-CAL-03 대상 선택 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누구의 일정인가요?"
+          }
+        }
+      }
+    },
+    "event.edit.whoReadOnly": {
+      "comment": "SCR-CAL-03 상대가 만든 함께 일정의 대상 (D-77)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누구의 일정"
+          }
+        }
+      }
+    },
+    "event.edit.whoReadOnlyNote": {
+      "comment": "SCR-CAL-03 읽기 전용 대상 안내 (D-77)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께 일정의 대상은 만든 사람만 바꿀 수 있어요."
+          }
+        }
+      }
+    },
     "event.target.me": {
       "comment": "사람 태그 (FR-CAL-04 AC6)",
       "extractionState": "manual",
@@ -429,6 +1005,114 @@
           "stringUnit": {
             "state": "translated",
             "value": "함께"
+          }
+        }
+      }
+    },
+    "event.time.am %@ %@": {
+      "comment": "일정 시각 \"오전 9:05\" (D-113). 분은 두 자리",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오전 %1$@:%2$@"
+          }
+        }
+      }
+    },
+    "event.time.pm %@ %@": {
+      "comment": "일정 시각 \"오후 7:30\" (D-113). 분은 두 자리",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오후 %1$@:%2$@"
+          }
+        }
+      }
+    },
+    "reminder.allDay9AM": {
+      "comment": "내 알림 선택지 (종일)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "당일 오전 9시"
+          }
+        }
+      }
+    },
+    "reminder.allDayPrev9AM": {
+      "comment": "내 알림 선택지 (종일)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1일 전 오전 9시"
+          }
+        }
+      }
+    },
+    "reminder.atTime": {
+      "comment": "내 알림 선택지",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정시"
+          }
+        }
+      }
+    },
+    "reminder.day1": {
+      "comment": "내 알림 선택지",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1일 전"
+          }
+        }
+      }
+    },
+    "reminder.hour1": {
+      "comment": "내 알림 선택지",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1시간 전"
+          }
+        }
+      }
+    },
+    "reminder.min10": {
+      "comment": "내 알림 선택지",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10분 전"
+          }
+        }
+      }
+    },
+    "reminder.none": {
+      "comment": "내 알림 선택지 (FR-CAL-05)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
           }
         }
       }

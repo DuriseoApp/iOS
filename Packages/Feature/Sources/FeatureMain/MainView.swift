@@ -5,18 +5,16 @@ import SwiftUI
 /// 하단 탭과 탭 내용 (D-30). 메모 탭은 단위 6 전까지 문구 없는 빈 자리표시다.
 /// 두 탭을 모두 만들어 두고 보이는 것만 바꿔서, 탭을 오가도 각 탭의 상태가 남는다.
 struct MainView: View {
-    /// 전체 메뉴가 위를 덮고 있는지. 닫히면 캘린더에 다시 들어온 것으로 본다 (FR-CAL-01 AC7)
     private let isCovered: Bool
-    private let openMenu: () -> Void
+    private let calendar: CalendarStore
 
     @State private var selected = MainTab.initial
-    @State private var calendar: CalendarStore
     @Environment(\.scenePhase) private var scenePhase
 
-    init(dependencies: MainDependencies, isCovered: Bool, openMenu: @escaping () -> Void) {
+    /// - Parameter isCovered: 전체 메뉴나 일정 화면이 위를 덮고 있는지. 걷히면 캘린더에 다시 들어온 것으로 본다 (FR-CAL-01 AC7)
+    init(calendar: CalendarStore, isCovered: Bool) {
+        self.calendar = calendar
         self.isCovered = isCovered
-        self.openMenu = openMenu
-        _calendar = State(initialValue: dependencies.calendarDependencies.makeStore())
     }
 
     private var isCalendarVisible: Bool { selected == .calendar && !isCovered }
@@ -45,13 +43,6 @@ struct MainView: View {
         }
         .onChange(of: scenePhase) { old, phase in
             if old == .background, phase == .active { calendar.send(.becameActive) }
-        }
-        .task {
-            for await effect in calendar.effects {
-                switch effect {
-                case .openMenu: openMenu()
-                }
-            }
         }
     }
 

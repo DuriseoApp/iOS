@@ -64,7 +64,7 @@ public struct RootView: View {
                     }
                 }
             case .main:
-                MainView(dependencies: dependencies, isCovered: isMenuOpen) { isMenuOpen = true }
+                MainFlowView(dependencies: dependencies, isCovered: isMenuOpen) { isMenuOpen = true }
                     .overlay {
                         if store.showsLinkedSheet {
                             LinkedSheetView(dependencies: dependencies.coupleDependencies)

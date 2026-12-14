@@ -38,3 +38,81 @@ struct EventAPITests {
         #expect(events.first?.reminder?.option == nil)
     }
 }
+
+@Suite("일정 쓰기 API (API.md 3.3 쓰기 규칙)")
+struct EventWriteAPITests {
+    private let eventJSON = #"{"id":"e1","title":"저녁","note":null,"isAllDay":false,"start":"2026-10-17T10:30:00Z","end":"2026-10-17T12:00:00Z","isTogether":true,"authorId":"u1","updatedBy":null,"reminder":null,"createdAt":"2026-10-01T00:00:00Z","updatedAt":"2026-10-01T00:00:00Z"}"#
+
+    private func body(_ request: URLRequest) throws -> [String: Any] {
+        let data = try #require(request.httpBody ?? request.httpBodyStream.map { stream in
+            stream.open()
+            defer { stream.close() }
+            var data = Data()
+            var buffer = [UInt8](repeating: 0, count: 4096)
+            while stream.hasBytesAvailable {
+                let count = stream.read(&buffer, maxLength: buffer.count)
+                if count <= 0 { break }
+                data.append(buffer, count: count)
+            }
+            return data
+        })
+        return try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+    }
+
+    @Test("API POST events는 시간 일정을 UTC 초 단위로 보낸다")
+    func createTimed() async throws {
+        let host = StubURLProtocol.register(.response(status: 201, body: Data(eventJSON.utf8)))
+        let event = NewEvent(title: "저녁", note: nil, timing: .timed(start: Date(timeIntervalSince1970: 1_792_233_000), end: Date(timeIntervalSince1970: 1_792_238_400)), isTogether: true, notifyPartner: false)
+        _ = try await client(host).create(event)
+        let request = try #require(StubURLProtocol.requests(host: host).first)
+        #expect(request.httpMethod == "POST")
+        #expect(request.url?.path == "/api/v1/events")
+        let json = try body(request)
+        #expect(json["start"] as? String == "2026-10-17T10:30:00Z")
+        #expect(json["end"] as? String == "2026-10-17T12:00:00Z")
+        #expect(json["isAllDay"] as? Bool == false)
+        #expect(json["isTogether"] as? Bool == true)
+        #expect(json["notifyPartner"] as? Bool == false)
+        #expect(json["note"] == nil)
+    }
+
+    @Test("API POST events 개인 공간은 isTogether와 notifyPartner를 보내지 않고 종일은 날짜로 보낸다")
+    func createSolo() async throws {
+        let host = StubURLProtocol.register(.response(status: 201, body: Data(eventJSON.utf8)))
+        let event = NewEvent(title: "t", note: "메모", timing: .allDay(start: LocalDate(year: 2026, month: 10, day: 17)!, end: LocalDate(year: 2026, month: 10, day: 18)!), isTogether: nil, notifyPartner: nil)
+        _ = try await client(host).create(event)
+        let json = try body(try #require(StubURLProtocol.requests(host: host).first))
+        #expect(json["start"] as? String == "2026-10-17")
+        #expect(json["end"] as? String == "2026-10-18")
+        #expect(json["note"] as? String == "메모")
+        #expect(json.keys.contains("isTogether") == false)
+        #expect(json.keys.contains("notifyPartner") == false)
+    }
+
+    @Test("API PATCH events는 바뀐 필드만 보내고 메모 지우기는 null이다")
+    func patch() async throws {
+        let host = StubURLProtocol.register(.response(status: 200, body: Data(eventJSON.utf8)))
+        _ = try await client(host).update(id: "e1", EventPatch(title: "새 제목", note: .clear))
+        let request = try #require(StubURLProtocol.requests(host: host).first)
+        #expect(request.httpMethod == "PATCH")
+        #expect(request.url?.path == "/api/v1/events/e1")
+        let json = try body(request)
+        #expect(Set(json.keys) == ["title", "note"])
+        #expect(json["note"] is NSNull)
+    }
+
+    @Test("API DELETE events와 알림 PUT DELETE 경로")
+    func deleteAndReminder() async throws {
+        let host = StubURLProtocol.register(.response(status: 204, body: Data()))
+        try await client(host).delete(id: "e1")
+        try await client(host).deleteReminder(id: "e1")
+        let requests = StubURLProtocol.requests(host: host)
+        #expect(requests.map(\.httpMethod) == ["DELETE", "DELETE"])
+        #expect(requests.map { $0.url?.path } == ["/api/v1/events/e1", "/api/v1/events/e1/reminder"])
+        let put = StubURLProtocol.register(.response(status: 200, body: Data(eventJSON.utf8)))
+        _ = try await client(put).putReminder(id: "e1", option: .min10)
+        let request = try #require(StubURLProtocol.requests(host: put).first)
+        #expect(request.httpMethod == "PUT")
+        #expect(try body(request)["option"] as? String == "MIN_10")
+    }
+}

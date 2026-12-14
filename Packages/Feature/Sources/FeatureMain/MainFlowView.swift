@@ -1,0 +1,93 @@
+import CoreDesignSystem
+import Domain
+import FeatureCalendar
+import FeatureSettings
+import SwiftUI
+
+/// 하단 탭 화면과 그 위에 쌓이는 일정 화면(SCR-CAL-02·03), 우리 색상(SCR-SET-03).
+/// 기능 모듈끼리는 서로 모르므로 이동은 여기서 잇는다 (docs/ARCHITECTURE.md 1장)
+struct MainFlowView: View {
+    private enum Route: Hashable {
+        case detail(String)
+        case new(LocalDate)
+        case edit(String)
+        case colors
+    }
+
+    private let dependencies: MainDependencies
+    private let isCovered: Bool
+    private let openMenu: () -> Void
+
+    @State private var path: [Route] = []
+    @State private var calendar: CalendarStore
+    /// 위 화면이 닫히며 일정 상세에 남긴 안내 (탭 없는 화면이라 위에서 40)
+    @State private var detailMessage: SnackbarMessage?
+
+    init(dependencies: MainDependencies, isCovered: Bool, openMenu: @escaping () -> Void) {
+        self.dependencies = dependencies
+        self.isCovered = isCovered
+        self.openMenu = openMenu
+        _calendar = State(initialValue: dependencies.calendarDependencies.makeStore())
+    }
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            MainView(calendar: calendar, isCovered: isCovered || !path.isEmpty)
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(for: Route.self) { destination(for: $0) }
+        }
+        // 일정 화면을 쌓아도 캘린더 효과 구독이 끊기지 않게 스택 바깥에 둔다
+        .task {
+            for await effect in calendar.effects {
+                switch effect {
+                case .openMenu: openMenu()
+                case .openEvent(let id): path.append(.detail(id))
+                case .newEvent(let date): path.append(.new(date))
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func destination(for route: Route) -> some View {
+        switch route {
+        case .detail(let id):
+            EventDetailView(id: id, dependencies: dependencies.calendarDependencies, message: detailMessage) { effect in
+                switch effect {
+                case .close(let message): close(count: 1, message: message)
+                case .edit(let id): path.append(.edit(id))
+                }
+            }
+        case .new(let date):
+            EventEditView(mode: .new(date), dependencies: dependencies.calendarDependencies, onEffect: handleEdit)
+        case .edit(let id):
+            EventEditView(mode: .edit(id), dependencies: dependencies.calendarDependencies, onEffect: handleEdit)
+        case .colors:
+            ColorSettingsView(dependencies: settings) { close(count: 1, message: nil) }
+        }
+    }
+
+    private func handleEdit(_ effect: EventEditEffect) {
+        switch effect {
+        case .close(let message): close(count: 1, message: message)
+        // 수정 중 404: 수정 화면과 아래 상세를 함께 닫는다 (FR-CAL-03 AC7)
+        case .closeAll(let message): close(count: path.count, message: message)
+        case .openColors: path.append(.colors)
+        }
+    }
+
+    /// 화면을 닫고, 문구가 있으면 드러난 화면에 안내한다 (일정 상세는 위에서 40, 캘린더 홈은 하단 탭 위)
+    private func close(count: Int, message: String?) {
+        path.removeLast(min(count, path.count))
+        guard let message else { return }
+        if case .detail = path.last {
+            detailMessage = SnackbarMessage(message)
+        } else if path.isEmpty {
+            calendar.send(.showMessage(message))
+        }
+    }
+
+    private var settings: SettingsDependencies {
+        SettingsDependencies(auth: dependencies.auth, me: dependencies.me, couple: dependencies.couple, socialSignIn: dependencies.socialSignIn, clock: dependencies.clock)
+    }
+}

@@ -96,6 +96,10 @@ final class FakeEventRepository: EventRepository, @unchecked Sendable {
         var refreshed: [CalendarMonth] = []
         var observed: [CalendarMonth] = []
         var error: DataError?
+        var calls: [String] = []
+        var errors: [String: DataError] = [:]
+        var created: Event?
+        var watchers: [String: [AsyncStream<Event?>.Continuation]] = [:]
     }
 
     let lock = OSAllocatedUnfairLock(initialState: State())
@@ -106,6 +110,8 @@ final class FakeEventRepository: EventRepository, @unchecked Sendable {
 
     var refreshed: [CalendarMonth] { lock.withLock { $0.refreshed } }
     var observed: [CalendarMonth] { lock.withLock { $0.observed } }
+    var calls: [String] { lock.withLock { $0.calls } }
+    func fail(_ call: String, with error: DataError?) { lock.withLock { $0.errors[call] = error } }
 
     func observeMonth(_ month: CalendarMonth) -> AsyncStream<[Event]> {
         let events = lock.withLock { s -> [Event] in
@@ -121,5 +127,66 @@ final class FakeEventRepository: EventRepository, @unchecked Sendable {
             return s.error
         }
         if let error { throw error }
+    }
+
+    func observeEvent(id: String) -> AsyncStream<Event?> {
+        AsyncStream { continuation in
+            let current = lock.withLock { s -> Event? in
+                s.watchers[id, default: []].append(continuation)
+                return s.stored.first { $0.id == id }
+            }
+            continuation.yield(current)
+        }
+    }
+
+    /// 기기 저장소가 바뀐 것처럼 구독자에게 알린다
+    func store(_ event: Event?, id: String) {
+        let watchers = lock.withLock { s -> [AsyncStream<Event?>.Continuation] in
+            s.stored.removeAll { $0.id == id }
+            if let event { s.stored.append(event) }
+            return s.watchers[id] ?? []
+        }
+        watchers.forEach { $0.yield(event) }
+    }
+
+    private func record(_ call: String, key: String) throws(DataError) {
+        let error = lock.withLock { s -> DataError? in
+            s.calls.append(call)
+            return s.errors[key]
+        }
+        if let error { throw error }
+    }
+
+    func refreshEvent(id: String) async throws(DataError) {
+        try record("get \(id)", key: "get")
+    }
+
+    func create(_ event: NewEvent) async throws(DataError) -> Event {
+        let together = event.isTogether.map { String($0) } ?? "-"
+        let notify = event.notifyPartner.map { String($0) } ?? "-"
+        try record("create \(event.title) \(event.note ?? "-") \(together) \(notify)", key: "create")
+        return Event(id: "new-id", title: event.title, note: event.note, timing: event.timing, isTogether: event.isTogether ?? false, authorId: "me", updatedBy: nil, reminder: nil, createdAt: .distantPast, updatedAt: .distantPast)
+    }
+
+    func update(id: String, _ patch: EventPatch) async throws(DataError) -> Event {
+        var parts: [String] = []
+        if let title = patch.title { parts.append("title=\(title)") }
+        switch patch.note {
+        case .keep: break
+        case .clear: parts.append("note=nil")
+        case .set(let note): parts.append("note=\(note)")
+        }
+        if patch.timing != nil { parts.append("timing") }
+        if let together = patch.isTogether { parts.append("together=\(together)") }
+        try record("update \(id) \(parts.joined(separator: ","))", key: "update")
+        return lock.withLock { $0.stored.first { $0.id == id } }!
+    }
+
+    func delete(id: String) async throws(DataError) {
+        try record("delete \(id)", key: "delete")
+    }
+
+    func setReminder(id: String, _ option: ReminderOption?) async throws(DataError) {
+        try record("reminder \(id) \(option?.rawValue ?? "none")", key: "reminder")
     }
 }

@@ -253,6 +253,18 @@
         }
       }
     },
+    "startDate.done": {
+      "comment": "일정 날짜 시트 버튼 (design-system \"일정 날짜 시트\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        }
+      }
+    },
     "startDate.month %@ %@": {
       "comment": "월 제목 \"2026년 4월\" (숫자는 쉼표 없이 문자열로 넘김)",
       "extractionState": "manual",
