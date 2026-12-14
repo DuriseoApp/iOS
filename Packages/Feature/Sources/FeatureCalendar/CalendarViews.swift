@@ -7,18 +7,20 @@ public struct CalendarDependencies: Sendable {
     public let me: any MeRepository
     public let events: any EventRepository
     public let couple: any CoupleRepository
+    public let tutorial: any TutorialRepository
     public let clock: any AppClock
 
-    public init(me: any MeRepository, events: any EventRepository, couple: any CoupleRepository, clock: any AppClock) {
+    public init(me: any MeRepository, events: any EventRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock) {
         self.me = me
         self.events = events
         self.couple = couple
+        self.tutorial = tutorial
         self.clock = clock
     }
 
     @MainActor
     public func makeStore() -> CalendarStore {
-        CalendarStore(me: me, events: events, couple: couple, clock: clock)
+        CalendarStore(me: me, events: events, couple: couple, tutorial: tutorial, clock: clock)
     }
 }
 
@@ -45,6 +47,67 @@ public struct CalendarOverlays: View {
 
     public var body: some View {
         CalendarOverlaysContent(state: store.state, send: store.send)
+    }
+}
+
+/// 캘린더 튜토리얼 (SCR-CAL-01, FR-CAL-06). 하단 탭까지 덮도록 탭을 품은 화면 위에 `overlayPreferenceValue(CoachMarkTargetKey.self)`로 놓는다.
+/// 대상은 `CalendarTutorialTarget`과 하단 탭의 메모 칸이다
+public struct CalendarTutorialOverlay: View {
+    private let store: CalendarStore
+    private let anchors: [String: Anchor<CGRect>]
+    private let memoTabID: String
+
+    public init(store: CalendarStore, anchors: [String: Anchor<CGRect>], memoTabID: String) {
+        self.store = store
+        self.anchors = anchors
+        self.memoTabID = memoTabID
+    }
+
+    public var body: some View {
+        if let step = store.state.tutorialStep {
+            GeometryReader { proxy in
+                let target = CalendarTutorialTarget.step(step, isSolo: store.state.me.map { $0.space.type != .couple } ?? false)
+                let id = target.id ?? memoTabID
+                DuriseoCoachMark(
+                    step: step,
+                    total: CalendarStore.tutorialSteps,
+                    text: target.text,
+                    hole: anchors[id].map { proxy[$0] },
+                    shape: target.shape,
+                    onNext: { store.send(.tutorialNext) },
+                    onSkip: { store.send(.tutorialSkip) }
+                )
+            }
+            .ignoresSafeArea()
+            .transition(.opacity)
+        }
+    }
+}
+
+/// 튜토리얼 단계별 대상·문구·구멍 모양 (FR-CAL-06 AC2, design-system "튜토리얼 (코치 마크)")
+struct CalendarTutorialTarget: Equatable {
+    static let calendar = "calendar.tutorial.grid"
+    static let fab = "calendar.tutorial.fab"
+    static let appBarLink = "calendar.tutorial.appBarLink"
+    static let menu = "calendar.tutorial.menu"
+
+    /// nil이면 하단 탭의 메모 칸
+    let id: String?
+    let text: String
+    let shape: DuriseoCoachMark.HoleShape
+
+    static func step(_ step: Int, isSolo: Bool) -> CalendarTutorialTarget {
+        switch step {
+        case 1: CalendarTutorialTarget(id: calendar, text: String(localized: "calendar.tutorial.calendar", bundle: .module), shape: .rounded(DuriseoRadius.lg))
+        case 2: CalendarTutorialTarget(id: fab, text: String(localized: "calendar.tutorial.fab", bundle: .module), shape: .rounded(DuriseoRadius.fab))
+        case 3: CalendarTutorialTarget(
+            id: appBarLink,
+            text: isSolo ? String(localized: "calendar.tutorial.anniversary.solo", bundle: .module) : String(localized: "calendar.tutorial.anniversary.couple", bundle: .module),
+            shape: .capsule
+        )
+        case 4: CalendarTutorialTarget(id: nil, text: String(localized: "calendar.tutorial.memoTab", bundle: .module), shape: .capsule)
+        default: CalendarTutorialTarget(id: menu, text: String(localized: "calendar.tutorial.menu", bundle: .module), shape: .capsule)
+        }
     }
 }
 

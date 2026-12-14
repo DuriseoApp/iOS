@@ -1,6 +1,6 @@
 # 단위 4: 캘린더
 
-> 브랜치: `feat/4-2-event-detail-edit` · PR: 4-1 #7(머지), 4-2 #8 · 상태: 4-2 PR 완료
+> 브랜치: `feat/4-3-calendar-tutorial` · PR: 4-1 #7, 4-2 #8(머지), 4-3 #9 · 상태: 4-3 PR 완료
 > 기준: PRD v0.24 (Docs main `780fa99`), SCREENS.md SCR-CAL-01~03(캔버스 버전 45), API.md 3.3 일정, 1.1, 5장, design-system(하단 탭, FAB, 스낵바)
 
 사용자 결정 (2026-12-13):
@@ -64,6 +64,16 @@
 
 **4-2에서 하지 않는 것**: "색상 변경" 링크는 우리 색상(SCR-SET-03)으로 가지만 전체 메뉴 흐름 안에 있어서, 4-2에서는 우리 색상 화면을 같은 방식으로 띄운다. 알림 목록에서 들어오기는 단위 7.
 
+## 4-3 범위: 캘린더 튜토리얼
+
+| ID | 내용 | 테스트 |
+| --- | --- | --- |
+| FR-CAL-06 AC1 | 이 기기에서 처음이면 캘린더 탭이 보이고 위를 덮은 것(전체 메뉴, 일정 화면, 연결 완료 시트, 캘린더 시트)이 없을 때 1단계부터 | `CalendarTutorialTests` firstTime, blocked, waitsForSheet |
+| FR-CAL-06 AC2, D-168 | 5단계: ① 요일 행 + 달력 ② FAB ③ "함께한 지 D+N ›"(없으면 "처음 만난 날 입력하기 ›", 개인 공간 "기념일 ›") ④ 메모 탭 아이콘·이름 ⑤ 전체 메뉴 버튼. `scrim` 덮개에 구멍(둘레 8, 모서리 대상 모양), 말풍선(진행 "1/5", [건너뛰기], 문구) | `CalendarTutorialTests` steps, soloText / Preview 1~5단계 |
+| FR-CAL-06 AC3 | 아무 곳이나 누르면 다음, 5단계에서 닫힘. 구멍 안을 눌러도 기능은 실행 안 됨. [건너뛰기]는 닫기(iOS는 뒤로 가기 버튼 없음) | `CalendarTutorialTests` next, skip |
+| FR-CAL-06 AC4·AC5 | 처음 뜰 때 기기에 저장(UserDefaults, 로그아웃·탈퇴·앱 초기화로 지우지 않음), 서버 없음 | `CalendarTutorialTests` once / `TutorialStoreTests` |
+| (단위 8 준비) FR-SET-02 AC5, D-169 | "튜토리얼 다시 보기"가 부를 `CalendarIntent.showTutorial`(저장 여부와 상관없이 1단계부터). 메뉴 행은 단위 8 | `CalendarTutorialTests` replay |
+
 ## 읽을 곳
 
 | 묶음 | 문서·파일 | 위치 |
@@ -77,6 +87,7 @@
 | 4-2 보드 | 보드·이미지 | `EventDetail*.dc.html`, `AddEvent*.dc.html`(Memo·_v1 제외) / `design/screens/SCR-CAL-02*.png`, `SCR-CAL-03*.png` |
 | 4-2 디자인 | `../Docs/design/design-system.md` | 날짜·시각 표기(116~), 다이얼로그(283~), 일정 날짜 시트(479~), 시간 휠(491~), 로딩(525~), 일정 상세 제목(567~) |
 | 4-2 API | `../Docs/docs/API.md` | 3.3 일정: 쓰기 규칙, 검사 순서, 알림 option, 저장 순서 |
+| 4-3 | 문서·보드 | PRD FR-CAL-06, D-168·D-169 / SCREENS SCR-CAL-01 "튜토리얼"(99~106행) / design-system "튜토리얼 (코치 마크)"(551~) / `CalendarTutorial*.dc.html`, `SCR-CAL-01--tutorial-1~5.png` |
 | 코드 | 고칠 곳 | `FeatureCalendar/`, `FeatureMain/MainView.swift`(임시 버튼), `DataLocal/DuriseoDatabase.swift`(events 테이블), `DataRemote`, `DataRepository`, `Domain` |
 
 ## 서버 연동
@@ -98,6 +109,10 @@
 - (4-2) 위 화면이 닫히며 남긴 안내(알림 설정 실패, 404·403)는 드러난 화면이 보여 준다: 일정 상세면 위에서 40, 캘린더 홈이면 하단 탭 위.
 - (4-2) 쌓인 화면의 효과는 `.task` 대신 화면과 같은 수명의 `EffectRelay`가 받는다. `.task` 구독은 위에 화면이 쌓일 때 끊기고 AsyncStream이 끝나 돌아와도 다시 받을 수 없다.
 
+- (4-3) 튜토리얼은 캘린더가 보이고(`MainView`의 `isCalendarVisible`: 캘린더 탭 + 전체 메뉴·일정 화면·연결 완료 시트가 없음) 캘린더 시트가 없을 때 띄운다. 가려지면 단계는 두고 그리지만 않는다(Android와 같음).
+- (4-3) 구멍 위치는 `coachMarkTarget(_:)`(anchor preference)으로 재고, `MainView`의 `overlayPreferenceValue`가 하단 탭까지 덮어 그린다. 3단계 구멍은 앱바 링크 줄("함께한 지 D+N ›")만 감싼다.
+- (4-3) iOS에는 뒤로 가기 버튼이 없어 [건너뛰기]만 닫는다. 화면 낭독기는 설명 문구를 두 번 누르면 다음 단계(새 문구 없음).
+
 ## 다음 단계용 메모
 
 - (4-1) Domain `Event/`: `Event`(API 모양 그대로 Codable, `EventTiming`), `ReminderOption`, `EventTarget`, `EventRepository`(`observeMonth`·`refreshMonth`), `CalendarMonth`(범위·`gridDays`·`day(keeping:)`), `EventRules`(대상·걸친 날·정렬·점), `LocalDate.adding(days:)`·`weekday`.
@@ -105,6 +120,7 @@
 - (4-1) Feature: `CalendarStore`/`CalendarScreen`/`CalendarViews`(`CalendarView`, `CalendarOverlays`, `CalendarDependencies`). 시트·덮개는 `MainView`가 하단 탭 위에 `CalendarOverlays`로 그린다. 4-2에서 `CalendarEffect`에 일정 열기·새로 추가를 더하고 `tapAdd`·`tapEvent`·날짜 칸 두 번 누르기(D-173)를 잇는다. 탭 이동은 `FeatureMain`에서 한다.
 - (4-2) Domain: `NewEvent`, `EventPatch`(`NoteChange`), `EventRepository`에 `observeEvent`·`refreshEvent`·`create`·`update`·`delete`·`setReminder`, `EventRules`(제목·메모 길이, 종료 검사, 권한, 기본 시각). Data: `EventAPI` 쓰기 6개, `EventStore.upsert`·`delete`·`observe(id:)`, 리포지토리가 404면 기기에서 지우고 403 `NOT_AUTHOR`(수정·삭제)면 다시 읽는다.
 - (4-2) Feature: `EventDetailStore`/`EventDetailScreen`, `EventEditStore`/`EventEditScreen`(`TimeWheelSheet`, `ReminderChips`, `FlowLayout`), `EventFormat`. 이동은 `FeatureMain/MainFlowView`(NavigationStack: 상세·새로 추가·수정·우리 색상). 처음 만난 날 시트는 `StartDatePickerSheet(kind: .eventDate(title:))`로 일정 날짜 시트도 그린다.
+- (4-3) `TutorialRepository`(Domain) / `TutorialStore`(DataLocal, UserDefaults `duriseo.calendarTutorialShown`). `CalendarIntent.showTutorial`은 단위 8의 "튜토리얼 다시 보기"가 부른다(전체 메뉴를 닫고 캘린더가 보이면 1단계부터). 공용 `DuriseoCoachMark`(CoreDesignSystem), 하단 탭 칸 대상 이름은 `DuriseoBottomNav.coachMarkID(_:)`.
 - (4-1) 보드 수치는 `DuriseoBoard.CalendarHome`, 글자 스타일은 `calendarTitle` 등(`DuriseoBoardStyles.swift` 끝).
 
 ## 리뷰 기록
@@ -114,5 +130,5 @@
 
 ## 남은 일
 
-- 4-3 튜토리얼
+- 단위 8: 전체 메뉴 "튜토리얼 다시 보기" 행 → `CalendarIntent.showTutorial`
 - 일정 알림 푸시에서 들어오기(FR-NOTI-03)는 iOS에 없다(D-191). 알림 목록에서 들어오기는 단위 7

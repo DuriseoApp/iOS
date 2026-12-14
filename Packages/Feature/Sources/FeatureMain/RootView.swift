@@ -15,15 +15,17 @@ public struct MainDependencies: Sendable {
     public let me: any MeRepository
     public let couple: any CoupleRepository
     public let events: any EventRepository
+    public let tutorial: any TutorialRepository
     public let socialSignIn: any SocialSignIn
 
-    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, socialSignIn: any SocialSignIn) {
+    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, tutorial: any TutorialRepository, socialSignIn: any SocialSignIn) {
         self.networkMonitor = networkMonitor
         self.clock = clock
         self.auth = auth
         self.me = me
         self.couple = couple
         self.events = events
+        self.tutorial = tutorial
         self.socialSignIn = socialSignIn
     }
 
@@ -32,7 +34,7 @@ public struct MainDependencies: Sendable {
     }
 
     var calendarDependencies: CalendarDependencies {
-        CalendarDependencies(me: me, events: events, couple: couple, clock: clock)
+        CalendarDependencies(me: me, events: events, couple: couple, tutorial: tutorial, clock: clock)
     }
 }
 
@@ -64,7 +66,8 @@ public struct RootView: View {
                     }
                 }
             case .main:
-                MainFlowView(dependencies: dependencies, isCovered: isMenuOpen) { isMenuOpen = true }
+                // 연결 완료 시트가 떠 있으면 튜토리얼은 닫힌 뒤에 뜬다 (FR-CAL-06 AC1)
+                MainFlowView(dependencies: dependencies, isCovered: isMenuOpen || store.showsLinkedSheet) { isMenuOpen = true }
                     .overlay {
                         if store.showsLinkedSheet {
                             LinkedSheetView(dependencies: dependencies.coupleDependencies)

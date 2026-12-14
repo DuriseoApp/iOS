@@ -25,6 +25,30 @@
         }
       }
     },
+    "coachMark.progress %@ %@": {
+      "comment": "튜토리얼 진행 표시 \"1/5\" (FR-CAL-06 AC2)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@/%2$@"
+          }
+        }
+      }
+    },
+    "coachMark.skip": {
+      "comment": "튜토리얼 건너뛰기 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건너뛰기"
+          }
+        }
+      }
+    },
     "date.yearMonthDay %@ %@ %@": {
       "comment": "날짜 \"2026년 10월 12일\" (연·월·일, 앞자리 0 없음, SCREENS SCR-SET-01 \"문구·형식\")",
       "extractionState": "manual",

@@ -409,6 +409,78 @@
         }
       }
     },
+    "calendar.tutorial.anniversary.couple": {
+      "comment": "SCR-CAL-01 튜토리얼 (FR-CAL-06 AC2, D-168) 3단계 커플",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께한 날과 기념일은 여기서 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "calendar.tutorial.anniversary.solo": {
+      "comment": "SCR-CAL-01 튜토리얼 (FR-CAL-06 AC2, D-168) 3단계 개인 공간",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일은 여기서 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "calendar.tutorial.calendar": {
+      "comment": "SCR-CAL-01 튜토리얼 (FR-CAL-06 AC2, D-168) 1단계 달력",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "옆으로 쓸면 다른 달로 가고, 아래로 쓸어 내리면 달력을 크게 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "calendar.tutorial.fab": {
+      "comment": "SCR-CAL-01 튜토리얼 (FR-CAL-06 AC2, D-168) 2단계 추가 버튼 (D-175)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기를 누르면 일정을 추가할 수 있어요."
+          }
+        }
+      }
+    },
+    "calendar.tutorial.memoTab": {
+      "comment": "SCR-CAL-01 튜토리얼 (FR-CAL-06 AC2, D-168) 4단계 메모 탭",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모는 여기서 모아 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "calendar.tutorial.menu": {
+      "comment": "SCR-CAL-01 튜토리얼 (FR-CAL-06 AC2, D-168) 5단계 전체 메뉴 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로필과 알림 설정은 전체 메뉴에서 바꿀 수 있어요."
+          }
+        }
+      }
+    },
     "event.back": {
       "comment": "SCR-CAL-02 앱바 뒤로 버튼 접근성 라벨",
       "extractionState": "manual",

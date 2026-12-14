@@ -56,7 +56,7 @@ final class AppContainer {
     }
 
     var mainDependencies: MainDependencies {
-        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, couple: couple, events: events, socialSignIn: socialSignIn)
+        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, couple: couple, events: events, tutorial: TutorialStore(), socialSignIn: socialSignIn)
     }
 
     /// 앱 지원 폴더의 DB. 열지 못하면(디스크 문제) 메모리 DB로 돌고 오프라인 보기만 안 된다

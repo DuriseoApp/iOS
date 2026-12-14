@@ -27,8 +27,11 @@ struct CalendarScreen: View {
         VStack(spacing: 0) {
             appBar
             monthRow
-            weekdayRow
-            grid
+            VStack(spacing: 0) {
+                weekdayRow
+                grid
+            }
+            .coachMarkTarget(CalendarTutorialTarget.calendar)
             daySection
         }
         .background(DuriseoColor.surface0.ignoresSafeArea(edges: .top))
@@ -62,6 +65,7 @@ struct CalendarScreen: View {
             Spacer(minLength: DuriseoSpacing.space2)
             iconButton(.bell, label: "calendar.notifications") { send(.tapNotifications) }
             iconButton(.menu, label: "calendar.menu") { send(.tapMenu) }
+                .coachMarkTarget(CalendarTutorialTarget.menu)
         }
         .padding(Board.appBarPadding)
         .frame(height: DuriseoSize.appBar)
@@ -115,6 +119,8 @@ struct CalendarScreen: View {
                         .frame(width: Board.linkChevron, height: Board.linkChevron)
                 }
                 .foregroundStyle(DuriseoColor.brand700)
+                // 튜토리얼 3단계는 링크 줄만 밝힌다 (design-system "튜토리얼" 대상 ③)
+                .coachMarkTarget(CalendarTutorialTarget.appBarLink)
             }
             .contentShape(Rectangle())
         }
@@ -543,6 +549,7 @@ struct CalendarScreen: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("calendar.fab", bundle: .module))
+        .coachMarkTarget(CalendarTutorialTarget.fab)
         .padding(.trailing, Board.fabTrailing)
         .padding(.bottom, state.snackbar == nil ? Board.fabBottom : Board.fabBottomWithSnackbar)
         .animation(.easeOut(duration: 0.2), value: state.snackbar == nil)
@@ -691,7 +698,7 @@ enum CalendarSample {
         event("6", "엄마 생신", .allDay(start: LocalDate(year: 2026, month: 10, day: 24)!, end: LocalDate(year: 2026, month: 10, day: 24)!)),
     ]
 
-    static func state(me: Me = me(), expanded: Bool = false, selected: LocalDate = today, monthPicker: Bool = false, startDateSheet: Bool = false, snackbar: Bool = false) -> CalendarState {
+    static func state(me: Me = me(), expanded: Bool = false, selected: LocalDate = today, monthPicker: Bool = false, startDateSheet: Bool = false, snackbar: Bool = false, tutorial: Int? = nil) -> CalendarState {
         var state = CalendarState(today: today, timeZone: seoul)
         state.me = me
         state.events = events
@@ -700,6 +707,7 @@ enum CalendarSample {
         state.isMonthPickerOpen = monthPicker
         state.isStartDatePickerOpen = startDateSheet
         if snackbar { state.snackbar = SnackbarMessage(DataError.offline.message) }
+        state.tutorialStep = tutorial
         return state
     }
 }
@@ -710,6 +718,15 @@ private struct CalendarPreview: View {
     var body: some View {
         CalendarScreen(state: state) { _ in }
             .overlay { CalendarOverlaysContent(state: state) { _ in } }
+            .overlayPreferenceValue(CoachMarkTargetKey.self) { anchors in
+                if let step = state.tutorialStep {
+                    GeometryReader { proxy in
+                        let target = CalendarTutorialTarget.step(step, isSolo: !state.isCouple)
+                        DuriseoCoachMark(step: step, total: 5, text: target.text, hole: target.id.flatMap { anchors[$0] }.map { proxy[$0] }, shape: target.shape, onNext: {}, onSkip: {})
+                    }
+                    .ignoresSafeArea()
+                }
+            }
             .environment(\.personColors, PersonColors(myKey: "pick-orange", partnerKey: "pick-blue", togetherKey: "pick-purple"))
             .onAppear { DuriseoFonts.register() }
     }
@@ -723,3 +740,9 @@ private struct CalendarPreview: View {
 #Preview("캘린더 연도와 월 시트") { CalendarPreview(state: CalendarSample.state(monthPicker: true)) }
 #Preview("캘린더 처음 만난 날 시트") { CalendarPreview(state: CalendarSample.state(me: CalendarSample.me(startDate: nil), startDateSheet: true)) }
 #Preview("캘린더 스낵바") { CalendarPreview(state: CalendarSample.state(snackbar: true)) }
+#Preview("튜토리얼 1 달력") { CalendarPreview(state: CalendarSample.state(tutorial: 1)) }
+#Preview("튜토리얼 2 추가 버튼") { CalendarPreview(state: CalendarSample.state(tutorial: 2)) }
+#Preview("튜토리얼 3 D-day") { CalendarPreview(state: CalendarSample.state(tutorial: 3)) }
+#Preview("튜토리얼 3 개인 공간") { CalendarPreview(state: CalendarSample.state(me: CalendarSample.me(couple: false), tutorial: 3)) }
+#Preview("튜토리얼 4 메모 탭(탭은 MainView에)") { CalendarPreview(state: CalendarSample.state(tutorial: 4)) }
+#Preview("튜토리얼 5 전체 메뉴") { CalendarPreview(state: CalendarSample.state(tutorial: 5)) }

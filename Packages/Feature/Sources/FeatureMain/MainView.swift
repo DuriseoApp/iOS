@@ -37,9 +37,15 @@ struct MainView: View {
         }
         // 시트는 하단 탭까지 덮는다 (SCREENS SCR-CAL-01 "연도와 월" 시트)
         .overlay { CalendarOverlays(store: calendar) }
-        .onAppear { calendar.send(.appeared) }
+        // 튜토리얼도 하단 탭까지 덮는다. 캘린더가 보일 때만 그린다 (FR-CAL-06)
+        .overlayPreferenceValue(CoachMarkTargetKey.self) { anchors in
+            if isCalendarVisible {
+                CalendarTutorialOverlay(store: calendar, anchors: anchors, memoTabID: DuriseoBottomNav.coachMarkID(MainTab.memo.rawValue))
+            }
+        }
+        .onAppear { if isCalendarVisible { calendar.send(.appeared) } }
         .onChange(of: isCalendarVisible) { _, visible in
-            if visible { calendar.send(.appeared) }
+            calendar.send(visible ? .appeared : .disappeared)
         }
         .onChange(of: scenePhase) { old, phase in
             if old == .background, phase == .active { calendar.send(.becameActive) }
