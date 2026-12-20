@@ -1,6 +1,6 @@
 # 단위 6: 메모
 
-> 브랜치: `feat/6-memo-list`(6-1), `feat/6-memo-detail`(6-2) · PR: #12 (6-1, 머지 완료) · 상태: 6-2 구현 중 (CI 확인)
+> 브랜치: `feat/6-memo-list`(6-1), `feat/6-memo-detail`(6-2) · PR: #12 (6-1, 머지 완료), #13 (6-2) · 상태: 6-2 PR 완료 (#13)
 > 기준: PRD v0.24, SCREENS.md(캔버스 버전 53), API.md 3.3·3.4
 
 사용자 결정(2026-12-20): 단위 6을 둘로 나눈다. **6-1** 메모 목록·고정 메모 전체·고정·즐겨찾기, **6-2** 메모 상세·작성·수정·삭제. 목록 광고 카드(메모 5개마다)는 단위 10에서 넣는다.
@@ -37,18 +37,18 @@
 | API `GET /memos/{id}` | 상세를 기기에 저장하고 화면은 그 값만 구독. 상세가 아직 없으면 목록·고정에 저장된 값을 먼저 보여 준다 | `MemoAPITests` detail / `MemoRepositoryTests` detailStored, detailFallback |
 | API `POST /memos` | `{title?, body?, notifyPartner?}` → 201. 성공하면 마지막으로 본 보기의 첫 페이지와 고정 메모를 다시 받는다(3.4 "앱 동작") | `MemoAPITests` create / `MemoRepositoryTests` createRefreshes |
 | API `PATCH /memos/{id}` | 바꾼 필드만, 비운 필드는 `null`(지움). 성공하면 상세 저장값을 응답으로 바꾸고 목록을 다시 받는다 | `MemoAPITests` update / `MemoRepositoryTests` updateStoresDetail |
-| API `DELETE /memos/{id}` | 204. 기기에서 지우고 목록을 다시 받는다 | `MemoAPITests` delete / `MemoRepositoryTests` deleteRemovesLocal |
+| API `DELETE /memos/{id}` | 204. 기기에서 지우고 목록을 다시 받는다 | `MemoAPITests` delete / `MemoRepositoryTests` deleteRemovesLocal, notAuthorRefetches |
 | D-160 | 고정·즐겨찾기 204 뒤 상세를 저장해 둔 메모만 `GET /memos/{id}`로 다시 받는다 | `MemoRepositoryTests` pinRefetchesDetail |
-| SCR-MEMO-03, FR-MEMO-03 AC1·AC2 | 앱바(뒤로, 핀, 별, 내 메모만 [수정]), 제목(없으면 줄 없음), 사람 색 점 + "닉네임 · 작성일 작성", 본문. 상대 메모는 안내 "상대가 쓴 메모는 상대만 고치거나 지울 수 있어요. 고정과 즐겨찾기는 할 수 있어요."와 [수정]·[메모 삭제] 없음 | `MemoDetailStoreTests` mine, partner / Preview 메모 상세, 메모 상세 상대, 메모 상세 제목 없음 |
-| SCR-MEMO-03 삭제 | [메모 삭제] → "메모를 삭제할까요?" / "삭제하면 상대 메모장에서도 사라지고 되돌릴 수 없어요." [취소] [삭제]. 삭제하면 목록으로 | `MemoDetailStoreTests` deleteConfirm / Preview 메모 삭제 확인 |
+| SCR-MEMO-03, FR-MEMO-03 AC1·AC2 | 앱바(뒤로, 핀, 별, 내 메모만 [수정]), 제목(없으면 줄 없음), 사람 색 점 + "닉네임 · 작성일 작성", 본문. 상대 메모는 안내 "상대가 쓴 메모는 상대만 고치거나 지울 수 있어요. 고정과 즐겨찾기는 할 수 있어요."와 [수정]·[메모 삭제] 없음 | `MemoDetailStoreTests` mine, partner, vanished / Preview 메모 상세, 메모 상세 상대, 메모 상세 제목 없음 |
+| SCR-MEMO-03 삭제 | [메모 삭제] → "메모를 삭제할까요?" / "삭제하면 상대 메모장에서도 사라지고 되돌릴 수 없어요." [취소] [삭제]. 삭제하면 목록으로 | `MemoDetailStoreTests` deleteConfirm, deleteDialog / Preview 메모 삭제 확인 |
 | FR-MEMO-05·06 (상세) | 핀·별 켜고 끄기 (온라인에서만) | `MemoDetailStoreTests` togglePin, offline |
 | FR-MEMO-03 AC3, D-121 (상세) | 열 때·쓸 때 404 → 기기에서 지우고 닫은 뒤 목록에 공통 오류. 403 → 공통 오류 + 다시 불러오기 | `MemoDetailStoreTests` notFound, notAuthor |
-| SCR-MEMO-04, FR-MEMO-02 AC1·AC2·AC5, D-132·D-133 | 앱바(닫기, "새로 추가"/"메모 수정", 저장), 제목(placeholder "예) 주말에 살 것", 50자), 메모(본문, placeholder "상대에게 남길 내용을 적어주세요", 5,000자). 제목은 앞뒤 공백을 지우고, 본문은 그대로 두되 공백·줄바꿈뿐이면 빈 값. 둘 다 비면 [저장] 비활성. 요청 중 덮개, 스낵바 위 40 | `MemoEditStoreTests` create, trims, saveDisabled, maxLength / `MemoRulesTests` normalize / Preview 메모 새로 추가, 메모 수정, 메모 새로 추가 개인 공간 |
+| SCR-MEMO-04, FR-MEMO-02 AC1·AC2·AC5, D-132·D-133 | 앱바(닫기, "새로 추가"/"메모 수정", 저장), 제목(placeholder "예) 주말에 살 것", 50자), 메모(본문, placeholder "상대에게 남길 내용을 적어주세요", 5,000자). 제목은 앞뒤 공백을 지우고, 본문은 그대로 두되 공백·줄바꿈뿐이면 빈 값. 둘 다 비면 [저장] 비활성. 요청 중 덮개, 스낵바 위 40 | `MemoEditStoreTests` create, trims, saveDisabled, maxLength / `MemoWriteRulesTests` normalize, canSave, maxLength / Preview 메모 새로 추가, 메모 수정, 메모 새로 추가 개인 공간 |
 | FR-NOTI-04 | "상대에게 알림 보내기" 스위치(기본 켜짐, 설명 "저장하면 상대에게 푸시 알림이 가요"). 커플 공간의 새 메모만. 개인 공간·수정은 스위치 없이 `notifyPartner`를 보내지 않는다 | `MemoEditStoreTests` notify, soloNoNotify |
 | FR-MEMO-03 AC4, D-123 | 수정은 바꾼 필드만 보내고, 바꾼 게 없으면 요청 없이 닫는다 (Android와 같음) | `MemoEditStoreTests` patchOnlyChanged, noChangeCloses |
 | FR-MEMO-03 AC3, D-121 (수정) | 404 → 수정과 상세를 함께 닫고 목록에 공통 오류. 403 → 수정만 닫고 상세에 공통 오류, 상세는 다시 불러오기 | `MemoEditStoreTests` notFound, notAuthor |
 | NFR-OFF-02 | 쓰기는 온라인에서만. 오프라인이면 그 화면에 "인터넷 연결이 필요해요" | `MemoEditStoreTests` offline |
-| 진입 | 메모 행·핀 카드(목록, 고정 메모 전체) → 상세, FAB → 새로 추가, 상세 [수정] → 수정. 위 화면이 닫히며 남긴 문구는 그 아래 화면(상세·메모 탭)에 보인다 | `MemoListStoreTests` openDetail, openNew / `PinnedMemosStoreTests` openDetail |
+| 진입 | 메모 행·핀 카드(목록, 고정 메모 전체) → 상세, FAB → 새로 추가, 상세 [수정] → 수정. 위 화면이 닫히며 남긴 문구는 그 아래 화면(상세·메모 탭)에 보인다 | `MemoListStoreTests` openDetail, showMessage / `MemoDetailStoreTests` showMessage / `PinnedMemosStoreTests` openDetail |
 
 **6-2에서 하지 않는 것**: 알림·푸시에서 메모 상세로 들어오기(단위 7), 목록 광고(단위 10), 체크리스트·메모 날짜(문서에서 삭제됨).
 
@@ -87,21 +87,26 @@
 - 작성일 표기(NFR-TIME-02)는 알림 목록(단위 7)도 쓰므로 `CoreDesignSystem`의 `DuriseoDateText.relative`에 둔다. 오전·오후는 문구로 두고 시각은 직접 만든다 (기기 언어와 무관하게 "오늘 오전 9:12").
 - 핀·별 아이콘은 Docs에 아이콘 파일이 없어 보드(`Memo.dc.html`) 인라인 SVG를 `Pin`·`PinFill`·`Star`·`StarFill` 자산으로 옮겼다 (켜짐은 채움, design-system "아이콘").
 - 핀 카드의 시각은 메모 행과 같은 작성일이다 (SCREENS "목록 항목: 핀 카드와 메모 행 모두 같은 규칙").
+- (6-2) 쓰기 뒤 다시 받을 보기는 리포지토리가 마지막으로 불러온 보기(`refresh(view)`)를 기억해 쓴다 (불러온 적이 없으면 최신순). 6-1의 `refreshing:` 인자는 없앴다.
+- (6-2) 상세는 `memo_detail`(GRDB `v5-memo-detail`)에 저장하고, 없으면 고정·목록에 저장된 값을 먼저 보여 준다. 고정·즐겨찾기 204 뒤에는 상세를 저장해 둔 메모만 다시 받는다 (D-160). 지우기·404는 상세까지 지운다.
+- (6-2) 403 `NOT_AUTHOR`면 리포지토리가 상세를 다시 받는다. 상세 화면은 공통 오류를 보이고, 수정 화면은 닫혀 상세에 공통 오류를 넘긴다.
+- (6-2) 위 화면이 닫히며 남긴 문구는 드러난 화면에 보인다: 메모 상세·고정 메모 전체는 위 40, 탭 루트는 고른 탭(캘린더·메모)의 하단 탭 위. 고른 탭은 `MainFlowView`가 갖고 `MainView`에 바인딩으로 넘긴다.
+- (6-2) 제목 없는 메모의 상세는 제목 줄을 그리지 않는다 (문서·보드에 따로 없음, Android와 같음).
 - 메모 목록 Store는 캘린더처럼 탭 루트라 `MainFlowView`가 만들어 두고 효과를 스택 바깥에서 받는다. 메모 탭이 보일 때마다(탭으로 들어오거나 위 화면이 닫힘) 다시 불러온다.
 
 ## 다음 단계용 메모
 
-- 6-2: `MemoListIntent.tapMemo`·`tapAdd`, `PinnedMemosIntent.tapMemo`가 비어 있다. `MemoListEffect`·`PinnedMemosEffect`에 상세·작성 열기를 더하고 `MainFlowView.Route`에 경로를 더한다.
-- 6-2 상세는 `GET /memos/{id}`를 기기에 저장한다(`memo_detail` 표 등). 그 뒤 고정·즐겨찾기 204에서 상세를 저장해 둔 메모만 다시 받는다 (D-160). `MemoRepository.setPinned`·`setFavorite`에 그 처리를 더한다.
-- 위 화면이 닫히며 남긴 문구를 메모 탭 루트에 보이려면 `MainFlowView.close(count:message:)`의 `path.isEmpty` 분기에서 고른 탭을 알아야 한다 (지금은 캘린더에만 보냄).
+- 단위 7(알림 목록)에서 메모 상세로 들어갈 때 `MainFlowView`의 `.memoDetail(id)` 경로와 `MemoRepository.refreshDetail`의 404 처리("삭제된 메모예요"는 알림 목록에 머무는 별도 문구, FR-NOTI-05 AC5)를 쓴다.
+- 작성일 표기는 `DuriseoDateText.relative` (단위 7 받은 시각에도 쓴다).
 
 ## 리뷰 기록
 
 | 회차 | Critical | Major | 비고 |
 | --- | --- | --- | --- |
+| 6-2 (리드 diff 확인) | 0 | 0 | 보통 기능 단위. 문구·쓰기 규칙·오류 처리를 SCREENS·API.md와 대조. CI 첫 회 초록불 (FeatureMemoTests 40개) |
 | 6-1 (리드 diff 확인) | 0 | 0 | 보통 기능 단위. 문구·개수 출처·스낵바 위치를 SCREENS·API.md와 대조. CI 첫 회 초록불 (FeatureMemoTests 16개) |
 
 ## 남은 일
 
 - 맥에서 확인(6-1): Android에서 쓴 메모가 보이는지, 보기 칩 바꾸기, 핀·별 누르기, 고정 4개 이상 더보기와 고정 메모 전체에서 해제, 당겨서 새로고침, 다음 페이지, 탭 오가기
-- 6-2 메모 상세·작성·수정·삭제 (SCR-MEMO-03·04)
+- 맥에서 확인(6-2): 메모 작성(커플·개인), 상대 기기 알림 목록에 "상대 메모 추가"가 쌓이는지, 상세 핀·별, 수정(제목만·본문 비우기), 삭제, 상대 메모 안내, 상대가 지운 메모를 열거나 고칠 때 안내
