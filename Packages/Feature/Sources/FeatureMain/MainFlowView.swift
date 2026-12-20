@@ -16,7 +16,9 @@ struct MainFlowView: View {
         case colors
         case anniversaries
         case anniversaryEdit(AnniversaryEditMode)
-        case pinnedMemos(MemoView)
+        case pinnedMemos
+        case memoDetail(String)
+        case memoEdit(MemoEditMode)
     }
 
     private let dependencies: MainDependencies
@@ -29,6 +31,10 @@ struct MainFlowView: View {
     /// 위 화면이 닫히며 일정 상세에 남긴 안내 (탭 없는 화면이라 위에서 40)
     @State private var detailMessage: SnackbarMessage?
     @State private var anniversaryMessage: SnackbarMessage?
+    @State private var memoDetailMessage: SnackbarMessage?
+    @State private var pinnedMemosMessage: SnackbarMessage?
+    /// 고른 하단 탭. 위 화면이 닫히며 남긴 문구를 드러난 탭 루트에 보이려고 여기서 갖는다
+    @State private var selectedTab = MainTab.initial
 
     init(dependencies: MainDependencies, isCovered: Bool, openMenu: @escaping () -> Void) {
         self.dependencies = dependencies
@@ -40,7 +46,7 @@ struct MainFlowView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            MainView(calendar: calendar, memo: memo, isCovered: isCovered || !path.isEmpty)
+            MainView(calendar: calendar, memo: memo, selected: $selectedTab, isCovered: isCovered || !path.isEmpty)
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Route.self) { destination(for: $0) }
         }
@@ -59,7 +65,9 @@ struct MainFlowView: View {
         .task {
             for await effect in memo.effects {
                 switch effect {
-                case .openPinned: path.append(.pinnedMemos(memo.state.view))
+                case .openPinned: path.append(.pinnedMemos)
+                case .openDetail(let id): path.append(.memoDetail(id))
+                case .openNew: path.append(.memoEdit(.new))
                 }
             }
         }
@@ -89,10 +97,26 @@ struct MainFlowView: View {
                 case .openEdit(let target): path.append(.anniversaryEdit(.edit(target)))
                 }
             }
-        case .pinnedMemos(let view):
-            PinnedMemosView(listView: view, dependencies: dependencies.memoDependencies) { effect in
+        case .pinnedMemos:
+            PinnedMemosView(dependencies: dependencies.memoDependencies, message: pinnedMemosMessage) { effect in
                 switch effect {
                 case .close: close(count: 1, message: nil)
+                case .openDetail(let id): path.append(.memoDetail(id))
+                }
+            }
+        case .memoDetail(let id):
+            MemoDetailView(id: id, dependencies: dependencies.memoDependencies, message: memoDetailMessage) { effect in
+                switch effect {
+                case .close(let message): close(count: 1, message: message)
+                case .edit(let target): path.append(.memoEdit(.edit(target)))
+                }
+            }
+        case .memoEdit(let mode):
+            MemoEditView(mode: mode, dependencies: dependencies.memoDependencies) { effect in
+                switch effect {
+                case .close(let message): close(count: 1, message: message)
+                // 수정 중 404: 수정 화면과 아래 상세를 함께 닫는다 (FR-MEMO-03 AC3)
+                case .closeAll(let message): close(count: 2, message: message)
                 }
             }
         case .anniversaryEdit(let mode):
@@ -121,8 +145,15 @@ struct MainFlowView: View {
             detailMessage = SnackbarMessage(message)
         } else if case .anniversaries = path.last {
             anniversaryMessage = SnackbarMessage(message)
+        } else if case .memoDetail = path.last {
+            memoDetailMessage = SnackbarMessage(message)
+        } else if case .pinnedMemos = path.last {
+            pinnedMemosMessage = SnackbarMessage(message)
         } else if path.isEmpty {
-            calendar.send(.showMessage(message))
+            switch selectedTab {
+            case .calendar: calendar.send(.showMessage(message))
+            case .memo: memo.send(.showMessage(message))
+            }
         }
     }
 

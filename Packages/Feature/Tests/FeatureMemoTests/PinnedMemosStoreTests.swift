@@ -12,7 +12,7 @@ private func memo(_ id: String) -> Memo {
 
 @MainActor
 private func make(_ memos: FakeMemoRepository) async -> PinnedMemosStore {
-    let store = PinnedMemosStore(listView: .oldest, me: FakeMeRepository(me: nil), memos: memos, clock: FixedClock(now), timeZone: TimeZone(identifier: "Asia/Seoul")!)
+    let store = PinnedMemosStore(me: FakeMeRepository(me: nil), memos: memos, clock: FixedClock(now), timeZone: TimeZone(identifier: "Asia/Seoul")!)
     store.send(.appeared)
     for _ in 0..<20 { await Task.yield() }
     await store.waitForTasks()
@@ -30,13 +30,13 @@ struct PinnedMemosStoreTests {
         #expect(memos.calls == ["refresh pinned"])
     }
 
-    @Test("SCR-MEMO-02 핀을 누르면 고정이 풀리고 목록에서 고른 보기로 다시 받는다")
+    @Test("SCR-MEMO-02 핀을 누르면 고정이 풀린다")
     func unpin() async {
         let memos = FakeMemoRepository(pinned: [memo("p1")])
         let store = await make(memos)
         store.send(.unpin(memo("p1")))
         await store.waitForTasks()
-        #expect(memos.calls.last == "pin p1 false oldest")
+        #expect(memos.calls.last == "pin p1 false")
     }
 
     @Test("SCR-MEMO-02 비었으면 고정된 메모가 없어요")
@@ -51,5 +51,13 @@ struct PinnedMemosStoreTests {
         var effects = store.effects.makeAsyncIterator()
         store.send(.tapBack)
         #expect(await effects.next() == .close)
+    }
+
+    @Test("SCR-MEMO-02 핀 카드를 누르면 상세")
+    func openDetail() async {
+        let store = await make(FakeMemoRepository(pinned: [memo("p1")]))
+        var effects = store.effects.makeAsyncIterator()
+        store.send(.tapMemo(memo("p1")))
+        #expect(await effects.next() == .openDetail(id: "p1"))
     }
 }

@@ -88,6 +88,12 @@ public final class DuriseoDatabase: Sendable {
                 table.column("favoriteCount", .integer).notNull()
             }
         }
+        migrator.registerMigration("v5-memo-detail") { db in
+            try db.create(table: "memo_detail") { table in
+                table.primaryKey("id", .text)
+                table.column("payload", .blob).notNull()
+            }
+        }
         return migrator
     }
 

@@ -60,4 +60,61 @@ struct MemoAPITests {
         #expect(requests.map(\.httpMethod) == ["PUT", "DELETE"])
         #expect(requests.map { $0.url?.path } == ["/api/v1/memos/m1/favorite", "/api/v1/memos/m1/favorite"])
     }
+
+    private func body(_ request: URLRequest) throws -> [String: Any] {
+        let data = try #require(request.httpBody ?? request.httpBodyStream.map { stream in
+            stream.open()
+            defer { stream.close() }
+            var data = Data()
+            var buffer = [UInt8](repeating: 0, count: 4096)
+            while stream.hasBytesAvailable {
+                let count = stream.read(&buffer, maxLength: buffer.count)
+                if count <= 0 { break }
+                data.append(buffer, count: count)
+            }
+            return data
+        })
+        return try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+    }
+
+    @Test("API GET memos id")
+    func detail() async throws {
+        let host = StubURLProtocol.register(.response(status: 200, body: Data(memoJSON.utf8)))
+        let memo = try await client(host).detail(id: "m1")
+        #expect(memo.id == "m1" && memo.isFavorite)
+        #expect(try #require(StubURLProtocol.requests(host: host).first).url?.path == "/api/v1/memos/m1")
+    }
+
+    @Test("FR-MEMO-02 FR-NOTI-04 API POST memos는 있는 필드만 보낸다")
+    func create() async throws {
+        let host = StubURLProtocol.register(.response(status: 201, body: Data(memoJSON.utf8)))
+        _ = try await client(host).create(NewMemo(title: "장보기", body: nil, notifyPartner: true))
+        let request = try #require(StubURLProtocol.requests(host: host).first)
+        #expect(request.httpMethod == "POST")
+        #expect(request.url?.path == "/api/v1/memos")
+        let json = try body(request)
+        #expect(json.keys.sorted() == ["notifyPartner", "title"])
+        #expect(json["notifyPartner"] as? Bool == true)
+    }
+
+    @Test("FR-MEMO-03 API PATCH memos는 바꾼 필드만, 비운 필드는 null로 보낸다")
+    func update() async throws {
+        let host = StubURLProtocol.register(.response(status: 200, body: Data(memoJSON.utf8)))
+        _ = try await client(host).update(id: "m1", MemoPatch(body: .some(nil)))
+        let request = try #require(StubURLProtocol.requests(host: host).first)
+        #expect(request.httpMethod == "PATCH")
+        #expect(request.url?.path == "/api/v1/memos/m1")
+        let json = try body(request)
+        #expect(json.keys.sorted() == ["body"])
+        #expect(json["body"] is NSNull)
+    }
+
+    @Test("API DELETE memos id는 204")
+    func delete() async throws {
+        let host = StubURLProtocol.register(.response(status: 204, body: Data()))
+        try await client(host).delete(id: "m1")
+        let request = try #require(StubURLProtocol.requests(host: host).first)
+        #expect(request.httpMethod == "DELETE")
+        #expect(request.url?.path == "/api/v1/memos/m1")
+    }
 }

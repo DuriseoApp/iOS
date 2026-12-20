@@ -48,3 +48,33 @@ struct MemoRulesTests {
         #expect(m.pinnedAt != nil)
     }
 }
+
+@Suite("메모 쓰기 규칙 (D-132, D-133)")
+struct MemoWriteRulesTests {
+    @Test("D-132 제목은 앞뒤 공백을 지우고 본문은 그대로 두되 공백뿐이면 빈 값")
+    func normalize() {
+        #expect(MemoRules.normalizeTitle("  장보기 ") == "장보기")
+        #expect(MemoRules.normalizeTitle("   ") == nil)
+        #expect(MemoRules.normalizeBody("  우유\n\n") == "  우유\n\n")
+        #expect(MemoRules.normalizeBody(" \n \n") == nil)
+    }
+
+    @Test("FR-MEMO-02 AC2 제목과 본문이 모두 비면 저장할 수 없다")
+    func canSave() {
+        #expect(!MemoRules.canSave(title: " ", body: "\n "))
+        #expect(MemoRules.canSave(title: "", body: "우유"))
+        #expect(MemoRules.canSave(title: "장보기", body: ""))
+    }
+
+    @Test("D-133 제목 50자 본문 5000자에서 더 입력되지 않는다")
+    func maxLength() {
+        #expect(MemoRules.limit(String(repeating: "가", count: 60), max: MemoRules.titleMax).unicodeScalars.count == 50)
+        #expect(MemoRules.limit(String(repeating: "a", count: 5001), max: MemoRules.bodyMax).count == 5000)
+    }
+
+    @Test("FR-MEMO-03 AC4 바꾼 것이 없으면 비어 있다")
+    func emptyPatch() {
+        #expect(MemoPatch().isEmpty)
+        #expect(!MemoPatch(body: .some(nil)).isEmpty)
+    }
+}

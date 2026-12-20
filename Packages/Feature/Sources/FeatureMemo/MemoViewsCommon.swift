@@ -117,6 +117,10 @@ struct MemoRow: View {
 struct MemoToggleButtons: View {
     let memo: Memo
     let showsFavorite: Bool
+    /// 목록·카드 44×44, 상세 앱바 44×48
+    var buttonSize = CGSize(width: Board.toggleButton, height: Board.toggleButton)
+    /// 꺼진 색: 목록 `ink-400`, 상세 앱바 `ink-600` (보드)
+    var offColor: Color = DuriseoColor.ink400
     let onTogglePin: () -> Void
     let onToggleFavorite: () -> Void
 
@@ -124,7 +128,7 @@ struct MemoToggleButtons: View {
         HStack(spacing: 0) {
             toggle(
                 icon: memo.isPinned ? .pinFill : .pin,
-                color: memo.isPinned ? DuriseoColor.brand500 : DuriseoColor.ink400,
+                color: memo.isPinned ? DuriseoColor.brand500 : offColor,
                 label: memo.isPinned ? "memo.pin.on" : "memo.pin.off",
                 isOn: memo.isPinned,
                 action: onTogglePin
@@ -132,7 +136,7 @@ struct MemoToggleButtons: View {
             if showsFavorite {
                 toggle(
                     icon: memo.isFavorite ? .starFill : .star,
-                    color: memo.isFavorite ? DuriseoColor.favorite600 : DuriseoColor.ink400,
+                    color: memo.isFavorite ? DuriseoColor.favorite600 : offColor,
                     label: memo.isFavorite ? "memo.favorite.on" : "memo.favorite.off",
                     isOn: memo.isFavorite,
                     action: onToggleFavorite
@@ -147,11 +151,31 @@ struct MemoToggleButtons: View {
                 .resizable()
                 .frame(width: Board.toggleIcon, height: Board.toggleIcon)
                 .foregroundStyle(color)
-                .frame(width: Board.toggleButton, height: Board.toggleButton)
+                .frame(width: buttonSize.width, height: buttonSize.height)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(label, bundle: .module))
         .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+}
+
+/// 앱바 아이콘 버튼 (48, 아이콘 24)
+struct MemoIconButton: View {
+    let icon: DuriseoIcon
+    let label: LocalizedStringKey
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            icon.image
+                .resizable()
+                .frame(width: DuriseoSize.icon, height: DuriseoSize.icon)
+                .foregroundStyle(DuriseoColor.ink900)
+                .frame(width: DuriseoBoard.iconButton, height: DuriseoBoard.iconButton)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(label, bundle: .module))
     }
 }

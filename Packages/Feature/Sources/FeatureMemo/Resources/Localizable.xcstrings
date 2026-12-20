@@ -37,6 +37,18 @@
         }
       }
     },
+    "memo.back": {
+      "comment": "SCR-MEMO-03 뒤로 버튼 접근성 이름 (보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤로 가기"
+          }
+        }
+      }
+    },
     "memo.count %@": {
       "comment": "SCR-MEMO-01 고정·전체 메모 개수",
       "extractionState": "manual",
@@ -45,6 +57,210 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@개"
+          }
+        }
+      }
+    },
+    "memo.delete.body": {
+      "comment": "SCR-MEMO-03 삭제 확인 본문",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제하면 상대 메모장에서도 사라지고 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "memo.delete.confirm": {
+      "comment": "SCR-MEMO-03 삭제 확인 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제"
+          }
+        }
+      }
+    },
+    "memo.delete.title": {
+      "comment": "SCR-MEMO-03 삭제 확인 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모를 삭제할까요?"
+          }
+        }
+      }
+    },
+    "memo.detail.author %@ %@": {
+      "comment": "SCR-MEMO-03 작성자 줄 (닉네임 · 작성일)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ 작성"
+          }
+        }
+      }
+    },
+    "memo.detail.delete": {
+      "comment": "SCR-MEMO-03 삭제 버튼 (내 메모만)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모 삭제"
+          }
+        }
+      }
+    },
+    "memo.detail.edit": {
+      "comment": "SCR-MEMO-03 앱바 [수정] (내 메모만)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수정"
+          }
+        }
+      }
+    },
+    "memo.detail.readOnly": {
+      "comment": "SCR-MEMO-03 상대 메모 안내",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대가 쓴 메모는 상대만 고치거나 지울 수 있어요. 고정과 즐겨찾기는 할 수 있어요."
+          }
+        }
+      }
+    },
+    "memo.edit.bodyLabel": {
+      "comment": "SCR-MEMO-04 본문 칸 이름표",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모"
+          }
+        }
+      }
+    },
+    "memo.edit.bodyPlaceholder": {
+      "comment": "SCR-MEMO-04 본문 placeholder (보드 AddEvent.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대에게 남길 내용을 적어주세요"
+          }
+        }
+      }
+    },
+    "memo.edit.close": {
+      "comment": "SCR-MEMO-04 닫기 버튼 접근성 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    },
+    "memo.edit.notify": {
+      "comment": "SCR-MEMO-04 알림 스위치 (FR-NOTI-04)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대에게 알림 보내기"
+          }
+        }
+      }
+    },
+    "memo.edit.notifyDescription": {
+      "comment": "SCR-MEMO-04 알림 스위치 설명",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장하면 상대에게 푸시 알림이 가요"
+          }
+        }
+      }
+    },
+    "memo.edit.save": {
+      "comment": "SCR-MEMO-04 앱바 저장",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        }
+      }
+    },
+    "memo.edit.title.edit": {
+      "comment": "SCR-MEMO-04 앱바 (수정, D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모 수정"
+          }
+        }
+      }
+    },
+    "memo.edit.title.new": {
+      "comment": "SCR-MEMO-04 앱바 (새로, D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로 추가"
+          }
+        }
+      }
+    },
+    "memo.edit.titleLabel": {
+      "comment": "SCR-MEMO-04 제목 칸 이름표",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제목"
+          }
+        }
+      }
+    },
+    "memo.edit.titlePlaceholder": {
+      "comment": "SCR-MEMO-04 제목 placeholder",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예) 주말에 살 것"
           }
         }
       }

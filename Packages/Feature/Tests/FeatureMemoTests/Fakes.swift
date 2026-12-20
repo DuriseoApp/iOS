@@ -303,6 +303,9 @@ final class FakeMemoRepository: MemoRepository, @unchecked Sendable {
         var writeError: DataError?
         var pageWatchers: [MemoView: [AsyncStream<MemoPage>.Continuation]] = [:]
         var pinnedWatchers: [AsyncStream<[Memo]>.Continuation] = []
+        var details: [String: Memo] = [:]
+        var detailWatchers: [String: [AsyncStream<Memo?>.Continuation]] = [:]
+        var readError: DataError?
     }
 
     let lock = OSAllocatedUnfairLock(initialState: State())
@@ -351,11 +354,57 @@ final class FakeMemoRepository: MemoRepository, @unchecked Sendable {
         if let error { throw error }
     }
 
-    func setPinned(id: String, _ pinned: Bool, refreshing view: MemoView) async throws(DataError) {
-        try write("pin \(id) \(pinned) \(view.rawValue)")
+    func setPinned(id: String, _ pinned: Bool) async throws(DataError) {
+        try write("pin \(id) \(pinned)")
     }
 
-    func setFavorite(id: String, _ favorite: Bool, refreshing view: MemoView) async throws(DataError) {
-        try write("favorite \(id) \(favorite) \(view.rawValue)")
+    func setFavorite(id: String, _ favorite: Bool) async throws(DataError) {
+        try write("favorite \(id) \(favorite)")
     }
+
+    func failReads(with error: DataError?) { lock.withLock { $0.readError = error } }
+
+    /// 기기 저장소의 상세가 바뀐 것처럼 알린다
+    func emitDetail(_ id: String, _ memo: Memo?) {
+        let watchers = lock.withLock { s -> [AsyncStream<Memo?>.Continuation] in
+            s.details[id] = memo
+            return s.detailWatchers[id] ?? []
+        }
+        watchers.forEach { $0.yield(memo) }
+    }
+
+    func observeDetail(id: String) -> AsyncStream<Memo?> {
+        AsyncStream { continuation in
+            let memo = lock.withLock { s -> Memo? in
+                s.detailWatchers[id, default: []].append(continuation)
+                return s.details[id]
+            }
+            continuation.yield(memo)
+        }
+    }
+
+    func refreshDetail(id: String) async throws(DataError) {
+        let error = lock.withLock { s -> DataError? in
+            s.calls.append("detail \(id)")
+            return s.readError
+        }
+        if let error { throw error }
+    }
+
+    func create(_ memo: NewMemo) async throws(DataError) {
+        try write("create \(memo.title ?? "-") \(memo.body ?? "-") \(memo.notifyPartner.map(String.init) ?? "-")")
+    }
+
+    func update(id: String, _ patch: MemoPatch) async throws(DataError) {
+        func text(_ value: String??) -> String {
+            switch value {
+            case .none: "-"
+            case .some(.none): "null"
+            case .some(.some(let v)): v
+            }
+        }
+        try write("update \(id) title=\(text(patch.title)) body=\(text(patch.body))")
+    }
+
+    func delete(id: String) async throws(DataError) { try write("delete \(id)") }
 }

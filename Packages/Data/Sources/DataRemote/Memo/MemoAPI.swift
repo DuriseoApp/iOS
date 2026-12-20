@@ -26,6 +26,14 @@ public protocol MemoRemote: Sendable {
     func setPinned(id: String, _ pinned: Bool) async throws(DataError)
     /// `PUT`(true)·`DELETE`(false) `/memos/{id}/favorite` → 204
     func setFavorite(id: String, _ favorite: Bool) async throws(DataError)
+    /// `GET /memos/{id}`
+    func detail(id: String) async throws(DataError) -> Memo
+    /// `POST /memos` → 201 `Memo`
+    func create(_ memo: NewMemo) async throws(DataError) -> Memo
+    /// `PATCH /memos/{id}` (바꾼 필드만, `null`은 지움) → 200 `Memo`
+    func update(id: String, _ patch: MemoPatch) async throws(DataError) -> Memo
+    /// `DELETE /memos/{id}` → 204
+    func delete(id: String) async throws(DataError)
 }
 
 public struct MemoAPI: MemoRemote {
@@ -53,5 +61,55 @@ public struct MemoAPI: MemoRemote {
 
     public func setFavorite(id: String, _ favorite: Bool) async throws(DataError) {
         try await client.send(APIRequest(method: favorite ? .put : .delete, path: "/memos/\(id)/favorite"))
+    }
+
+    public func detail(id: String) async throws(DataError) -> Memo {
+        try await client.send(APIRequest(method: .get, path: "/memos/\(id)"))
+    }
+
+    public func create(_ memo: NewMemo) async throws(DataError) -> Memo {
+        let body = CreateBody(title: memo.title, body: memo.body, notifyPartner: memo.notifyPartner)
+        return try await client.send(try APIRequest.json(.post, "/memos", body: body))
+    }
+
+    public func update(id: String, _ patch: MemoPatch) async throws(DataError) -> Memo {
+        try await client.send(try APIRequest.json(.patch, "/memos/\(id)", body: PatchBody(patch: patch)))
+    }
+
+    public func delete(id: String) async throws(DataError) {
+        try await client.send(APIRequest(method: .delete, path: "/memos/\(id)"))
+    }
+
+    /// 없는 필드는 보내지 않는다
+    private struct CreateBody: Encodable {
+        let title: String?
+        let body: String?
+        let notifyPartner: Bool?
+
+        func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(title, forKey: .title)
+            try container.encodeIfPresent(body, forKey: .body)
+            try container.encodeIfPresent(notifyPartner, forKey: .notifyPartner)
+        }
+
+        private enum CodingKeys: String, CodingKey { case title, body, notifyPartner }
+    }
+
+    /// 바꾼 필드만 보내고, 비운 필드는 `null`로 보낸다 (API.md "메모 쓰기 규칙" `PATCH`)
+    private struct PatchBody: Encodable {
+        let patch: MemoPatch
+
+        func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            if case .some(let title) = patch.title {
+                if let title { try container.encode(title, forKey: .title) } else { try container.encodeNil(forKey: .title) }
+            }
+            if case .some(let body) = patch.body {
+                if let body { try container.encode(body, forKey: .body) } else { try container.encodeNil(forKey: .body) }
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey { case title, body }
     }
 }

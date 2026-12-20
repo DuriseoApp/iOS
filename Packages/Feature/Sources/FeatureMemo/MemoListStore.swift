@@ -62,9 +62,9 @@ public enum MemoListIntent: Sendable {
     case reachedEnd
     case togglePin(Memo)
     case toggleFavorite(Memo)
-    /// 메모를 누름: 6-2에서 SCR-MEMO-03으로 잇는다
+    /// 메모를 누름: SCR-MEMO-03
     case tapMemo(Memo)
-    /// FAB: 6-2에서 SCR-MEMO-04로 잇는다
+    /// FAB: SCR-MEMO-04 새로 추가
     case tapAdd
     case tapMorePins
     case snackbarDismissed
@@ -75,6 +75,10 @@ public enum MemoListIntent: Sendable {
 public enum MemoListEffect: Equatable, Sendable {
     /// SCR-MEMO-02 고정 메모 전체
     case openPinned
+    /// SCR-MEMO-03 메모 상세
+    case openDetail(id: String)
+    /// SCR-MEMO-04 새로 추가
+    case openNew
 }
 
 @MainActor @Observable
@@ -125,16 +129,17 @@ public final class MemoListStore {
         case .reachedEnd:
             loadMore()
         case .togglePin(let memo):
-            write(memo) { (memos: any MemoRepository, view: MemoView) async throws(DataError) in
-                try await memos.setPinned(id: memo.id, !memo.isPinned, refreshing: view)
+            write(memo) { (memos: any MemoRepository) async throws(DataError) in
+                try await memos.setPinned(id: memo.id, !memo.isPinned)
             }
         case .toggleFavorite(let memo):
-            write(memo) { (memos: any MemoRepository, view: MemoView) async throws(DataError) in
-                try await memos.setFavorite(id: memo.id, !memo.isFavorite, refreshing: view)
+            write(memo) { (memos: any MemoRepository) async throws(DataError) in
+                try await memos.setFavorite(id: memo.id, !memo.isFavorite)
             }
-        case .tapMemo, .tapAdd:
-            // SCR-MEMO-03·04는 6-2에서 잇는다
-            break
+        case .tapMemo(let memo):
+            effectContinuation.yield(.openDetail(id: memo.id))
+        case .tapAdd:
+            effectContinuation.yield(.openNew)
         case .tapMorePins:
             guard state.showsMorePins else { return }
             effectContinuation.yield(.openPinned)
@@ -204,15 +209,14 @@ public final class MemoListStore {
     }
 
     /// 고정·즐겨찾기 (온라인에서만, NFR-OFF-02). 실패하면 공통 문구로 안내한다 (오프라인 "인터넷 연결이 필요해요", 없는 메모는 공통 오류, D-121)
-    private func write(_ memo: Memo, _ work: @escaping @Sendable (any MemoRepository, MemoView) async throws(DataError) -> Void) {
+    private func write(_ memo: Memo, _ work: @escaping @Sendable (any MemoRepository) async throws(DataError) -> Void) {
         guard !pending.contains(memo.id) else { return }
         pending.insert(memo.id)
         let memos = self.memos
-        let view = state.view
         tasks.append(Task { [weak self] in
             var failure: DataError?
             do throws(DataError) {
-                try await work(memos, view)
+                try await work(memos)
             } catch {
                 failure = error
             }

@@ -42,14 +42,17 @@ public enum PinnedMemosIntent: Sendable {
     case becameActive
     /// 핀을 누르면 고정이 풀린다
     case unpin(Memo)
-    /// 메모를 누름: 6-2에서 SCR-MEMO-03으로 잇는다
+    /// 메모를 누름: SCR-MEMO-03
     case tapMemo(Memo)
     case tapBack
     case snackbarDismissed
+    /// 위 화면이 닫히며 남긴 문구 (D-121)
+    case showMessage(String)
 }
 
 public enum PinnedMemosEffect: Equatable, Sendable {
     case close
+    case openDetail(id: String)
 }
 
 @MainActor @Observable
@@ -60,15 +63,12 @@ public final class PinnedMemosStore {
     private let meRepository: any MeRepository
     private let memos: any MemoRepository
     private let clock: any AppClock
-    /// 해제 뒤 다시 받을 메모 목록 보기 (목록에서 고른 보기)
-    private let listView: MemoView
     private let effectContinuation: AsyncStream<PinnedMemosEffect>.Continuation
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var observers: [Task<Void, Never>] = []
     @ObservationIgnored private var pending: Set<String> = []
 
-    public init(listView: MemoView, me: any MeRepository, memos: any MemoRepository, clock: any AppClock, timeZone: TimeZone = .current) {
-        self.listView = listView
+    public init(me: any MeRepository, memos: any MemoRepository, clock: any AppClock, timeZone: TimeZone = .current) {
         meRepository = me
         self.memos = memos
         self.clock = clock
@@ -93,13 +93,14 @@ public final class PinnedMemosStore {
             refreshInBackground()
         case .unpin(let memo):
             unpin(memo)
-        case .tapMemo:
-            // SCR-MEMO-03은 6-2에서 잇는다
-            break
+        case .tapMemo(let memo):
+            effectContinuation.yield(.openDetail(id: memo.id))
         case .tapBack:
             effectContinuation.yield(.close)
         case .snackbarDismissed:
             state.snackbar = nil
+        case .showMessage(let text):
+            state.snackbar = SnackbarMessage(text)
         }
     }
 
@@ -138,11 +139,10 @@ public final class PinnedMemosStore {
         guard !pending.contains(memo.id) else { return }
         pending.insert(memo.id)
         let memos = self.memos
-        let view = listView
         tasks.append(Task { [weak self] in
             var failure: DataError?
             do throws(DataError) {
-                try await memos.setPinned(id: memo.id, false, refreshing: view)
+                try await memos.setPinned(id: memo.id, false)
             } catch {
                 failure = error
             }
