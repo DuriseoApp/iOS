@@ -558,3 +558,76 @@ public extension DuriseoBoard {
         public static let deleteRadius: CGFloat = 16
     }
 }
+
+public extension DuriseoTextStyle {
+    /// 핀 카드 제목 17 / 1.4 / 700 (`Memo.dc.html`)
+    static let memoCardTitle = DuriseoTextStyle(size: 17, lineHeight: 23.8, weight: 700, relativeTo: .headline)
+    /// 핀 카드 미리보기·빈 안내 14 / 1.6 (`Memo.dc.html`, `PinnedAll.dc.html`)
+    static let memoPreview = DuriseoTextStyle(size: 14, lineHeight: 22.4, weight: 400, relativeTo: .subheadline)
+    /// 고정 없음 상자 13 / 1.6
+    static let memoNote = DuriseoTextStyle(size: 13, lineHeight: 20.8, weight: 400, relativeTo: .footnote)
+}
+
+/// 메모 목록·고정 메모 전체의 보드 값 (`Memo.dc.html`, `PinnedAll.dc.html`, SCREENS SCR-MEMO-01·02)
+public extension DuriseoBoard {
+    enum MemoList {
+        /// 앱바: 높이 64, 왼쪽 20, 오른쪽 8, 제목 22 / 700
+        public static let appBarPadding = EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 8)
+        /// 본문: 위 4, 좌우 20, 아래 120(FAB에 가리지 않게), 묶음 사이 24
+        public static let bodyPadding = EdgeInsets(top: 4, leading: 20, bottom: 120, trailing: 20)
+        public static let sectionGap: CGFloat = 24
+        /// 고정 영역: 줄 사이 10, 제목 핀 18과 사이 6
+        public static let pinSectionGap: CGFloat = 10
+        public static let headerIcon: CGFloat = 18
+        public static let headerIconGap: CGFloat = 6
+        /// 고정 없음 상자: 안쪽 16, 모서리 16, 점선 1
+        public static let emptyPinsPadding: CGFloat = 16
+        public static let emptyPinsRadius: CGFloat = 16
+        public static let emptyPinsDash: [CGFloat] = [4, 3]
+        /// 핀 카드: 안쪽 위 14·오른쪽 6·아래 16·왼쪽 16, 모서리 20, 줄 사이 6, 본문 오른쪽 10, 제목·미리보기 사이 4
+        public static let cardPadding = EdgeInsets(top: 14, leading: 16, bottom: 16, trailing: 6)
+        public static let cardRadius: CGFloat = 20
+        public static let cardGap: CGFloat = 6
+        public static let cardTextTrailing: CGFloat = 10
+        public static let cardTextGap: CGFloat = 4
+        /// 작성자 아바타 24 · 글자 11, 아바타와 글 사이 8
+        public static let avatar: CGFloat = 24
+        public static let avatarFont: CGFloat = 11
+        public static let avatarGap: CGFloat = 8
+        /// 핀·별 버튼 44, 아이콘 20
+        public static let toggleButton: CGFloat = 44
+        public static let toggleIcon: CGFloat = 20
+        /// [고정 메모 전체 보기]: 높이 44, 모서리 14, 화살표 16, 사이 4
+        public static let moreHeight: CGFloat = 44
+        public static let moreRadius: CGFloat = 14
+        public static let moreIcon: CGFloat = 16
+        public static let moreGap: CGFloat = 4
+        /// 전체 메모: 줄 사이 6. 칩 줄 위 6·아래 4, 칩 사이 8, 칩 높이 36·좌우 14, 별 14·사이 4
+        public static let listGap: CGFloat = 6
+        public static let chipRowPadding = EdgeInsets(top: 6, leading: 0, bottom: 4, trailing: 0)
+        public static let chipGap: CGFloat = 8
+        public static let chipHeight: CGFloat = 36
+        public static let chipPadding: CGFloat = 14
+        public static let chipIcon: CGFloat = 14
+        public static let chipIconGap: CGFloat = 4
+        /// 즐겨찾기 없음·고정 없음(전체 화면): 위아래 32
+        public static let emptyVertical: CGFloat = 32
+        /// 메모 행: 위아래 12, 글 줄 사이 3, 버튼과 사이 2, 작성자 점 7·사이 6
+        public static let rowVertical: CGFloat = 12
+        public static let rowTextGap: CGFloat = 3
+        public static let rowGap: CGFloat = 2
+        public static let dot: CGFloat = 7
+        public static let metaGap: CGFloat = 6
+        /// FAB·스낵바는 캘린더 홈과 같다 (D-126): FAB 오른쪽 20·탭 위 20, 스낵바가 있으면 81, 스낵바 탭 위 16
+        public static let fabTrailing = CalendarHome.fabTrailing
+        public static let fabIcon = CalendarHome.fabIcon
+        public static let fabBottom = CalendarHome.fabBottom
+        public static let fabBottomWithSnackbar = CalendarHome.fabBottomWithSnackbar
+        public static let snackbarBottom = CalendarHome.snackbarBottom
+        /// 고정 메모 전체: 앱바 좌우 8, 본문 위 4·좌우 20·아래 28, 카드 사이 10, 안내 아래 4
+        public static let pinnedAppBarPadding: CGFloat = 8
+        public static let pinnedBodyPadding = EdgeInsets(top: 4, leading: 20, bottom: 28, trailing: 20)
+        public static let pinnedGap: CGFloat = 10
+        public static let pinnedGuideBottom: CGFloat = 4
+    }
+}

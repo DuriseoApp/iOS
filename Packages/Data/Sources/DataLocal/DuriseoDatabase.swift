@@ -68,6 +68,26 @@ public final class DuriseoDatabase: Sendable {
                 table.column("number", .integer)
             }
         }
+        migrator.registerMigration("v4-memo") { db in
+            try db.create(table: "memo_list") { table in
+                table.column("view", .text).notNull()
+                table.column("position", .integer).notNull()
+                table.column("id", .text).notNull().indexed()
+                table.column("payload", .blob).notNull()
+                table.primaryKey(["view", "position"])
+            }
+            try db.create(table: "memo_pinned") { table in
+                table.primaryKey("position", .integer)
+                table.column("id", .text).notNull()
+                table.column("payload", .blob).notNull()
+            }
+            try db.create(table: "memo_meta") { table in
+                table.primaryKey("view", .text)
+                table.column("cursor", .text)
+                table.column("totalCount", .integer).notNull()
+                table.column("favoriteCount", .integer).notNull()
+            }
+        }
         return migrator
     }
 

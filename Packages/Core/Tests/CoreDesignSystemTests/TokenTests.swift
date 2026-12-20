@@ -97,3 +97,32 @@ struct ErrorMessageTests {
         #expect(UIImage(named: "StartLogo", in: DesignSystemResources.bundle, with: nil) != nil)
     }
 }
+
+@Suite("작성일 표기 (NFR-TIME-02, D-129)")
+struct RelativeDateTextTests {
+    private let seoul = TimeZone(identifier: "Asia/Seoul")!
+    /// 서울 2026-10-12 15:00
+    private let now = Date(timeIntervalSince1970: 1_791_784_800)
+
+    @Test("오늘은 오전 오후 시각")
+    func today() {
+        #expect(DuriseoDateText.relative(now.addingTimeInterval(-(5 * 3600 + 48 * 60)), now: now, timeZone: seoul) == "오늘 오전 9:12")
+        #expect(DuriseoDateText.relative(now.addingTimeInterval(-15 * 3600), now: now, timeZone: seoul) == "오늘 오전 12:00")
+        #expect(DuriseoDateText.relative(now, now: now, timeZone: seoul) == "오늘 오후 3:00")
+    }
+
+    @Test("어제")
+    func yesterday() {
+        #expect(DuriseoDateText.relative(now.addingTimeInterval(-24 * 3600), now: now, timeZone: seoul) == "어제")
+    }
+
+    @Test("올해는 M월 d일")
+    func thisYear() {
+        #expect(DuriseoDateText.relative(now.addingTimeInterval(-4 * 86_400), now: now, timeZone: seoul) == "10월 8일")
+    }
+
+    @Test("다른 해는 yyyy년 M월 d일")
+    func otherYear() {
+        #expect(DuriseoDateText.relative(now.addingTimeInterval(-300 * 86_400), now: now, timeZone: seoul) == "2025년 12월 16일")
+    }
+}

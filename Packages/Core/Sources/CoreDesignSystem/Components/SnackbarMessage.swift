@@ -47,4 +47,30 @@ public enum DuriseoDateText {
     public static func yearMonthDay(year: Int, month: Int, day: Int) -> String {
         String(localized: "date.yearMonthDay \(String(year)) \(String(month)) \(String(day))", bundle: .module)
     }
+
+    /// 작성일·받은 시각 (NFR-TIME-02, D-129, SCREENS 공통 "날짜·시각 표기"): 기기 시간대로
+    /// 오늘 "오늘 오전 9:12", 어제 "어제", 올해 "M월 d일", 다른 해 "yyyy년 M월 d일"
+    public static func relative(_ date: Date, now: Date, timeZone: TimeZone) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        let (year, month, day) = (parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+        let startOfToday = calendar.startOfDay(for: now)
+        let startOfDate = calendar.startOfDay(for: date)
+        if startOfDate == startOfToday {
+            let hour = parts.hour ?? 0
+            let minute = parts.minute ?? 0
+            let period = hour < 12 ? String(localized: "time.am", bundle: .module) : String(localized: "time.pm", bundle: .module)
+            let hour12 = hour % 12 == 0 ? 12 : hour % 12
+            let time = String(localized: "time.hourMinute \(period) \(String(hour12)) \(String(format: "%02d", minute))", bundle: .module)
+            return String(localized: "date.today \(time)", bundle: .module)
+        }
+        if let yesterday = calendar.date(byAdding: .day, value: -1, to: startOfToday), startOfDate == yesterday {
+            return String(localized: "date.yesterday", bundle: .module)
+        }
+        if year == calendar.component(.year, from: now) {
+            return String(localized: "date.monthDay \(String(month)) \(String(day))", bundle: .module)
+        }
+        return yearMonthDay(year: year, month: month, day: day)
+    }
 }
