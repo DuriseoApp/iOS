@@ -2,6 +2,7 @@ import CoreDesignSystem
 import Domain
 import FeatureAnniversary
 import FeatureCalendar
+import FeatureMemo
 import FeatureSettings
 import SwiftUI
 
@@ -15,6 +16,7 @@ struct MainFlowView: View {
         case colors
         case anniversaries
         case anniversaryEdit(AnniversaryEditMode)
+        case pinnedMemos(MemoView)
     }
 
     private let dependencies: MainDependencies
@@ -23,6 +25,7 @@ struct MainFlowView: View {
 
     @State private var path: [Route] = []
     @State private var calendar: CalendarStore
+    @State private var memo: MemoListStore
     /// 위 화면이 닫히며 일정 상세에 남긴 안내 (탭 없는 화면이라 위에서 40)
     @State private var detailMessage: SnackbarMessage?
     @State private var anniversaryMessage: SnackbarMessage?
@@ -32,11 +35,12 @@ struct MainFlowView: View {
         self.isCovered = isCovered
         self.openMenu = openMenu
         _calendar = State(initialValue: dependencies.calendarDependencies.makeStore())
+        _memo = State(initialValue: dependencies.memoDependencies.makeListStore())
     }
 
     var body: some View {
         NavigationStack(path: $path) {
-            MainView(calendar: calendar, isCovered: isCovered || !path.isEmpty)
+            MainView(calendar: calendar, memo: memo, isCovered: isCovered || !path.isEmpty)
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Route.self) { destination(for: $0) }
         }
@@ -48,6 +52,14 @@ struct MainFlowView: View {
                 case .openAnniversaries: path.append(.anniversaries)
                 case .openEvent(let id): path.append(.detail(id))
                 case .newEvent(let date): path.append(.new(date))
+                }
+            }
+        }
+        // 메모 탭 효과도 스택 바깥에서 받는다
+        .task {
+            for await effect in memo.effects {
+                switch effect {
+                case .openPinned: path.append(.pinnedMemos(memo.state.view))
                 }
             }
         }
@@ -75,6 +87,12 @@ struct MainFlowView: View {
                 case .close: close(count: 1, message: nil)
                 case .openNew: path.append(.anniversaryEdit(.new))
                 case .openEdit(let target): path.append(.anniversaryEdit(.edit(target)))
+                }
+            }
+        case .pinnedMemos(let view):
+            PinnedMemosView(listView: view, dependencies: dependencies.memoDependencies) { effect in
+                switch effect {
+                case .close: close(count: 1, message: nil)
                 }
             }
         case .anniversaryEdit(let mode):

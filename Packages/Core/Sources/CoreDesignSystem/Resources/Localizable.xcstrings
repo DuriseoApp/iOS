@@ -49,6 +49,30 @@
         }
       }
     },
+    "date.monthDay %@ %@": {
+      "comment": "작성일·받은 시각: 올해 \"M월 d일\" (NFR-TIME-02)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@월 %2$@일"
+          }
+        }
+      }
+    },
+    "date.today %@": {
+      "comment": "작성일·받은 시각: 오늘 (NFR-TIME-02). 인자는 \"오전 9:12\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 %@"
+          }
+        }
+      }
+    },
     "date.yearMonthDay %@ %@ %@": {
       "comment": "날짜 \"2026년 10월 12일\" (연·월·일, 앞자리 0 없음, SCREENS SCR-SET-01 \"문구·형식\")",
       "extractionState": "manual",
@@ -57,6 +81,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@년 %2$@월 %3$@일"
+          }
+        }
+      }
+    },
+    "date.yesterday": {
+      "comment": "작성일·받은 시각: 어제 (NFR-TIME-02)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어제"
           }
         }
       }
@@ -441,6 +477,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "연도와 월 고르기"
+          }
+        }
+      }
+    },
+    "time.am": {
+      "comment": "시각 오전",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오전"
+          }
+        }
+      }
+    },
+    "time.hourMinute %@ %@ %@": {
+      "comment": "시각 \"오전 9:12\" (오전·오후, 시 1~12, 분 두 자리)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@:%3$@"
+          }
+        }
+      }
+    },
+    "time.pm": {
+      "comment": "시각 오후",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오후"
           }
         }
       }

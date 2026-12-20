@@ -23,6 +23,7 @@ final class AppContainer {
     let couple: CoupleRepositoryImpl
     let events: EventRepositoryImpl
     let anniversaries: AnniversaryRepositoryImpl
+    let memos: MemoRepositoryImpl
 
     init(bundle: Bundle = .main) {
         config = AppConfig(infoDictionary: bundle.infoDictionary ?? [:])
@@ -51,6 +52,7 @@ final class AppContainer {
         auth = AuthRepositoryImpl(remote: authAPI, tokenStorage: tokenStorage, session: session, me: me, settings: DeviceSettings(), networkMonitor: networkMonitor)
         couple = CoupleRepositoryImpl(remote: CoupleAPI(client: apiClient), me: me, generation: generation, networkMonitor: networkMonitor)
         anniversaries = AnniversaryRepositoryImpl(remote: AnniversaryAPI(client: apiClient), store: AnniversaryStore(database: database), generation: generation, networkMonitor: networkMonitor)
+        memos = MemoRepositoryImpl(remote: MemoAPI(client: apiClient), store: MemoStore(database: database), generation: generation, networkMonitor: networkMonitor)
         events = EventRepositoryImpl(remote: EventAPI(client: apiClient), store: EventStore(database: database), generation: generation, networkMonitor: networkMonitor)
 
         socialSignIn = LiveSocialSignIn(config: config)
@@ -58,7 +60,7 @@ final class AppContainer {
     }
 
     var mainDependencies: MainDependencies {
-        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, couple: couple, events: events, anniversaries: anniversaries, tutorial: TutorialStore(), socialSignIn: socialSignIn)
+        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, couple: couple, events: events, anniversaries: anniversaries, memos: memos, tutorial: TutorialStore(), socialSignIn: socialSignIn)
     }
 
     /// 앱 지원 폴더의 DB. 열지 못하면(디스크 문제) 메모리 DB로 돌고 오프라인 보기만 안 된다

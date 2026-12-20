@@ -4,6 +4,7 @@ import Domain
 import FeatureAuth
 import FeatureAnniversary
 import FeatureCalendar
+import FeatureMemo
 import FeatureCouple
 import FeatureSettings
 import SwiftUI
@@ -17,10 +18,11 @@ public struct MainDependencies: Sendable {
     public let couple: any CoupleRepository
     public let events: any EventRepository
     public let anniversaries: any AnniversaryRepository
+    public let memos: any MemoRepository
     public let tutorial: any TutorialRepository
     public let socialSignIn: any SocialSignIn
 
-    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, tutorial: any TutorialRepository, socialSignIn: any SocialSignIn) {
+    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, memos: any MemoRepository, tutorial: any TutorialRepository, socialSignIn: any SocialSignIn) {
         self.networkMonitor = networkMonitor
         self.clock = clock
         self.auth = auth
@@ -28,6 +30,7 @@ public struct MainDependencies: Sendable {
         self.couple = couple
         self.events = events
         self.anniversaries = anniversaries
+        self.memos = memos
         self.tutorial = tutorial
         self.socialSignIn = socialSignIn
     }
@@ -38,6 +41,10 @@ public struct MainDependencies: Sendable {
 
     var anniversaryDependencies: AnniversaryDependencies {
         AnniversaryDependencies(me: me, anniversaries: anniversaries, couple: couple, clock: clock)
+    }
+
+    var memoDependencies: MemoDependencies {
+        MemoDependencies(me: me, memos: memos, clock: clock)
     }
 
     var calendarDependencies: CalendarDependencies {

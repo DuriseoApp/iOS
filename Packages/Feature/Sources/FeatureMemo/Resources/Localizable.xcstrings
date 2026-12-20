@@ -1,0 +1,270 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "memo.all.title": {
+      "comment": "SCR-MEMO-01 일반 목록 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 메모"
+          }
+        }
+      }
+    },
+    "memo.author.me": {
+      "comment": "핀 카드 작성자 아바타 글자 (design-system \"사람 호칭\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나"
+          }
+        }
+      }
+    },
+    "memo.author.partner": {
+      "comment": "핀 카드 작성자 아바타 글자 (design-system \"사람 호칭\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "너"
+          }
+        }
+      }
+    },
+    "memo.count %@": {
+      "comment": "SCR-MEMO-01 고정·전체 메모 개수",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@개"
+          }
+        }
+      }
+    },
+    "memo.fab": {
+      "comment": "SCR-MEMO-01 FAB 접근성 이름 (보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 메모"
+          }
+        }
+      }
+    },
+    "memo.favorite.off": {
+      "comment": "별 버튼 접근성 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "즐겨찾기"
+          }
+        }
+      }
+    },
+    "memo.favorite.on": {
+      "comment": "별 버튼 접근성 이름 (즐겨찾기한 메모)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "즐겨찾기 해제"
+          }
+        }
+      }
+    },
+    "memo.favorites.empty": {
+      "comment": "SCR-MEMO-01 즐겨찾기 없음",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "즐겨찾기한 메모가 없어요.\n메모 옆 별을 눌러 추가해 보세요."
+          }
+        }
+      }
+    },
+    "memo.meta %@ %@": {
+      "comment": "작성자 닉네임 · 작성일",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "memo.pin.off": {
+      "comment": "핀 버튼 접근성 이름 (고정 안 된 메모, 보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상단에 고정"
+          }
+        }
+      }
+    },
+    "memo.pin.on": {
+      "comment": "핀 버튼 접근성 이름 (고정된 메모, 보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고정 해제"
+          }
+        }
+      }
+    },
+    "memo.pinned.description": {
+      "comment": "SCR-MEMO-02 안내",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근에 고정한 순서예요. 핀을 누르면 고정이 풀려요."
+          }
+        }
+      }
+    },
+    "memo.pinned.empty": {
+      "comment": "SCR-MEMO-02 빈 화면",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고정된 메모가 없어요."
+          }
+        }
+      }
+    },
+    "memo.pinned.title %@": {
+      "comment": "SCR-MEMO-02 앱바",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고정된 메모 %@"
+          }
+        }
+      }
+    },
+    "memo.pins.empty": {
+      "comment": "SCR-MEMO-01 고정 없음",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중요한 메모는 핀으로 고정하면 둘 다 맨 위에서 공지처럼 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "memo.pins.more %@": {
+      "comment": "SCR-MEMO-01 고정 4개 이상일 때 버튼",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고정 메모 전체 보기 (%@)"
+          }
+        }
+      }
+    },
+    "memo.pins.title": {
+      "comment": "SCR-MEMO-01 고정 영역 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고정된 핀"
+          }
+        }
+      }
+    },
+    "memo.title": {
+      "comment": "SCR-MEMO-01 앱바 (SCREENS. 보드의 \"쉐어 메모장\"이 아님)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모장"
+          }
+        }
+      }
+    },
+    "memo.view.favorites %@": {
+      "comment": "SCR-MEMO-01 보기 칩 (★ 아이콘 뒤, 고정되지 않은 내 즐겨찾기 개수)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "즐겨찾기 %@"
+          }
+        }
+      }
+    },
+    "memo.view.group": {
+      "comment": "SCR-MEMO-01 보기 칩 묶음 접근성 이름 (보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정렬과 필터"
+          }
+        }
+      }
+    },
+    "memo.view.newest": {
+      "comment": "SCR-MEMO-01 보기 칩",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최신순"
+          }
+        }
+      }
+    },
+    "memo.view.oldest": {
+      "comment": "SCR-MEMO-01 보기 칩",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오래된순"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

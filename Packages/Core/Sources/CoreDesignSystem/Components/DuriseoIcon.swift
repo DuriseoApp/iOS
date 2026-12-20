@@ -51,6 +51,12 @@ public enum DuriseoIcon: String, Sendable {
     case bell = "Bell"
     /// 매년 반복 줄 (돌아가는 두 화살표, `AnniversaryEdit.dc.html` 39행)
     case `repeat` = "Repeat"
+    /// 핀 꺼짐·켜짐 (`Memo.dc.html` 핀 버튼, 켜짐은 채움, design-system "아이콘")
+    case pin = "Pin"
+    case pinFill = "PinFill"
+    /// 즐겨찾기 별 꺼짐·켜짐 (`Memo.dc.html` 별 버튼)
+    case star = "Star"
+    case starFill = "StarFill"
 
     public var image: Image {
         Image(rawValue, bundle: .module).renderingMode(.template)
