@@ -1,6 +1,6 @@
 # 단위 6: 메모
 
-> 브랜치: `feat/6-memo-list`(6-1) · PR: (6-1) · 상태: 6-1 구현 중 (CI 확인)
+> 브랜치: `feat/6-memo-list`(6-1) · PR: #12 (6-1) · 상태: 6-1 PR 완료 (#12)
 > 기준: PRD v0.24, SCREENS.md(캔버스 버전 53), API.md 3.3·3.4
 
 사용자 결정(2026-12-20): 단위 6을 둘로 나눈다. **6-1** 메모 목록·고정 메모 전체·고정·즐겨찾기, **6-2** 메모 상세·작성·수정·삭제. 목록 광고 카드(메모 5개마다)는 단위 10에서 넣는다.
@@ -13,15 +13,15 @@
 | API `GET /memos/pinned` | `{items}` 최근 고정순. 기기에 저장 | `MemoAPITests` pinned / `MemoRepositoryTests` pinned |
 | API `PUT`·`DELETE /memos/{id}/pin`, `…/favorite` | 204. 온라인에서만. 성공하면 지금 보기의 첫 페이지와 `/memos/pinned`를 다시 받는다(3.4). 404면 기기에서 그 메모를 지운다(D-121) | `MemoAPITests` pin, favorite / `MemoRepositoryTests` pinRefreshes, favoriteRefreshes, notFoundDeletesLocal |
 | FR-MEMO-01 AC1·AC2, D-130 | 고정되지 않은 메모를 최신순. 보기 칩 [최신순 \| 오래된순 \| ★ 즐겨찾기 N]. 고른 칩은 `ink-900` 채움 | `MemoListStoreTests` newestFirst, changeView |
-| FR-MEMO-01 AC3, D-57, D-131 | 항목: 제목(없으면 본문 첫 줄, 50자 넘으면 49자 + "…"), 사람 색 점 + 작성자 닉네임, 작성일 | `MemoRulesTests` previewTitle / `MemoListStoreTests` authorName |
-| NFR-TIME-02, D-129 | 작성일 표기: 오늘 "오늘 오전 9:12", 어제 "어제", 올해 "M월 d일", 다른 해 "yyyy년 M월 d일" (기기 시간대) | `MemoDateFormatTests` today, yesterday, thisYear, otherYear |
+| FR-MEMO-01 AC3, D-57, D-131 | 항목: 제목(없으면 본문 첫 줄, 50자 넘으면 49자 + "…"), 사람 색 점 + 작성자 닉네임, 작성일 | `MemoRulesTests` titleFirst, previewTitle, longFirstLine, empty / `MemoListStoreTests` authorName |
+| NFR-TIME-02, D-129 | 작성일 표기: 오늘 "오늘 오전 9:12", 어제 "어제", 올해 "M월 d일", 다른 해 "yyyy년 M월 d일" (기기 시간대) | `RelativeDateTextTests` today, yesterday, thisYear, otherYear (CoreDesignSystem) |
 | FR-MEMO-05 AC2·AC3 | 고정 3개 이하는 모두, 4개 이상이면 최근 고정 3개 + [고정 메모 전체 보기 (N) ›] | `MemoListStoreTests` pinnedThree, pinnedMore |
 | FR-MEMO-05 AC1·AC4, FR-MEMO-06 AC1 | 핀·별 버튼으로 고정·즐겨찾기 켜고 끄기. 고정 메모는 일반 목록·즐겨찾기 보기에 나오지 않는다 | `MemoListStoreTests` togglePin, toggleFavorite |
 | NFR-OFF-02 | 고정·즐겨찾기는 온라인에서만. 오프라인이면 "인터넷 연결이 필요해요" | `MemoListStoreTests` offline |
 | SCR-MEMO-01 개수 | "고정된 핀 N개" = pinned 길이, "전체 메모 N개" = 지금 보기 `totalCount`, "★ 즐겨찾기 N" = `favoriteCount` | `MemoListStoreTests` counts |
 | SCR-MEMO-01 빈 상태 | 고정 없음 점선 상자, 즐겨찾기 없음 안내 (SCREENS 문구 그대로) | `MemoListStoreTests` emptyStates / Preview |
-| SCR-MEMO-01 | 앱바 "메모장", FAB(6-2에서 작성 화면 연결, 지금은 반응 없음), 스낵바 바닥 96·FAB 161(D-126), 당겨서 새로고침, 탭에 들어올 때·앱으로 돌아올 때 다시 불러오기(Q-27), 스크롤 끝에서 다음 페이지 | `MemoListStoreTests` refresh, loadMore / Preview 메모 목록, 고정 더보기, 고정 없음, 즐겨찾기 없음 |
-| SCR-MEMO-02, FR-MEMO-05 AC3 | 앱바(뒤로, "고정된 메모 N"), 안내, 핀 카드 전체(최근 고정순), 핀을 누르면 해제, 빈 화면 "고정된 메모가 없어요.", 스낵바 위 40 | `PinnedMemosStoreTests` all, unpin, empty / Preview 고정 메모 전체, 고정 메모 없음 |
+| SCR-MEMO-01 | 앱바 "메모장", FAB(6-2에서 작성 화면 연결, 지금은 반응 없음), 스낵바 바닥 96·FAB 161(D-126), 당겨서 새로고침, 탭에 들어올 때·앱으로 돌아올 때 다시 불러오기(Q-27), 스크롤 끝에서 다음 페이지 | `MemoListStoreTests` refresh, loadMore / Preview 메모 목록, 메모 고정 3개, 메모 고정 없음, 메모 즐겨찾기 없음, 메모 스낵바 |
+| SCR-MEMO-02, FR-MEMO-05 AC3 | 앱바(뒤로, "고정된 메모 N"), 안내, 핀 카드 전체(최근 고정순), 핀을 누르면 해제, 빈 화면 "고정된 메모가 없어요.", 스낵바 위 40 | `PinnedMemosStoreTests` all, unpin, empty, back / Preview 고정 메모 전체, 고정 메모 없음 |
 
 **6-1에서 하지 않는 것**: 메모 상세·작성·수정·삭제와 `GET /memos/{id}`·`POST`·`PATCH`·`DELETE /memos`(6-2). 메모를 누르면 6-2에서 상세로 잇는다(지금은 반응 없음). 고정·즐겨찾기 204 뒤 상세 다시 받기(D-160)는 상세를 저장하는 6-2에서. 목록 광고(단위 10). 알림에서 들어오기(단위 7).
 
@@ -48,17 +48,28 @@
 
 ## 결정
 
--
+- 기기 저장: `memo_list`(보기·위치·id·payload)에 보기별로, `memo_pinned`에 고정 메모를, `memo_meta`에 보기별 다음 커서·`totalCount`·`favoriteCount`를 둔다 (GRDB 이전 `v4-memo`). 응답 순서 그대로, 다시 정렬하지 않는다 (API.md 3.4 "앱 동작").
+- 다시 불러오기 실패·오프라인은 안내하지 않고 저장된 목록을 보여 준다 (캘린더 D-112와 같은 방식, NFR-OFF-01). 고정·즐겨찾기 실패만 공통 문구로 안내한다.
+- 보기를 바꾸면 그 보기의 첫 페이지와 고정 메모를 다시 받는다. 고정·즐겨찾기를 바꾸면 리포지토리가 지금 보기의 첫 페이지와 고정 메모를 다시 받는다. 고정 메모 전체에서 해제하면 목록에서 고른 보기를 다시 받는다.
+- 404면 그 메모를 모든 보기와 고정 메모에서 지우고 개수를 줄인다 (D-121). 상세 화면은 6-2.
+- 작성일 표기(NFR-TIME-02)는 알림 목록(단위 7)도 쓰므로 `CoreDesignSystem`의 `DuriseoDateText.relative`에 둔다. 오전·오후는 문구로 두고 시각은 직접 만든다 (기기 언어와 무관하게 "오늘 오전 9:12").
+- 핀·별 아이콘은 Docs에 아이콘 파일이 없어 보드(`Memo.dc.html`) 인라인 SVG를 `Pin`·`PinFill`·`Star`·`StarFill` 자산으로 옮겼다 (켜짐은 채움, design-system "아이콘").
+- 핀 카드의 시각은 메모 행과 같은 작성일이다 (SCREENS "목록 항목: 핀 카드와 메모 행 모두 같은 규칙").
+- 메모 목록 Store는 캘린더처럼 탭 루트라 `MainFlowView`가 만들어 두고 효과를 스택 바깥에서 받는다. 메모 탭이 보일 때마다(탭으로 들어오거나 위 화면이 닫힘) 다시 불러온다.
 
 ## 다음 단계용 메모
 
--
+- 6-2: `MemoListIntent.tapMemo`·`tapAdd`, `PinnedMemosIntent.tapMemo`가 비어 있다. `MemoListEffect`·`PinnedMemosEffect`에 상세·작성 열기를 더하고 `MainFlowView.Route`에 경로를 더한다.
+- 6-2 상세는 `GET /memos/{id}`를 기기에 저장한다(`memo_detail` 표 등). 그 뒤 고정·즐겨찾기 204에서 상세를 저장해 둔 메모만 다시 받는다 (D-160). `MemoRepository.setPinned`·`setFavorite`에 그 처리를 더한다.
+- 위 화면이 닫히며 남긴 문구를 메모 탭 루트에 보이려면 `MainFlowView.close(count:message:)`의 `path.isEmpty` 분기에서 고른 탭을 알아야 한다 (지금은 캘린더에만 보냄).
 
 ## 리뷰 기록
 
 | 회차 | Critical | Major | 비고 |
 | --- | --- | --- | --- |
+| 6-1 (리드 diff 확인) | 0 | 0 | 보통 기능 단위. 문구·개수 출처·스낵바 위치를 SCREENS·API.md와 대조. CI 첫 회 초록불 (FeatureMemoTests 16개) |
 
 ## 남은 일
 
+- 맥에서 확인(6-1): Android에서 쓴 메모가 보이는지, 보기 칩 바꾸기, 핀·별 누르기, 고정 4개 이상 더보기와 고정 메모 전체에서 해제, 당겨서 새로고침, 다음 페이지, 탭 오가기
 - 6-2 메모 상세·작성·수정·삭제 (SCR-MEMO-03·04)
