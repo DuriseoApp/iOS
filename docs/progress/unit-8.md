@@ -1,6 +1,6 @@
 # 단위 8-1: 프로필 (이름·사진)
 
-> 브랜치: `feat/8-profile` · PR: (draft 뒤 적음) · 상태: 진행 중
+> 브랜치: `feat/8-profile` · PR: #15 (draft) · 상태: CI 대기
 > 기준: PRD (FR-AUTH-07, D-146~D-149, D-153, D-157), SCREENS.md SCR-SET-04, API.md 3.1·8.1
 > 단위 8은 사용자 결정(2026-12-24)으로 8-1(프로필)과 8-2(정보 묶음)로 나눴다
 
@@ -58,6 +58,7 @@
 
 | 회차 | Critical | Major | 비고 |
 | --- | --- | --- | --- |
+| 리드 자체 확인 | 0 | 0 | 첫 CI: 빌드 3종 성공, `FeatureSettingsTests`의 가짜 객체에 `@testable import FeatureSettings`가 빠져 컴파일 실패 → 고침. 그 뒤 CI는 GitHub macOS 러너 부족으로 4번 취소돼 아직 결과 없음 |
 
 ## 남은 일
 
