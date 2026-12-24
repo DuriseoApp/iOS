@@ -9,7 +9,8 @@ private func nextEffect<E: Sendable>(_ effects: AsyncStream<E>) async -> E? {
     return await iterator.next()
 }
 
-private func waitUntil(_ condition: @MainActor () -> Bool) async {
+@MainActor
+private func waitUntil(_ condition: () -> Bool) async {
     for _ in 0..<200 where !condition() {
         await Task.yield()
     }
