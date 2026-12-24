@@ -1,6 +1,7 @@
 import Domain
 import Foundation
 import os
+@testable import FeatureSettings
 
 /// 가짜 인증 리포지토리. 부른 것을 기록하고 정한 결과를 돌려준다
 final class FakeAuthRepository: AuthRepository, @unchecked Sendable {
