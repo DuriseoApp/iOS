@@ -57,6 +57,8 @@ public enum DuriseoIcon: String, Sendable {
     /// 즐겨찾기 별 꺼짐·켜짐 (`Memo.dc.html` 별 버튼)
     case star = "Star"
     case starFill = "StarFill"
+    /// 메모 (접힌 모서리 종이, `Notifications.dc.html` 종류 아이콘)
+    case memo = "Memo"
 
     public var image: Image {
         Image(rawValue, bundle: .module).renderingMode(.template)

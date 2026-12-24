@@ -63,7 +63,20 @@ struct CalendarScreen: View {
                 }
             }
             Spacer(minLength: DuriseoSpacing.space2)
-            iconButton(.bell, label: "calendar.notifications") { send(.tapNotifications) }
+            iconButton(.bell, label: state.unreadNotifications > 0 ? "calendar.notifications.unread" : "calendar.notifications") { send(.tapNotifications) }
+                .overlay(alignment: .topTrailing) {
+                    // 안 읽음 점 (design-system "안 읽음 점": 지름 8, 위 11·오른쪽 12, surface-0 테두리 2)
+                    if state.unreadNotifications > 0 {
+                        Circle()
+                            .fill(DuriseoColor.brand500)
+                            .frame(width: DuriseoBoard.Notifications.dot, height: DuriseoBoard.Notifications.dot)
+                            .overlay(Circle().stroke(DuriseoColor.surface0, lineWidth: DuriseoBoard.Notifications.bellDotBorder))
+                            .padding(.top, DuriseoBoard.Notifications.bellDotTop)
+                            .padding(.trailing, DuriseoBoard.Notifications.bellDotTrailing)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
             iconButton(.menu, label: "calendar.menu") { send(.tapMenu) }
                 .coachMarkTarget(CalendarTutorialTarget.menu)
         }
@@ -818,11 +831,12 @@ enum CalendarSample {
         AnniversaryOccurrence(anniversaryId: "a2", kind: .custom, name: "엄마 생신", date: LocalDate(year: 2026, month: 10, day: 24)!, daysLeft: 12, repeatsYearly: true, authorId: "me"),
     ]
 
-    static func state(me: Me = me(), expanded: Bool = false, selected: LocalDate = today, monthPicker: Bool = false, startDateSheet: Bool = false, snackbar: Bool = false, tutorial: Int? = nil, anniversaries: [AnniversaryOccurrence] = []) -> CalendarState {
+    static func state(me: Me = me(), expanded: Bool = false, selected: LocalDate = today, monthPicker: Bool = false, startDateSheet: Bool = false, snackbar: Bool = false, tutorial: Int? = nil, anniversaries: [AnniversaryOccurrence] = [], unread: Int = 0) -> CalendarState {
         var state = CalendarState(today: today, timeZone: seoul)
         state.me = me
         state.events = events
         state.anniversaries = anniversaries
+        state.unreadNotifications = unread
         state.selected = selected
         state.isExpanded = expanded
         state.isMonthPickerOpen = monthPicker
@@ -857,6 +871,7 @@ private struct CalendarPreview: View {
 #Preview("캘린더 펼친 상태") { CalendarPreview(state: CalendarSample.state(expanded: true)) }
 #Preview("캘린더 개인 공간") { CalendarPreview(state: CalendarSample.state(me: CalendarSample.me(couple: false))) }
 #Preview("캘린더 처음 만난 날 없음") { CalendarPreview(state: CalendarSample.state(me: CalendarSample.me(startDate: nil))) }
+#Preview("캘린더 안 읽은 알림") { CalendarPreview(state: CalendarSample.state(unread: 3)) }
 #Preview("캘린더 기념일 있는 날") { CalendarPreview(state: CalendarSample.state(selected: LocalDate(year: 2026, month: 10, day: 17)!, anniversaries: CalendarSample.anniversaries)) }
 #Preview("캘린더 기념일 펼친 상태") { CalendarPreview(state: CalendarSample.state(expanded: true, anniversaries: CalendarSample.anniversaries)) }
 #Preview("캘린더 빈 날") { CalendarPreview(state: CalendarSample.state(selected: LocalDate(year: 2026, month: 10, day: 14)!)) }

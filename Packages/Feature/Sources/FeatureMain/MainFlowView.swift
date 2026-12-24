@@ -3,6 +3,7 @@ import Domain
 import FeatureAnniversary
 import FeatureCalendar
 import FeatureMemo
+import FeatureNotification
 import FeatureSettings
 import SwiftUI
 
@@ -19,6 +20,7 @@ struct MainFlowView: View {
         case pinnedMemos
         case memoDetail(String)
         case memoEdit(MemoEditMode)
+        case notifications
     }
 
     private let dependencies: MainDependencies
@@ -58,6 +60,7 @@ struct MainFlowView: View {
                 case .openAnniversaries: path.append(.anniversaries)
                 case .openEvent(let id): path.append(.detail(id))
                 case .newEvent(let date): path.append(.new(date))
+                case .openNotifications: path.append(.notifications)
                 }
             }
         }
@@ -109,6 +112,20 @@ struct MainFlowView: View {
                 switch effect {
                 case .close(let message): close(count: 1, message: message)
                 case .edit(let target): path.append(.memoEdit(.edit(target)))
+                }
+            }
+        case .notifications:
+            NotificationListView(dependencies: dependencies.notificationDependencies) { effect in
+                switch effect {
+                case .close: close(count: 1, message: nil)
+                // 관련 화면을 알림 목록 위에 쌓는다. 설정(SCR-SET-01)은 전체 메뉴를 연다 (D-85)
+                case .open(let destination):
+                    switch destination {
+                    case .event(let id): path.append(.detail(id))
+                    case .memo(let id): path.append(.memoDetail(id))
+                    case .anniversaries: path.append(.anniversaries)
+                    case .settings: openMenu()
+                    }
                 }
             }
         case .memoEdit(let mode):

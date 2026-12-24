@@ -10,6 +10,11 @@ public struct ListResponse<Item: Decodable & Sendable>: Decodable, Sendable {
 public struct PageResponse<Item: Decodable & Sendable>: Decodable, Sendable {
     public let items: [Item]
     public let nextCursor: String?
+
+    public init(items: [Item], nextCursor: String?) {
+        self.items = items
+        self.nextCursor = nextCursor
+    }
 }
 
 /// 개수가 필요한 페이지 목록 (`GET /anniversaries/past`, `GET /memos`)

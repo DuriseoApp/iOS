@@ -657,3 +657,39 @@ public extension DuriseoBoard {
         public static let bodyTop: CGFloat = 16
     }
 }
+
+public extension DuriseoTextStyle {
+    /// 알림 행 메타 "종류 · 시각" 12 / 600 (`Notifications.dc.html`)
+    static let notificationMeta = DuriseoTextStyle(size: 12, lineHeight: 16, weight: 600, relativeTo: .caption)
+    /// 알림 행 본문 14 / 1.5
+    static let notificationBody = DuriseoTextStyle(size: 14, lineHeight: 21, weight: 400, relativeTo: .subheadline)
+    /// 알림 없음 15 / 1.6
+    static let notificationEmpty = DuriseoTextStyle(size: 15, lineHeight: 24, weight: 400, relativeTo: .body)
+}
+
+/// 알림 목록·안 읽음 점의 보드 값 (`Notifications.dc.html`, design-system "안 읽음 점"·"알림 행", SCREENS SCR-NOTI-01)
+public extension DuriseoBoard {
+    enum Notifications {
+        /// 안 읽음 점: 지름 8, 알림 버튼 위에서는 위 11·오른쪽 12, `surface-0` 테두리 2
+        public static let dot: CGFloat = 8
+        public static let bellDotTop: CGFloat = 11
+        public static let bellDotTrailing: CGFloat = 12
+        public static let bellDotBorder: CGFloat = 2
+        /// 안내 줄: 좌우 20, 아래 8
+        public static let guidePadding = EdgeInsets(top: 0, leading: 20, bottom: 8, trailing: 20)
+        /// 목록 아래 28
+        public static let listBottom: CGFloat = 28
+        /// 행: 위아래 14, 좌우 20, 사이 14, 아이콘 원 44·아이콘 22, 글 줄 사이 2, 점 칸 폭 8·위 8
+        public static let rowPadding = EdgeInsets(top: 14, leading: 20, bottom: 14, trailing: 20)
+        public static let rowGap: CGFloat = 14
+        public static let iconCircle: CGFloat = 44
+        public static let icon: CGFloat = 22
+        public static let textGap: CGFloat = 2
+        public static let dotTop: CGFloat = 8
+        /// 빈 화면: 좌우 32, 아래 120, 사이 16, 원 72·아이콘 32
+        public static let emptyPadding = EdgeInsets(top: 0, leading: 32, bottom: 120, trailing: 32)
+        public static let emptyGap: CGFloat = 16
+        public static let emptyCircle: CGFloat = 72
+        public static let emptyIcon: CGFloat = 32
+    }
+}

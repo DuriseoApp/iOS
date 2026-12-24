@@ -35,8 +35,8 @@ private func settle() async {
 }
 
 @MainActor
-private func makeStore(_ me: Me? = me(), events: FakeEventRepository = FakeEventRepository(), couple: FakeCoupleRepository = FakeCoupleRepository(), anniversaries: FakeAnniversaryRepository = FakeAnniversaryRepository(), at date: Date = now) async -> CalendarStore {
-    let store = CalendarStore(me: FakeMeRepository(me: me), events: events, anniversaries: anniversaries, couple: couple, tutorial: FakeTutorialRepository(), clock: FixedClock(date), timeZone: { seoul })
+private func makeStore(_ me: Me? = me(), events: FakeEventRepository = FakeEventRepository(), couple: FakeCoupleRepository = FakeCoupleRepository(), anniversaries: FakeAnniversaryRepository = FakeAnniversaryRepository(), notifications: FakeNotificationRepository = FakeNotificationRepository(), at date: Date = now) async -> CalendarStore {
+    let store = CalendarStore(me: FakeMeRepository(me: me), events: events, anniversaries: anniversaries, notifications: notifications, couple: couple, tutorial: FakeTutorialRepository(), clock: FixedClock(date), timeZone: { seoul })
     store.send(.appeared)
     await settle()
     return store

@@ -45,7 +45,7 @@ private func settle() async {
 @Suite("캘린더 홈에서 일정 열기 (FR-CAL-02 AC9, D-173)")
 struct CalendarOpenTests {
     private func make() async -> CalendarStore {
-        let store = CalendarStore(me: FakeMeRepository(me: me()), events: FakeEventRepository(), anniversaries: FakeAnniversaryRepository(), couple: FakeCoupleRepository(), tutorial: FakeTutorialRepository(), clock: FixedClock(now), timeZone: { seoul })
+        let store = CalendarStore(me: FakeMeRepository(me: me()), events: FakeEventRepository(), anniversaries: FakeAnniversaryRepository(), notifications: FakeNotificationRepository(), couple: FakeCoupleRepository(), tutorial: FakeTutorialRepository(), clock: FixedClock(now), timeZone: { seoul })
         store.send(.appeared)
         await settle()
         return store
