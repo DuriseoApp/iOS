@@ -35,15 +35,17 @@ public struct MemoListView: View {
     }
 }
 
-/// SCR-MEMO-02 고정 메모 전체. 효과는 `onEffect`로 넘긴다
+/// SCR-MEMO-02 고정 메모 전체. 효과는 `onEffect`로 넘긴다. `message`가 바뀌면 이 화면에 안내한다
 public struct PinnedMemosView: View {
     @State private var holder: StoreHolder<PinnedMemosStore, PinnedMemosEffect>
     @Environment(\.scenePhase) private var scenePhase
+    private let message: SnackbarMessage?
     private let onEffect: (PinnedMemosEffect) -> Void
 
-    public init(listView: MemoView, dependencies: MemoDependencies, onEffect: @escaping (PinnedMemosEffect) -> Void) {
-        let store = PinnedMemosStore(listView: listView, me: dependencies.me, memos: dependencies.memos, clock: dependencies.clock)
+    public init(dependencies: MemoDependencies, message: SnackbarMessage? = nil, onEffect: @escaping (PinnedMemosEffect) -> Void) {
+        let store = PinnedMemosStore(me: dependencies.me, memos: dependencies.memos, clock: dependencies.clock)
         _holder = State(initialValue: StoreHolder(store, effects: store.effects))
+        self.message = message
         self.onEffect = onEffect
     }
 
@@ -57,6 +59,62 @@ public struct PinnedMemosView: View {
             }
             .onChange(of: scenePhase) { old, phase in
                 if old == .background, phase == .active { store.send(.becameActive) }
+            }
+            .onChange(of: message) { _, message in
+                if let message { store.send(.showMessage(message.text)) }
+            }
+    }
+}
+
+/// SCR-MEMO-03 메모 상세. 효과는 `onEffect`로 넘긴다. `message`가 바뀌면 이 화면에 안내한다 (위 수정 화면이 닫히며 남긴 문구)
+public struct MemoDetailView: View {
+    @State private var holder: StoreHolder<MemoDetailStore, MemoDetailEffect>
+    @Environment(\.scenePhase) private var scenePhase
+    private let message: SnackbarMessage?
+    private let onEffect: (MemoDetailEffect) -> Void
+
+    public init(id: String, dependencies: MemoDependencies, message: SnackbarMessage? = nil, onEffect: @escaping (MemoDetailEffect) -> Void) {
+        let store = MemoDetailStore(id: id, me: dependencies.me, memos: dependencies.memos, clock: dependencies.clock)
+        _holder = State(initialValue: StoreHolder(store, effects: store.effects))
+        self.message = message
+        self.onEffect = onEffect
+    }
+
+    public var body: some View {
+        let store = holder.store
+        MemoDetailScreen(state: store.state, send: store.send)
+            .toolbar(.hidden, for: .navigationBar)
+            .onAppear {
+                holder.relay.handler = onEffect
+                store.send(.appeared)
+            }
+            .onChange(of: scenePhase) { old, phase in
+                if old == .background, phase == .active { store.send(.becameActive) }
+            }
+            .onChange(of: message) { _, message in
+                if let message { store.send(.showMessage(message.text)) }
+            }
+    }
+}
+
+/// SCR-MEMO-04 메모 작성·수정. 효과는 `onEffect`로 넘긴다
+public struct MemoEditView: View {
+    @State private var holder: StoreHolder<MemoEditStore, MemoEditEffect>
+    private let onEffect: (MemoEditEffect) -> Void
+
+    public init(mode: MemoEditMode, dependencies: MemoDependencies, onEffect: @escaping (MemoEditEffect) -> Void) {
+        let store = MemoEditStore(mode: mode, me: dependencies.me, memos: dependencies.memos)
+        _holder = State(initialValue: StoreHolder(store, effects: store.effects))
+        self.onEffect = onEffect
+    }
+
+    public var body: some View {
+        let store = holder.store
+        MemoEditScreen(state: store.state, send: store.send)
+            .toolbar(.hidden, for: .navigationBar)
+            .onAppear {
+                holder.relay.handler = onEffect
+                store.send(.appeared)
             }
     }
 }

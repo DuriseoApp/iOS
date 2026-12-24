@@ -104,7 +104,7 @@ struct MemoListStoreTests {
         store.send(.togglePin(memo("a")))
         store.send(.togglePin(memo("p", pinned: true)))
         await store.waitForTasks()
-        #expect(memos.calls.suffix(2) == ["pin a true favorites", "pin p false favorites"])
+        #expect(memos.calls.suffix(2) == ["pin a true", "pin p false"])
     }
 
     @Test("FR-MEMO-06 AC1 별을 누르면 즐겨찾기를 바꾼다")
@@ -113,7 +113,7 @@ struct MemoListStoreTests {
         let store = await make(memos)
         store.send(.toggleFavorite(memo("a", favorite: true)))
         await store.waitForTasks()
-        #expect(memos.calls.last == "favorite a false newest")
+        #expect(memos.calls.last == "favorite a false")
     }
 
     @Test("NFR-OFF-02 오프라인이면 인터넷 연결이 필요해요")
@@ -166,5 +166,22 @@ struct MemoListStoreTests {
         other.send(.reachedEnd)
         await other.waitForTasks()
         #expect(!none.calls.contains("more newest"))
+    }
+
+    @Test("SCR-MEMO-01 메모를 누르면 상세, FAB은 새로 추가")
+    func openDetail() async {
+        let store = await make()
+        var effects = store.effects.makeAsyncIterator()
+        store.send(.tapMemo(memo("a")))
+        #expect(await effects.next() == .openDetail(id: "a"))
+        store.send(.tapAdd)
+        #expect(await effects.next() == .openNew)
+    }
+
+    @Test("D-121 위 화면이 남긴 문구를 안내한다")
+    func showMessage() async {
+        let store = await make()
+        store.send(.showMessage("문제가 생겼어요"))
+        #expect(store.state.snackbar?.text == "문제가 생겼어요")
     }
 }

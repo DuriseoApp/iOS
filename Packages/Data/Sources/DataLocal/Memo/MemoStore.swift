@@ -69,9 +69,36 @@ public struct MemoStore: Sendable {
         }
     }
 
+    // MARK: 상세
+
+    /// `GET /memos/{id}`·`PATCH` 응답을 상세로 저장한다
+    public func saveDetail(_ memo: Memo) async throws {
+        let payload = try Self.encoder.encode(memo)
+        try await database.writer.write { db in
+            try db.execute(sql: "INSERT OR REPLACE INTO memo_detail (id, payload) VALUES (?, ?)", arguments: [memo.id, payload])
+        }
+    }
+
+    /// 상세를 저장해 둔 메모인지 (D-160: 고정·즐겨찾기 뒤 이 메모만 다시 받는다)
+    public func hasDetail(id: String) async throws -> Bool {
+        try await database.writer.read { db in
+            try Bool.fetchOne(db, sql: "SELECT EXISTS(SELECT 1 FROM memo_detail WHERE id = ?)", arguments: [id]) ?? false
+        }
+    }
+
+    /// 상세가 있으면 상세, 없으면 고정 메모·목록에 저장된 값 (먼저 보여 줄 값). 어디에도 없으면 nil
+    public func observeDetail(id: String) -> AsyncStream<Memo?> {
+        observe(default: nil) { db in
+            let payload = try Data.fetchOne(db, sql: "SELECT payload FROM memo_detail WHERE id = ?", arguments: [id])
+                ?? Data.fetchOne(db, sql: "SELECT payload FROM memo_pinned WHERE id = ?", arguments: [id])
+                ?? Data.fetchOne(db, sql: "SELECT payload FROM memo_list WHERE id = ? LIMIT 1", arguments: [id])
+            return payload.flatMap { try? Self.decoder.decode(Memo.self, from: $0) }
+        }
+    }
+
     // MARK: 지우기
 
-    /// 서버에 없는 메모(404)를 모든 보기와 고정 메모에서 지운다 (D-121). 지운 보기의 개수도 줄인다
+    /// 서버에 없는 메모(404)·지운 메모를 모든 보기와 고정 메모, 상세에서 지운다 (D-121). 지운 보기의 개수도 줄인다
     public func delete(memoId id: String) async throws {
         try await database.writer.write { db in
             var wasFavorite = false
@@ -86,6 +113,7 @@ public struct MemoStore: Sendable {
                 try db.execute(sql: "UPDATE memo_meta SET favoriteCount = MAX(favoriteCount - 1, 0)")
             }
             try db.execute(sql: "DELETE FROM memo_pinned WHERE id = ?", arguments: [id])
+            try db.execute(sql: "DELETE FROM memo_detail WHERE id = ?", arguments: [id])
         }
     }
 

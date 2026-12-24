@@ -631,3 +631,29 @@ public extension DuriseoBoard {
         public static let pinnedGuideBottom: CGFloat = 4
     }
 }
+
+public extension DuriseoTextStyle {
+    /// 메모 상세 제목 24 / 1.35 / 700 / -0.01em (`MemoDetail.dc.html`)
+    static let memoDetailTitle = DuriseoTextStyle(size: 24, lineHeight: 32.4, weight: 700, letterSpacingEm: -0.01, relativeTo: .title2)
+    /// 메모 상세 본문 16 / 1.7
+    static let memoDetailBody = DuriseoTextStyle(size: 16, lineHeight: 27.2, weight: 400, relativeTo: .body)
+}
+
+/// 메모 상세의 보드 값 (`MemoDetail.dc.html`, SCREENS SCR-MEMO-03). 앱바·삭제 줄은 일정 상세(`EventDetail`)와 같다
+public extension DuriseoBoard {
+    enum MemoDetail {
+        /// 앱바 버튼: 폭 44·높이 48, [수정] 왼쪽 6·오른쪽 12
+        public static let toggleWidth: CGFloat = 44
+        public static let toggleHeight: CGFloat = 48
+        public static let editPadding = EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 12)
+        /// 본문: 위 4, 좌우 20, 아래 28, 묶음 사이 16, 제목과 작성자 줄 사이 10
+        public static let bodyPadding = EdgeInsets(top: 4, leading: 20, bottom: 28, trailing: 20)
+        public static let sectionGap: CGFloat = 16
+        public static let titleGap: CGFloat = 10
+        /// 작성자 줄: 점 7, 사이 6
+        public static let dot: CGFloat = 7
+        public static let metaGap: CGFloat = 6
+        /// 본문 위 구분선과 사이 16
+        public static let bodyTop: CGFloat = 16
+    }
+}

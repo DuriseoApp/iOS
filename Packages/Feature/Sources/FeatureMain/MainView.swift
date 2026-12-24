@@ -10,13 +10,14 @@ struct MainView: View {
     private let calendar: CalendarStore
     private let memo: MemoListStore
 
-    @State private var selected = MainTab.initial
+    @Binding private var selected: MainTab
     @Environment(\.scenePhase) private var scenePhase
 
     /// - Parameter isCovered: 전체 메뉴나 일정 화면이 위를 덮고 있는지. 걷히면 캘린더에 다시 들어온 것으로 본다 (FR-CAL-01 AC7)
-    init(calendar: CalendarStore, memo: MemoListStore, isCovered: Bool) {
+    init(calendar: CalendarStore, memo: MemoListStore, selected: Binding<MainTab>, isCovered: Bool) {
         self.calendar = calendar
         self.memo = memo
+        _selected = selected
         self.isCovered = isCovered
     }
 
