@@ -125,6 +125,11 @@ public final class MeRepositoryImpl: MeRepository {
         }
     }
 
+    /// 쓰기 응답이나 쓰기 뒤에 다시 읽은 `Me`를 저장한다 (이름·사진, 단위 8-1). 규칙은 `refreshMe`와 같다
+    func saveWritten(_ me: Me, requestedGeneration: Int) async {
+        await lock.run { await self.saveLocked(me, requestedGeneration: requestedGeneration) }
+    }
+
     /// 쓰기 응답 `Space`를 내 정보에 합친다 (`PATCH /space`, Android 결정 23)
     func apply(_ space: Space, requestedGeneration: Int) async {
         await lock.run {

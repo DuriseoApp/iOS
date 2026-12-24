@@ -5,11 +5,13 @@ import SwiftUI
 /// `onDismiss`가 nil이면 뒤 막을 눌러도 닫히지 않는다 (FR-COUPLE-03 AC4)
 public struct DuriseoBottomSheet<Content: View>: View {
     private let spacing: CGFloat
+    private let padding: EdgeInsets
     private let onDismiss: (() -> Void)?
     private let content: Content
 
-    public init(spacing: CGFloat, onDismiss: (() -> Void)?, @ViewBuilder content: () -> Content) {
+    public init(spacing: CGFloat, padding: EdgeInsets = DuriseoBoard.Sheet.padding, onDismiss: (() -> Void)?, @ViewBuilder content: () -> Content) {
         self.spacing = spacing
+        self.padding = padding
         self.onDismiss = onDismiss
         self.content = content()
     }
@@ -32,7 +34,7 @@ public struct DuriseoBottomSheet<Content: View>: View {
                     .accessibilityHidden(true)
                 content
             }
-            .padding(DuriseoBoard.Sheet.padding)
+            .padding(padding)
             .frame(maxWidth: .infinity)
             .background(
                 UnevenRoundedRectangle(topLeadingRadius: DuriseoRadius.xxl, topTrailingRadius: DuriseoRadius.xxl, style: .continuous)

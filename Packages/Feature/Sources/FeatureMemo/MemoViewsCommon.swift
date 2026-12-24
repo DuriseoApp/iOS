@@ -9,6 +9,7 @@ struct MemoPinCard: View {
     let memo: Memo
     let author: MemoAuthor
     let authorName: String
+    var authorPhoto: ProfilePhotoKey?
     let dateText: String
     /// 고정 메모 전체(SCR-MEMO-02)에는 별 버튼이 없다
     var showsFavorite = true
@@ -26,7 +27,8 @@ struct MemoPinCard: View {
                         letter: String(localized: author == .me ? "memo.author.me" : "memo.author.partner", bundle: .module),
                         color: author == .me ? personColors.me : personColors.partner,
                         size: Board.avatar,
-                        fontSize: Board.avatarFont
+                        fontSize: Board.avatarFont,
+                        photo: authorPhoto
                     )
                     Text(String(localized: "memo.meta \(authorName) \(dateText)", bundle: .module))
                         .duriseoTextStyle(.divider)

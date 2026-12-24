@@ -817,6 +817,234 @@
         }
       }
     },
+    "profile.edit.account": {
+      "comment": "SCR-SET-04 로그인 계정 줄 (D-148)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인 계정"
+          }
+        }
+      }
+    },
+    "profile.edit.account.both": {
+      "comment": "SCR-SET-04 로그인 계정: 둘 다 (D-148)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google · 카카오"
+          }
+        }
+      }
+    },
+    "profile.edit.account.guest": {
+      "comment": "SCR-SET-04 로그인 계정: 게스트 (D-148)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게스트"
+          }
+        }
+      }
+    },
+    "profile.edit.avatar.default": {
+      "comment": "SCR-SET-04 아바타 접근성 (보드)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 프로필 이미지"
+          }
+        }
+      }
+    },
+    "profile.edit.avatar.photo": {
+      "comment": "SCR-SET-04 아바타 접근성 (보드)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 프로필 사진"
+          }
+        }
+      }
+    },
+    "profile.edit.change": {
+      "comment": "SCR-SET-04 [사진 변경]",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 변경"
+          }
+        }
+      }
+    },
+    "profile.edit.changeButton": {
+      "comment": "SCR-SET-04 카메라 버튼 접근성 (보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로필 사진 변경"
+          }
+        }
+      }
+    },
+    "profile.edit.count %@ %@": {
+      "comment": "SCR-SET-04 글자 수 \"N / 10\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "profile.edit.help": {
+      "comment": "SCR-SET-04 이름 도움말 (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대 화면과 캘린더에 이 이름으로 보여요. 최대 10자."
+          }
+        }
+      }
+    },
+    "profile.edit.name": {
+      "comment": "SCR-SET-04 이름표",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름"
+          }
+        }
+      }
+    },
+    "profile.edit.nameError": {
+      "comment": "SCR-SET-04 이름 오류 (D-146)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름을 한 글자 이상 입력해 주세요."
+          }
+        }
+      }
+    },
+    "profile.edit.preview.emptyName": {
+      "comment": "SCR-SET-04 미리보기 이름이 비었을 때 (보드 previewName)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름 없음"
+          }
+        }
+      }
+    },
+    "profile.edit.preview.label": {
+      "comment": "SCR-SET-04 미리보기 접근성 (보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대에게 보이는 모습"
+          }
+        }
+      }
+    },
+    "profile.edit.preview.sub": {
+      "comment": "SCR-SET-04 미리보기 설명",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정 · 메모 작성자로 표시돼요"
+          }
+        }
+      }
+    },
+    "profile.edit.preview.title": {
+      "comment": "SCR-SET-04 미리보기",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대에게 이렇게 보여요"
+          }
+        }
+      }
+    },
+    "profile.edit.save": {
+      "comment": "SCR-SET-04 앱바 [저장] (D-146)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        }
+      }
+    },
+    "profile.edit.title": {
+      "comment": "SCR-SET-04 앱바 (ProfileEdit.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 프로필"
+          }
+        }
+      }
+    },
+    "profile.editProfile": {
+      "comment": "SCR-SET-01 프로필 카드 [내 프로필 수정] (Menu.dc.html)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 프로필 수정"
+          }
+        }
+      }
+    },
+    "profile.editProfile.avatar %@": {
+      "comment": "SCR-SET-01 내 아바타 접근성 (Menu.dc.html aria-label, D-149)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 프로필 수정: %@"
+          }
+        }
+      }
+    },
     "profile.editStartDate": {
       "comment": "FR-COUPLE-04",
       "extractionState": "manual",
@@ -897,6 +1125,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "아직 없음"
+          }
+        }
+      }
+    },
+    "profile.photo.badType": {
+      "comment": "FR-AUTH-07 AC7, D-147",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG나 PNG 사진만 쓸 수 있어요"
+          }
+        }
+      }
+    },
+    "profile.photo.tooLarge": {
+      "comment": "FR-AUTH-07 AC7, D-147",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10MB 이하의 사진을 골라 주세요"
+          }
+        }
+      }
+    },
+    "profile.sheet.album": {
+      "comment": "SCR-SET-04 사진 시트",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앨범에서 선택"
+          }
+        }
+      }
+    },
+    "profile.sheet.camera": {
+      "comment": "SCR-SET-04 사진 시트",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 찍기"
+          }
+        }
+      }
+    },
+    "profile.sheet.cancel": {
+      "comment": "SCR-SET-04 사진 시트",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
+          }
+        }
+      }
+    },
+    "profile.sheet.default": {
+      "comment": "SCR-SET-04 사진 시트",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 이미지로 변경"
+          }
+        }
+      }
+    },
+    "profile.sheet.title": {
+      "comment": "SCR-SET-04 사진 시트 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로필 사진"
           }
         }
       }

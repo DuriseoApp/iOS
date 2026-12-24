@@ -25,6 +25,7 @@ final class AppContainer {
     let anniversaries: AnniversaryRepositoryImpl
     let memos: MemoRepositoryImpl
     let notifications: NotificationRepositoryImpl
+    let profile: ProfileRepositoryImpl
 
     init(bundle: Bundle = .main) {
         config = AppConfig(infoDictionary: bundle.infoDictionary ?? [:])
@@ -56,13 +57,14 @@ final class AppContainer {
         notifications = NotificationRepositoryImpl(remote: NotificationAPI(client: apiClient), store: NotificationStore(database: database), generation: generation, networkMonitor: networkMonitor, clock: clock)
         memos = MemoRepositoryImpl(remote: MemoAPI(client: apiClient), store: MemoStore(database: database), generation: generation, networkMonitor: networkMonitor)
         events = EventRepositoryImpl(remote: EventAPI(client: apiClient), store: EventStore(database: database), generation: generation, networkMonitor: networkMonitor)
+        profile = ProfileRepositoryImpl(remote: ProfileAPI(client: apiClient), me: me, photos: ProfilePhotoStore(database: database), network: networkMonitor, generation: generation)
 
         socialSignIn = LiveSocialSignIn(config: config)
         socialSignIn.configure()
     }
 
     var mainDependencies: MainDependencies {
-        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, couple: couple, events: events, anniversaries: anniversaries, memos: memos, notifications: notifications, tutorial: TutorialStore(), socialSignIn: socialSignIn)
+        MainDependencies(networkMonitor: networkMonitor, clock: clock, auth: auth, me: me, couple: couple, events: events, anniversaries: anniversaries, memos: memos, notifications: notifications, profile: profile, tutorial: TutorialStore(), socialSignIn: socialSignIn)
     }
 
     /// 앱 지원 폴더의 DB. 열지 못하면(디스크 문제) 메모리 DB로 돌고 오프라인 보기만 안 된다

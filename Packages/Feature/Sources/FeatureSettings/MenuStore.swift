@@ -39,6 +39,8 @@ public struct MenuState: Equatable, Sendable {
 public enum MenuIntent: Sendable {
     case appeared
     case tapAccount
+    /// 프로필 카드 [내 프로필 수정]·내 아바타 연필 배지 (D-149)
+    case tapEditProfile
     case tapColors
     /// 연결 정보 행. 게스트는 커플 연결(게스트 모양)로 (FR-AUTH-04 AC2)
     case tapConnection
@@ -56,6 +58,8 @@ public enum MenuIntent: Sendable {
 
 public enum MenuEffect: Equatable, Sendable, CaseIterable {
     case openAccount
+    /// SCR-SET-04
+    case openProfileEdit
     case openColors
     case openConnectionInfo
     /// SCR-COUPLE-01 (뒤로 버튼 있음, D-96)
@@ -100,6 +104,8 @@ public final class MenuStore {
             refresh()
         case .tapAccount:
             effectContinuation.yield(.openAccount)
+        case .tapEditProfile:
+            effectContinuation.yield(.openProfileEdit)
         case .tapColors:
             effectContinuation.yield(.openColors)
         case .tapConnection:

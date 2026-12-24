@@ -4,7 +4,7 @@ import FeatureCouple
 import FeatureSettings
 import SwiftUI
 
-/// 전체 메뉴(SCR-SET-01) 흐름: 계정, 우리 색상(SCR-SET-03), 연결 정보, 커플 연결(SCR-COUPLE-01~03).
+/// 전체 메뉴(SCR-SET-01) 흐름: 계정, 내 프로필(SCR-SET-04), 우리 색상(SCR-SET-03), 연결 정보, 커플 연결(SCR-COUPLE-01~03).
 /// 기능 모듈끼리는 서로 모르므로 이동은 여기서 잇는다 (docs/ARCHITECTURE.md 1장)
 struct MenuFlowView: View {
     enum Outcome: Equatable {
@@ -17,6 +17,8 @@ struct MenuFlowView: View {
 
     private enum Destination: Hashable {
         case account
+        /// SCR-SET-04 내 프로필 (단위 8-1)
+        case profileEdit
         case colors
         case connectionInfo
         case coupleConnect
@@ -47,6 +49,7 @@ struct MenuFlowView: View {
             for await effect in menu.effects {
                 switch effect {
                 case .openAccount: path.append(.account)
+                case .openProfileEdit: path.append(.profileEdit)
                 case .openColors: path.append(.colors)
                 case .openConnectionInfo: path.append(.connectionInfo)
                 case .openCoupleConnect: path.append(.coupleConnect)
@@ -58,7 +61,7 @@ struct MenuFlowView: View {
     }
 
     private var settings: SettingsDependencies {
-        SettingsDependencies(auth: dependencies.auth, me: dependencies.me, couple: dependencies.couple, socialSignIn: dependencies.socialSignIn, clock: dependencies.clock)
+        SettingsDependencies(auth: dependencies.auth, me: dependencies.me, couple: dependencies.couple, profile: dependencies.profile, socialSignIn: dependencies.socialSignIn, clock: dependencies.clock)
     }
 
     private func pop() {
@@ -77,6 +80,8 @@ struct MenuFlowView: View {
                 case .requestSocialToken: break
                 }
             }
+        case .profileEdit:
+            ProfileEditView(dependencies: settings) { pop() }
         case .colors:
             ColorSettingsView(dependencies: settings) { pop() }
         case .connectionInfo:

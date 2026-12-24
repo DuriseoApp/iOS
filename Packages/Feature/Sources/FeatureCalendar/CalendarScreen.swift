@@ -57,7 +57,7 @@ struct CalendarScreen: View {
         HStack(spacing: 0) {
             if let me = state.me {
                 if state.isCouple {
-                    coupleTitle
+                    coupleTitle(me)
                 } else {
                     soloTitle(me)
                 }
@@ -84,11 +84,11 @@ struct CalendarScreen: View {
         .frame(height: DuriseoSize.appBar)
     }
 
-    private var coupleTitle: some View {
+    private func coupleTitle(_ me: Me) -> some View {
         HStack(spacing: Board.titleGap) {
             HStack(spacing: -Board.avatarOverlap) {
-                avatar("calendar.avatar.me", personColors.me)
-                avatar("calendar.avatar.partner", personColors.partner)
+                avatar("calendar.avatar.me", personColors.me, photo: .mine(me))
+                avatar("calendar.avatar.partner", personColors.partner, photo: .partner(me))
             }
             if let days = state.daysTogether {
                 titleLink(title: "calendar.title.couple", link: String(localized: "calendar.dday \(String(days))", bundle: .module)) {
@@ -105,7 +105,7 @@ struct CalendarScreen: View {
 
     private func soloTitle(_ me: Me) -> some View {
         HStack(spacing: Board.titleGap) {
-            avatar("calendar.avatar.me", personColors.me)
+            avatar("calendar.avatar.me", personColors.me, photo: .mine(me))
             titleLink(title: "calendar.title.solo", link: String(localized: "calendar.anniversaryLink", bundle: .module)) {
                 send(.tapAnniversaries)
             }
@@ -113,8 +113,9 @@ struct CalendarScreen: View {
         }
     }
 
-    private func avatar(_ letter: String.LocalizationValue, _ color: TokenColor) -> some View {
-        DuriseoAvatar(letter: String(localized: letter, bundle: .module), color: color, size: Board.avatar, fontSize: Board.avatarFont)
+    /// 사진이 있으면 사진으로 채운다 (FR-AUTH-07 AC3)
+    private func avatar(_ letter: String.LocalizationValue, _ color: TokenColor, photo: ProfilePhotoKey?) -> some View {
+        DuriseoAvatar(letter: String(localized: letter, bundle: .module), color: color, size: Board.avatar, fontSize: Board.avatarFont, photo: photo)
             .overlay(Circle().strokeBorder(DuriseoColor.surface0, lineWidth: Board.avatarRing).padding(-Board.avatarRing))
     }
 

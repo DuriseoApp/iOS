@@ -87,6 +87,7 @@ struct MemoListScreen: View {
                     memo: memo,
                     author: state.author(of: memo),
                     authorName: state.authorName(of: memo),
+                    authorPhoto: state.authorPhoto(of: memo),
                     dateText: state.dateText(of: memo),
                     onTap: { send(.tapMemo(memo)) },
                     onTogglePin: { send(.togglePin(memo)) },

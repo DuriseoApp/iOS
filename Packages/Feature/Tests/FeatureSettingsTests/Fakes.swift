@@ -130,3 +130,41 @@ final class FixedClock: AppClock, @unchecked Sendable {
     func advance(_ seconds: TimeInterval) { value.withLock { $0 = $0.addingTimeInterval(seconds) } }
 }
 
+
+/// 가짜 프로필 리포지토리 (단위 8-1). 부른 순서를 기록하고, 단계별로 정한 오류를 던진다
+final class FakeProfileRepository: ProfileRepository, @unchecked Sendable {
+    struct State {
+        var calls: [String] = []
+        var errors: [String: DataError] = [:]
+    }
+    private let state = OSAllocatedUnfairLock(initialState: State())
+
+    var calls: [String] { state.withLock { $0.calls } }
+
+    func fail(_ key: String, with error: DataError?) {
+        state.withLock { $0.errors[key] = error }
+    }
+
+    private func record(_ call: String, key: String) throws(DataError) {
+        let error = state.withLock { s -> DataError? in
+            s.calls.append(call)
+            return s.errors[key]
+        }
+        if let error { throw error }
+    }
+
+    func updateNickname(_ nickname: String) async throws(DataError) { try record("nickname \(nickname)", key: "nickname") }
+    func uploadPhoto(_ jpegOrPng: Data, mimeType: String) async throws(DataError) { try record("upload \(mimeType)", key: "upload") }
+    func deletePhoto() async throws(DataError) { try record("delete", key: "delete") }
+    func photo(_ key: ProfilePhotoKey) async -> Data? { nil }
+}
+
+/// 고른 사진을 그대로 통과시키거나 정한 결과를 돌려준다
+struct FakePhotoPreparer: PhotoPreparing {
+    var result: (@Sendable (Data) -> PhotoPrepareResult)?
+
+    func prepare(_ data: Data) async -> PhotoPrepareResult {
+        if let result { return result(data) }
+        return .ready(PickedPhoto(data: data, mimeType: "image/jpeg", preview: nil))
+    }
+}

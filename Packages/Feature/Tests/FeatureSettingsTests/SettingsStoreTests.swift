@@ -50,7 +50,7 @@ struct MenuStoreTests {
     @Test("FR-SET-01 AC3 iOS 전체 메뉴에는 알림 설정 행이 없다")
     func noNotificationRow() {
         // 전체 메뉴에서 갈 수 있는 곳은 계정뿐이고 알림 설정(SCR-SET-02)으로 가는 효과가 없다
-        #expect(MenuEffect.allCases == [.openAccount, .openColors, .openConnectionInfo, .openCoupleConnect, .close, .signedOut])
+        #expect(MenuEffect.allCases == [.openAccount, .openProfileEdit, .openColors, .openConnectionInfo, .openCoupleConnect, .close, .signedOut])
     }
 
     @Test("FR-AUTH-05 AC1 로그아웃을 확인하면 로그아웃하고 시작 화면으로 간다")
@@ -237,5 +237,17 @@ struct AccountStoreTests {
         store.send(.socialTokenReceived(.google, "g"))
         await store.waitForTasks()
         #expect(store.state.snackbar?.text == "인터넷 연결이 필요해요")
+    }
+}
+
+@MainActor
+@Suite("전체 메뉴 프로필 카드 (SCR-SET-01, D-149)")
+struct MenuProfileCardTests {
+    @Test("FR-AUTH-07 [내 프로필 수정]·연필 배지는 SCR-SET-04로 간다")
+    func editProfile() async {
+        let store = MenuStore(auth: FakeAuthRepository(signedIn: true), me: FakeMeRepository(me: SampleMe.make(guest: false)), couple: FakeCoupleRepository(), clock: FixedClock(Date(timeIntervalSince1970: 1_792_218_600)))
+        store.send(.tapEditProfile)
+        var iterator = store.effects.makeAsyncIterator()
+        #expect(await iterator.next() == .openProfileEdit)
     }
 }

@@ -8,13 +8,15 @@ public struct SettingsDependencies: Sendable {
     public let auth: any AuthRepository
     public let me: any MeRepository
     public let couple: any CoupleRepository
+    public let profile: any ProfileRepository
     public let socialSignIn: any SocialSignIn
     public let clock: any AppClock
 
-    public init(auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, socialSignIn: any SocialSignIn, clock: any AppClock) {
+    public init(auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, profile: any ProfileRepository, socialSignIn: any SocialSignIn, clock: any AppClock) {
         self.auth = auth
         self.me = me
         self.couple = couple
+        self.profile = profile
         self.socialSignIn = socialSignIn
         self.clock = clock
     }

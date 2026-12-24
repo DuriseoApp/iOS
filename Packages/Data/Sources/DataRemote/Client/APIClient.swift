@@ -35,6 +35,11 @@ public final class APIClient: Sendable {
         }
     }
 
+    /// 본문을 바이트 그대로 받는 요청 (프로필 사진 `image/jpeg`)
+    public func data(_ request: APIRequest) async throws(DataError) -> Data {
+        try await perform(request)
+    }
+
     /// 본문이 없거나 읽지 않는 요청 (204 등)
     public func send(_ request: APIRequest) async throws(DataError) {
         _ = try await perform(request)
@@ -140,7 +145,9 @@ public final class APIClient: Sendable {
             return
         }
         let headers = (request.allHTTPHeaderFields ?? [:]).sorted { $0.key < $1.key }.map { "\($0.key): \($0.value)" }.joined(separator: ", ")
-        let body = request.httpBody.map { String(decoding: $0, as: UTF8.self) } ?? ""
+        // 사진 올리기(multipart)는 본문 대신 크기만 남긴다
+        let isMultipart = request.value(forHTTPHeaderField: "Content-Type")?.hasPrefix("multipart/") == true
+        let body = request.httpBody.map { isMultipart ? "<\($0.count) bytes multipart>" : String(decoding: $0, as: UTF8.self) } ?? ""
         log("\(line) \(request.url?.query ?? "") [\(headers)] \(body)")
     }
 
@@ -150,6 +157,12 @@ public final class APIClient: Sendable {
             log(line)
             return
         }
-        log("\(line) \(String(decoding: data, as: UTF8.self))")
+        // 사진 같은 바이너리 본문은 크기만 남긴다
+        let contentType = response.value(forHTTPHeaderField: "Content-Type") ?? ""
+        if contentType.hasPrefix("image/") {
+            log("\(line) <\(data.count) bytes \(contentType)>")
+        } else {
+            log("\(line) \(String(decoding: data, as: UTF8.self))")
+        }
     }
 }
