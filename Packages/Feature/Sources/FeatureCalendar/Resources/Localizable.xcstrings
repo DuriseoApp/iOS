@@ -409,6 +409,18 @@
         }
       }
     },
+    "calendar.notifications.unread": {
+      "comment": "SCR-CAL-01 알림 버튼 접근성 이름 (안 읽은 알림이 있을 때, design-system \"안 읽음 점\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림, 안 읽은 알림 있음"
+          }
+        }
+      }
+    },
     "calendar.previousMonth": {
       "comment": "SCR-CAL-01 이전 달 버튼",
       "extractionState": "manual",

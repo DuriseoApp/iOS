@@ -94,6 +94,20 @@ public final class DuriseoDatabase: Sendable {
                 table.column("payload", .blob).notNull()
             }
         }
+        migrator.registerMigration("v6-notification") { db in
+            try db.create(table: "notification_list") { table in
+                table.primaryKey("position", .integer)
+                table.column("id", .text).notNull().indexed()
+                table.column("createdAt", .double).notNull()
+                table.column("read", .boolean).notNull()
+                table.column("payload", .blob).notNull()
+            }
+            try db.create(table: "notification_meta") { table in
+                table.primaryKey("key", .text)
+                table.column("text", .text)
+                table.column("number", .integer)
+            }
+        }
         return migrator
     }
 

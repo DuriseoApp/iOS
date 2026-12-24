@@ -21,7 +21,7 @@ private func me(couple: Bool) -> Me {
 
 @MainActor
 private func make(_ tutorial: FakeTutorialRepository, appear: Bool = true) -> CalendarStore {
-    let store = CalendarStore(me: FakeMeRepository(me: me(couple: true)), events: FakeEventRepository(), anniversaries: FakeAnniversaryRepository(), couple: FakeCoupleRepository(), tutorial: tutorial, clock: FixedClock(now), timeZone: { seoul })
+    let store = CalendarStore(me: FakeMeRepository(me: me(couple: true)), events: FakeEventRepository(), anniversaries: FakeAnniversaryRepository(), notifications: FakeNotificationRepository(), couple: FakeCoupleRepository(), tutorial: tutorial, clock: FixedClock(now), timeZone: { seoul })
     if appear { store.send(.appeared) }
     return store
 }

@@ -408,3 +408,59 @@ final class FakeMemoRepository: MemoRepository, @unchecked Sendable {
 
     func delete(id: String) async throws(DataError) { try write("delete \(id)") }
 }
+
+final class FakeNotificationRepository: NotificationRepository, @unchecked Sendable {
+    struct State {
+        var page: NotificationPage = .empty
+        var unread = 0
+        var calls: [String] = []
+        var pageWatchers: [AsyncStream<NotificationPage>.Continuation] = []
+        var unreadWatchers: [AsyncStream<Int>.Continuation] = []
+    }
+
+    let lock = OSAllocatedUnfairLock(initialState: State())
+
+    init(_ items: [AppNotification] = [], hasMore: Bool = false, unread: Int = 0) {
+        lock.withLock {
+            $0.page = NotificationPage(items: items, hasMore: hasMore)
+            $0.unread = unread
+        }
+    }
+
+    var calls: [String] { lock.withLock { $0.calls } }
+
+    /// 기기 저장소의 안 읽은 개수가 바뀐 것처럼 알린다
+    func emitUnread(_ count: Int) {
+        let watchers = lock.withLock { s -> [AsyncStream<Int>.Continuation] in
+            s.unread = count
+            return s.unreadWatchers
+        }
+        watchers.forEach { $0.yield(count) }
+    }
+
+    func observe() -> AsyncStream<NotificationPage> {
+        AsyncStream { continuation in
+            let page = lock.withLock { s -> NotificationPage in
+                s.pageWatchers.append(continuation)
+                return s.page
+            }
+            continuation.yield(page)
+        }
+    }
+
+    func refresh() async throws(DataError) { lock.withLock { $0.calls.append("refresh") } }
+    func loadMore() async throws(DataError) { lock.withLock { $0.calls.append("more") } }
+
+    func observeUnreadCount() -> AsyncStream<Int> {
+        AsyncStream { continuation in
+            let count = lock.withLock { s -> Int in
+                s.unreadWatchers.append(continuation)
+                return s.unread
+            }
+            continuation.yield(count)
+        }
+    }
+
+    func refreshUnreadCount() async { lock.withLock { $0.calls.append("count") } }
+    func markRead(id: String) async { lock.withLock { $0.calls.append("read \(id)") } }
+}

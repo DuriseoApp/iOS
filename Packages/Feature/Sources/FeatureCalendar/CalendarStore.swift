@@ -16,6 +16,8 @@ public struct CalendarState: Equatable, Sendable {
     public var events: [Event] = []
     /// 기기에 저장된 그 달 근처의 기념일 (서버 순서 그대로, 같은 날 순서 Q-15)
     public var anniversaries: [AnniversaryOccurrence] = []
+    /// 안 읽은 알림 개수. 0보다 크면 알림 버튼에 점 (FR-CAL-01 AC4, FR-NOTI-05 AC7)
+    public var unreadNotifications = 0
     public var timeZone: TimeZone
     public var isMonthPickerOpen = false
     public var isStartDatePickerOpen = false
@@ -142,6 +144,8 @@ public enum CalendarEffect: Equatable, Sendable {
     case openAnniversaries
     case openEvent(String)
     case newEvent(LocalDate)
+    /// SCR-NOTI-01 (앱바 알림 버튼)
+    case openNotifications
 }
 
 @MainActor @Observable
@@ -152,6 +156,7 @@ public final class CalendarStore {
     private let meRepository: any MeRepository
     private let events: any EventRepository
     private let anniversaryRepository: any AnniversaryRepository
+    private let notifications: any NotificationRepository
     private let couple: any CoupleRepository
     private let tutorial: any TutorialRepository
     private let clock: any AppClock
@@ -160,6 +165,7 @@ public final class CalendarStore {
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var meTask: Task<Void, Never>?
     @ObservationIgnored private var monthTask: Task<Void, Never>?
+    @ObservationIgnored private var unreadTask: Task<Void, Never>?
     @ObservationIgnored private var anniversaryTask: Task<Void, Never>?
     /// 처음 만난 날이 바뀌면 자동 기념일이 바뀌어 다시 불러온다 (FR-ANNIV-02 AC3)
     @ObservationIgnored private var lastStartDate: LocalDate??
@@ -168,10 +174,11 @@ public final class CalendarStore {
     @ObservationIgnored private var isVisible = false
     @ObservationIgnored private var tutorialReplayRequested = false
 
-    public init(me: any MeRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock, timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
+    public init(me: any MeRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, notifications: any NotificationRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock, timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
         meRepository = me
         self.events = events
         anniversaryRepository = anniversaries
+        self.notifications = notifications
         self.couple = couple
         self.tutorial = tutorial
         self.clock = clock
@@ -186,6 +193,7 @@ public final class CalendarStore {
         meTask?.cancel()
         monthTask?.cancel()
         anniversaryTask?.cancel()
+        unreadTask?.cancel()
         effectContinuation.finish()
     }
 
@@ -196,11 +204,14 @@ public final class CalendarStore {
             startObservingMe()
             if monthTask == nil { observeMonth() }
             refreshMonth()
+            // 캘린더가 보일 때·앱으로 돌아올 때 안 읽은 개수를 다시 받는다 (Q-27, 알림 목록이 닫힐 때도)
+            refreshUnreadCount()
             isVisible = true
             evaluateTutorial()
         case .becameActive:
             updateToday()
             refreshMonth()
+            refreshUnreadCount()
         case .selectDay(let day):
             guard CalendarMonth.containing(day) == state.month else { return }
             state.selected = day
@@ -257,7 +268,7 @@ public final class CalendarStore {
         case .tapAnniversaries:
             effectContinuation.yield(.openAnniversaries)
         case .tapNotifications:
-            break
+            effectContinuation.yield(.openNotifications)
         case .snackbarDismissed:
             state.snackbar = nil
         }
@@ -300,6 +311,21 @@ public final class CalendarStore {
         state.anniversaries = []
         observeMonth()
         refreshMonth()
+    }
+
+    private func refreshUnreadCount() {
+        if unreadTask == nil {
+            let stream = notifications.observeUnreadCount()
+            unreadTask = Task { [weak self] in
+                for await count in stream {
+                    self?.state.unreadNotifications = count
+                }
+            }
+        }
+        let notifications = self.notifications
+        tasks.append(Task {
+            await notifications.refreshUnreadCount()
+        })
     }
 
     private func startObservingMe() {

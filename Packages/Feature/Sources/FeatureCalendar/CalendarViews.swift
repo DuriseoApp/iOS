@@ -8,14 +8,16 @@ public struct CalendarDependencies: Sendable {
     public let me: any MeRepository
     public let events: any EventRepository
     public let anniversaries: any AnniversaryRepository
+    public let notifications: any NotificationRepository
     public let couple: any CoupleRepository
     public let tutorial: any TutorialRepository
     public let clock: any AppClock
 
-    public init(me: any MeRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock) {
+    public init(me: any MeRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, notifications: any NotificationRepository, couple: any CoupleRepository, tutorial: any TutorialRepository, clock: any AppClock) {
         self.me = me
         self.events = events
         self.anniversaries = anniversaries
+        self.notifications = notifications
         self.couple = couple
         self.tutorial = tutorial
         self.clock = clock
@@ -23,7 +25,7 @@ public struct CalendarDependencies: Sendable {
 
     @MainActor
     public func makeStore() -> CalendarStore {
-        CalendarStore(me: me, events: events, anniversaries: anniversaries, couple: couple, tutorial: tutorial, clock: clock)
+        CalendarStore(me: me, events: events, anniversaries: anniversaries, notifications: notifications, couple: couple, tutorial: tutorial, clock: clock)
     }
 }
 

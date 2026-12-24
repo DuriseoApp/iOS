@@ -1,0 +1,174 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "notification.deleted.event": {
+      "comment": "대상 일정이 지워진 알림을 눌렀을 때 (FR-NOTI-05 AC5, D-43)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제된 일정이에요"
+          }
+        }
+      }
+    },
+    "notification.deleted.memo": {
+      "comment": "대상 메모가 지워진 알림을 눌렀을 때 (FR-NOTI-05 AC5, D-43)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제된 메모예요"
+          }
+        }
+      }
+    },
+    "notification.empty": {
+      "comment": "SCR-NOTI-01 빈 화면 (보드 NotificationsEmpty)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 30일 동안 받은 알림이 없어요"
+          }
+        }
+      }
+    },
+    "notification.guide": {
+      "comment": "SCR-NOTI-01 안내 줄 (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 30일 알림이에요. 누르면 관련 화면으로 가요."
+          }
+        }
+      }
+    },
+    "notification.meta %@ %@": {
+      "comment": "알림 행 \"종류 이름 · 받은 시각\"",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "notification.title": {
+      "comment": "SCR-NOTI-01 앱바",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림"
+          }
+        }
+      }
+    },
+    "notification.type.anniversary": {
+      "comment": "종류 이름 ANNIVERSARY (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기념일"
+          }
+        }
+      }
+    },
+    "notification.type.coupleLinked": {
+      "comment": "종류 이름 COUPLE_LINKED (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결"
+          }
+        }
+      }
+    },
+    "notification.type.coupleUnlinked": {
+      "comment": "종류 이름 COUPLE_UNLINKED (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 해제"
+          }
+        }
+      }
+    },
+    "notification.type.eventReminder": {
+      "comment": "종류 이름 EVENT_REMINDER (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정 알림"
+          }
+        }
+      }
+    },
+    "notification.type.memoPinned": {
+      "comment": "종류 이름 MEMO_PINNED (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모 고정"
+          }
+        }
+      }
+    },
+    "notification.type.partnerEvent": {
+      "comment": "종류 이름 PARTNER_CREATED + 일정 (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대 일정 추가"
+          }
+        }
+      }
+    },
+    "notification.type.partnerMemo": {
+      "comment": "종류 이름 PARTNER_CREATED + 메모 (D-157)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상대 메모 추가"
+          }
+        }
+      }
+    },
+    "notification.unread %@": {
+      "comment": "안 읽은 알림 행 접근성 이름 앞부분 (보드 aria-label \"안 읽음, ...\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "안 읽음, %@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

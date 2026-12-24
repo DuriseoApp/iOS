@@ -5,6 +5,7 @@ import FeatureAuth
 import FeatureAnniversary
 import FeatureCalendar
 import FeatureMemo
+import FeatureNotification
 import FeatureCouple
 import FeatureSettings
 import SwiftUI
@@ -19,10 +20,11 @@ public struct MainDependencies: Sendable {
     public let events: any EventRepository
     public let anniversaries: any AnniversaryRepository
     public let memos: any MemoRepository
+    public let notifications: any NotificationRepository
     public let tutorial: any TutorialRepository
     public let socialSignIn: any SocialSignIn
 
-    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, memos: any MemoRepository, tutorial: any TutorialRepository, socialSignIn: any SocialSignIn) {
+    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, memos: any MemoRepository, notifications: any NotificationRepository, tutorial: any TutorialRepository, socialSignIn: any SocialSignIn) {
         self.networkMonitor = networkMonitor
         self.clock = clock
         self.auth = auth
@@ -31,6 +33,7 @@ public struct MainDependencies: Sendable {
         self.events = events
         self.anniversaries = anniversaries
         self.memos = memos
+        self.notifications = notifications
         self.tutorial = tutorial
         self.socialSignIn = socialSignIn
     }
@@ -43,12 +46,16 @@ public struct MainDependencies: Sendable {
         AnniversaryDependencies(me: me, anniversaries: anniversaries, couple: couple, clock: clock)
     }
 
+    var notificationDependencies: NotificationDependencies {
+        NotificationDependencies(notifications: notifications, events: events, memos: memos, network: networkMonitor, clock: clock)
+    }
+
     var memoDependencies: MemoDependencies {
         MemoDependencies(me: me, memos: memos, clock: clock)
     }
 
     var calendarDependencies: CalendarDependencies {
-        CalendarDependencies(me: me, events: events, anniversaries: anniversaries, couple: couple, tutorial: tutorial, clock: clock)
+        CalendarDependencies(me: me, events: events, anniversaries: anniversaries, notifications: notifications, couple: couple, tutorial: tutorial, clock: clock)
     }
 }
 
