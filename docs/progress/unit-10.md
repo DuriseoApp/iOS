@@ -1,6 +1,6 @@
 # 단위 10: 광고·빌드
 
-> 브랜치: `feat/10-ads` · PR: (draft 뒤 채움) · 상태: 진행 중
+> 브랜치: `feat/10-ads` · PR: https://github.com/DuriseoApp/iOS/pull/19 · 상태: PR 완료
 > 기준: PRD v0.24(D-193·D-195), SCREENS.md 공통 "광고"(캔버스 버전 53), API 변경 없음
 
 ## 범위
@@ -38,13 +38,18 @@
 
 ## 다음 단계용 메모
 
--
+- CoreAds: `AdsSettings`(환경값 `\.adsSettings`, 기본 꺼짐), `AdInterleave`, `NativeAdSlots`(화면 `@State`, 자리별 받는 중·받음·실패), `NativeAdCardView`(UIKit `NativeAdView`, 한 줄·큰 카드), `NativeAdRow`·`NativeAdLargeCard`·`BannerAdBar`(SwiftUI), `AdsSDK.startIfEnabled`.
+- SDK 13의 Swift 이름은 대부분 GAD 접두어가 없지만 `GADAdLoaderOptions`는 그대로다. 배너 크기는 `largeAnchoredAdaptiveBanner(width:)`(옛 `currentOrientation…`은 사용 중단).
+- 앱: `AppContainer.adsSettings` → `RootView`에 환경값, 실행 때 `AdsSDK.startIfEnabled`. 미리보기·테스트는 기본값이라 광고가 없다.
 
 ## 리뷰 기록
 
 | 회차 | Critical | Major | 비고 |
 | --- | --- | --- | --- |
+| 1 (리드 diff) | 0 | 0 | 리뷰어 없이 리드가 확인 (사용자 지시, 토큰 절약). 배너가 창에 붙기 전 배치면 요청을 놓칠 수 있어 `didMoveToWindow` 추가, 배너 광고 화면을 맨 위 화면에서 열게 고침, 사용 중단 API 교체 |
 
 ## 남은 일
 
--
+- 맥에서 확인: Debug에서 메모 5개 뒤·10개 뒤 테스트 광고, 기념일 큰 카드(영상), 전체 메뉴 배너(받은 뒤 나타남, 앱 정보 카드가 가려지지 않음), 하위 화면에 배너 없음, NoAdsDebug에 광고 자리 없음, 비행기 모드에서 빈 자리 없음, VoiceOver가 "광고"를 먼저 읽는지, 큰 글씨
+- 광고 카드·배너를 디자인 이미지(`SCR-MEMO-01--ad.png`, `SCR-ANNIV-01--ad.png`, `SCR-SET-01--ad.png`)와 비교하기
+- AdMob 콘솔(사람): iOS 앱과 광고 단위 3개, 배너 자동 새로고침 끄기, `Secrets.xcconfig`의 `DURISEO_ADMOB_*` (`docs/SETUP.md` 4장). `app-ads.txt`와 App Store 개인정보("추적하지 않음")는 출시 단위
