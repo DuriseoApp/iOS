@@ -265,6 +265,42 @@
         }
       }
     },
+    "appInfo.label": {
+      "comment": "SCR-SET-01 앱 정보 카드 접근성 (보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 정보"
+          }
+        }
+      }
+    },
+    "appInfo.name": {
+      "comment": "SCR-SET-01 앱 정보 카드 앱 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "둘이서"
+          }
+        }
+      }
+    },
+    "appInfo.version %@ %@": {
+      "comment": "SCR-SET-01 앱 정보 카드 버전 (보드 \"버전 1.0.0 (100)\")",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버전 %1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "colors.done": {
       "comment": "SCREENS SCR-SET-03, 보드 ColorSettings.dc.html",
       "extractionState": "manual",
@@ -741,6 +777,150 @@
           "stringUnit": {
             "state": "translated",
             "value": "연결을 해제하면 두 사람 모두 빈 화면에서 다시 시작해요. 함께 쓴 기록은 30일 동안 보관되고, 그 안에 둘이 다시 연결하면 그대로 돌아와요."
+          }
+        }
+      }
+    },
+    "contact.body.appVersion %@": {
+      "comment": "문의 메일 본문 첫째 줄 (D-150)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 버전: %@"
+          }
+        }
+      }
+    },
+    "contact.body.deviceModel %@": {
+      "comment": "문의 메일 본문 셋째 줄 (D-150)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 모델: %@"
+          }
+        }
+      }
+    },
+    "contact.body.osVersion %@": {
+      "comment": "문의 메일 본문 둘째 줄, iOS (FR-SET-02 AC6)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 버전: %@"
+          }
+        }
+      }
+    },
+    "contact.dialog.body": {
+      "comment": "메일 앱 없음 다이얼로그 (D-150)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아래 주소로 메일을 보내 주세요."
+          }
+        }
+      }
+    },
+    "contact.dialog.close": {
+      "comment": "메일 앱 없음 다이얼로그 (D-150)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    },
+    "contact.dialog.copy": {
+      "comment": "메일 앱 없음 다이얼로그 [복사] (D-159)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복사"
+          }
+        }
+      }
+    },
+    "contact.dialog.title": {
+      "comment": "메일 앱 없음 다이얼로그 (D-150)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메일 앱을 열 수 없어요"
+          }
+        }
+      }
+    },
+    "contact.subject": {
+      "comment": "문의 메일 제목 (FR-SET-02 AC1)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[둘이서 문의]"
+          }
+        }
+      }
+    },
+    "licenses.collapsed": {
+      "comment": "SCR-SET-05 행 접힘 상태 (D-159)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "접힘"
+          }
+        }
+      }
+    },
+    "licenses.expanded": {
+      "comment": "SCR-SET-05 행 펼침 상태 (D-159)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "펼쳐짐"
+          }
+        }
+      }
+    },
+    "licenses.row %@ %@": {
+      "comment": "SCR-SET-05 행 접근성 \"이름, 라이선스\" (보드 aria-label)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "licenses.title": {
+      "comment": "SCR-SET-05 앱바",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오픈소스 라이선스"
           }
         }
       }
@@ -1357,6 +1537,18 @@
         }
       }
     },
+    "settings.contact": {
+      "comment": "SCR-SET-01 정보 (FR-SET-02 AC1)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문의하기"
+          }
+        }
+      }
+    },
     "settings.guestBanner.action": {
       "comment": "FR-AUTH-04 AC1 게스트 배너 버튼 (SCREENS SCR-SET-01, 보드 Menu.dc.html)",
       "extractionState": "manual",
@@ -1393,6 +1585,18 @@
         }
       }
     },
+    "settings.licenses": {
+      "comment": "SCR-SET-01 정보 → SCR-SET-05 (FR-SET-02 AC3)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오픈소스 라이선스"
+          }
+        }
+      }
+    },
     "settings.section.deco": {
       "comment": "SCREENS SCR-SET-01, 보드 Menu.dc.html 99행",
       "extractionState": "manual",
@@ -1401,6 +1605,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "꾸미기"
+          }
+        }
+      }
+    },
+    "settings.section.info": {
+      "comment": "SCR-SET-01 섹션 제목 (Menu.dc.html 131행)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정보"
           }
         }
       }
@@ -1417,6 +1633,18 @@
         }
       }
     },
+    "settings.terms": {
+      "comment": "SCR-SET-01 정보 (FR-SET-02 AC2, D-154)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이용약관 · 개인정보처리방침"
+          }
+        }
+      }
+    },
     "settings.title": {
       "comment": "앱바 제목 (SCREENS SCR-SET-01, 보드 Menu.dc.html)",
       "extractionState": "manual",
@@ -1425,6 +1653,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "전체 메뉴"
+          }
+        }
+      }
+    },
+    "settings.tutorial": {
+      "comment": "SCR-SET-01 정보 첫 행 (D-169)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "튜토리얼 다시 보기"
           }
         }
       }

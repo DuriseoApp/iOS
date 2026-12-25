@@ -13,12 +13,18 @@ public struct DuriseoDialogContent: Equatable, Sendable {
     public let message: String
     public let confirmTitle: String
     public let role: ConfirmRole
+    /// 본문 아래 상자에 보이는 값 (메일 앱 없음 다이얼로그의 주소, D-150)
+    public let detail: String?
+    /// 왼쪽 버튼 문구. 없으면 "취소"
+    public let cancelTitle: String?
 
-    public init(title: String, message: String, confirmTitle: String, role: ConfirmRole) {
+    public init(title: String, message: String, confirmTitle: String, role: ConfirmRole, detail: String? = nil, cancelTitle: String? = nil) {
         self.title = title
         self.message = message
         self.confirmTitle = confirmTitle
         self.role = role
+        self.detail = detail
+        self.cancelTitle = cancelTitle
     }
 }
 
@@ -52,8 +58,26 @@ public struct DuriseoDialog: View {
                     .duriseoTextStyle(.bodyMedium)
                     .foregroundStyle(DuriseoColor.ink600)
                     .fixedSize(horizontal: false, vertical: true)
+                if let detail = content.detail {
+                    // 주소 상자: 위 4, 안쪽 12·16, 모서리 12, `surface-100`, 15 / 24 / 600 (`Menu.dc.html` 202행)
+                    Text(verbatim: detail)
+                        .duriseoTextStyle(DuriseoTextStyle.bodyMedium.with(weight: 600))
+                        .foregroundStyle(DuriseoColor.ink900)
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(EdgeInsets(top: DuriseoSpacing.space3, leading: DuriseoSpacing.space4, bottom: DuriseoSpacing.space3, trailing: DuriseoSpacing.space4))
+                        .background(RoundedRectangle(cornerRadius: DuriseoRadius.sm, style: .continuous).fill(DuriseoColor.surface100))
+                        .padding(.top, DuriseoSpacing.space1)
+                }
                 HStack(spacing: DuriseoSpacing.space2) {
-                    Button(action: onCancel) { Text("action.cancel", bundle: .module) }
+                    Button(action: onCancel) {
+                        if let cancelTitle = content.cancelTitle {
+                            Text(verbatim: cancelTitle)
+                        } else {
+                            Text("action.cancel", bundle: .module)
+                        }
+                    }
                         .buttonStyle(.duriseo(.outline))
                     Button(action: onConfirm) { Text(content.confirmTitle) }
                         .buttonStyle(.duriseo(content.role == .destructive ? .destructive : .brand))

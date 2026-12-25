@@ -10,16 +10,22 @@ public struct MenuState: Equatable, Sendable {
     public var today: LocalDate
     public var isLogoutDialogOpen = false
     public var isStartDatePickerOpen = false
+    /// 메일 앱 없음 다이얼로그 (D-150)
+    public var isMailDialogOpen = false
     public var isLoading = false
     public var snackbar: SnackbarMessage?
+    /// 앱 정보 카드 (FR-SET-02 AC6: iOS는 버전만)
+    public var appInfo: AppInfo
 
-    public init(me: Me? = nil, today: LocalDate = LocalDate.on(Date()), isLogoutDialogOpen: Bool = false, isStartDatePickerOpen: Bool = false, isLoading: Bool = false, snackbar: SnackbarMessage? = nil) {
+    public init(me: Me? = nil, today: LocalDate = LocalDate.on(Date()), isLogoutDialogOpen: Bool = false, isStartDatePickerOpen: Bool = false, isMailDialogOpen: Bool = false, isLoading: Bool = false, snackbar: SnackbarMessage? = nil, appInfo: AppInfo = AppInfo(version: "1.0.0", build: "100", osVersion: "17.0", deviceModel: "iPhone")) {
         self.me = me
         self.today = today
         self.isLogoutDialogOpen = isLogoutDialogOpen
         self.isStartDatePickerOpen = isStartDatePickerOpen
+        self.isMailDialogOpen = isMailDialogOpen
         self.isLoading = isLoading
         self.snackbar = snackbar
+        self.appInfo = appInfo
     }
 
     public var isCouple: Bool { me?.space.type == .couple }
@@ -54,9 +60,22 @@ public enum MenuIntent: Sendable {
     case cancelDialog
     case tapClose
     case snackbarDismissed
+    /// 정보 › 튜토리얼 다시 보기 (FR-SET-02 AC5, D-169)
+    case tapTutorial
+    /// 정보 › 문의하기 (FR-SET-02 AC1)
+    case tapContact
+    /// 메일 앱을 열지 못했다 → 다이얼로그 (D-150)
+    case mailUnavailable
+    case dismissMailDialog
+    /// 다이얼로그 [복사]: 주소를 복사하고 닫는다 (D-159). 안내는 기기의 복사 안내를 따른다
+    case copyMailAddress
+    /// 정보 › 이용약관 · 개인정보처리방침 (FR-SET-02 AC2, D-154)
+    case tapTerms
+    /// 정보 › 오픈소스 라이선스 (FR-SET-02 AC3)
+    case tapLicenses
 }
 
-public enum MenuEffect: Equatable, Sendable, CaseIterable {
+public enum MenuEffect: Equatable, Sendable {
     case openAccount
     /// SCR-SET-04
     case openProfileEdit
@@ -66,6 +85,16 @@ public enum MenuEffect: Equatable, Sendable, CaseIterable {
     case openCoupleConnect
     case close
     case signedOut
+    /// 전체 메뉴를 닫고 캘린더에서 튜토리얼을 1단계부터 (FR-SET-02 AC5)
+    case replayTutorial
+    /// 기기 메일 앱으로 `mailto:`를 연다. 열지 못하면 `.mailUnavailable`을 보낸다
+    case openMail(URL)
+    /// 브라우저로 연다
+    case openURL(URL)
+    /// 기기 클립보드에 넣는다
+    case copy(String)
+    /// SCR-SET-05
+    case openLicenses
 }
 
 @MainActor @Observable
@@ -81,12 +110,12 @@ public final class MenuStore {
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var observeTask: Task<Void, Never>?
 
-    public init(auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, clock: any AppClock) {
+    public init(auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, clock: any AppClock, appInfo: AppInfo = .current) {
         self.auth = auth
         meRepository = me
         self.couple = couple
         self.clock = clock
-        state = MenuState(today: LocalDate.on(clock.now))
+        state = MenuState(today: LocalDate.on(clock.now), appInfo: appInfo)
         (effects, effectContinuation) = AsyncStream.makeStream()
     }
 
@@ -106,6 +135,26 @@ public final class MenuStore {
             effectContinuation.yield(.openAccount)
         case .tapEditProfile:
             effectContinuation.yield(.openProfileEdit)
+        case .tapTutorial:
+            // 오프라인에서도 같다 (SCREENS SCR-SET-01)
+            effectContinuation.yield(.replayTutorial)
+        case .tapContact:
+            if let url = ContactMail.url(state.appInfo) {
+                effectContinuation.yield(.openMail(url))
+            } else {
+                state.isMailDialogOpen = true
+            }
+        case .mailUnavailable:
+            state.isMailDialogOpen = true
+        case .dismissMailDialog:
+            state.isMailDialogOpen = false
+        case .copyMailAddress:
+            state.isMailDialogOpen = false
+            effectContinuation.yield(.copy(ContactMail.address))
+        case .tapTerms:
+            effectContinuation.yield(.openURL(InfoLinks.termsRow))
+        case .tapLicenses:
+            effectContinuation.yield(.openLicenses)
         case .tapColors:
             effectContinuation.yield(.openColors)
         case .tapConnection:

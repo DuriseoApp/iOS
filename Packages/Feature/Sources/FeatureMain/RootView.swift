@@ -66,6 +66,8 @@ public struct RootView: View {
     private let dependencies: MainDependencies
     @State private var store: RootStore
     @State private var isMenuOpen = false
+    /// 늘어날 때마다 캘린더가 튜토리얼을 1단계부터 다시 보여 준다 (FR-SET-02 AC5)
+    @State private var tutorialReplays = 0
     @Environment(\.scenePhase) private var scenePhase
 
     public init(dependencies: MainDependencies) {
@@ -96,7 +98,7 @@ public struct RootView: View {
                 }
             case .main:
                 // 연결 완료 시트가 떠 있으면 튜토리얼은 닫힌 뒤에 뜬다 (FR-CAL-06 AC1)
-                MainFlowView(dependencies: dependencies, isCovered: isMenuOpen || store.showsLinkedSheet) { isMenuOpen = true }
+                MainFlowView(dependencies: dependencies, isCovered: isMenuOpen || store.showsLinkedSheet, tutorialReplays: tutorialReplays) { isMenuOpen = true }
                     .overlay {
                         if store.showsLinkedSheet {
                             LinkedSheetView(dependencies: dependencies.coupleDependencies)
@@ -121,6 +123,7 @@ public struct RootView: View {
                 case .closed: break
                 case .switchedAccount(let isNewUser): store.signedIn(newMember: isNewUser)
                 case .signedOut: store.signedOut()
+                case .replayTutorial: tutorialReplays += 1
                 }
             }
             .environment(\.personColors, store.personColors)

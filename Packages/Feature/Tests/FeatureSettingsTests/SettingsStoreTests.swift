@@ -49,8 +49,15 @@ struct MenuStoreTests {
 
     @Test("FR-SET-01 AC3 iOS 전체 메뉴에는 알림 설정 행이 없다")
     func noNotificationRow() {
-        // 전체 메뉴에서 갈 수 있는 곳은 계정뿐이고 알림 설정(SCR-SET-02)으로 가는 효과가 없다
-        #expect(MenuEffect.allCases == [.openAccount, .openProfileEdit, .openColors, .openConnectionInfo, .openCoupleConnect, .close, .signedOut])
+        // 효과를 빠짐없이 나열한다. 알림 설정(SCR-SET-02)으로 가는 효과가 생기면 이 switch가 컴파일되지 않는다
+        func kind(_ effect: MenuEffect) -> String {
+            switch effect {
+            case .openAccount, .openProfileEdit, .openColors, .openConnectionInfo, .openCoupleConnect, .openLicenses: "screen"
+            case .close, .signedOut, .replayTutorial: "close"
+            case .openMail, .openURL, .copy: "system"
+            }
+        }
+        #expect(kind(.openLicenses) == "screen")
     }
 
     @Test("FR-AUTH-05 AC1 로그아웃을 확인하면 로그아웃하고 시작 화면으로 간다")

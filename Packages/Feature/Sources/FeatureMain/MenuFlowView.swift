@@ -3,8 +3,9 @@ import Domain
 import FeatureCouple
 import FeatureSettings
 import SwiftUI
+import UIKit
 
-/// 전체 메뉴(SCR-SET-01) 흐름: 계정, 내 프로필(SCR-SET-04), 우리 색상(SCR-SET-03), 연결 정보, 커플 연결(SCR-COUPLE-01~03).
+/// 전체 메뉴(SCR-SET-01) 흐름: 계정, 내 프로필(SCR-SET-04), 오픈소스 라이선스(SCR-SET-05), 우리 색상(SCR-SET-03), 연결 정보, 커플 연결(SCR-COUPLE-01~03).
 /// 기능 모듈끼리는 서로 모르므로 이동은 여기서 잇는다 (docs/ARCHITECTURE.md 1장)
 struct MenuFlowView: View {
     enum Outcome: Equatable {
@@ -13,6 +14,8 @@ struct MenuFlowView: View {
         case signedOut
         /// 그 계정으로 로그인 (FR-AUTH-03 AC3)
         case switchedAccount(isNewUser: Bool)
+        /// 정보 › 튜토리얼 다시 보기: 메뉴를 닫고 캘린더에서 1단계부터 (FR-SET-02 AC5)
+        case replayTutorial
     }
 
     private enum Destination: Hashable {
@@ -26,12 +29,15 @@ struct MenuFlowView: View {
         case inviteEnter
         /// 커플 연결(게스트)의 [로그인하고 연결하기] (D-79)
         case accountForCouple
+        /// SCR-SET-05 오픈소스 라이선스 (단위 8-2)
+        case licenses
     }
 
     let dependencies: MainDependencies
     let onOutcome: (Outcome) -> Void
     @State private var menu: MenuStore
     @State private var path: [Destination] = []
+    @Environment(\.openURL) private var openURL
 
     init(dependencies: MainDependencies, onOutcome: @escaping (Outcome) -> Void) {
         self.dependencies = dependencies
@@ -55,6 +61,17 @@ struct MenuFlowView: View {
                 case .openCoupleConnect: path.append(.coupleConnect)
                 case .close: onOutcome(.closed)
                 case .signedOut: onOutcome(.signedOut)
+                case .replayTutorial: onOutcome(.replayTutorial)
+                case .openLicenses: path.append(.licenses)
+                case .openURL(let url): openURL(url)
+                case .openMail(let url):
+                    // 메일 앱이 없으면(지웠으면) 열지 못한다 → 다이얼로그 (D-150)
+                    openURL(url) { accepted in
+                        if !accepted { menu.send(.mailUnavailable) }
+                    }
+                case .copy(let text):
+                    // 복사 안내는 기기에 맡긴다 (스낵바 없음, 게스트 ID 복사와 같음)
+                    UIPasteboard.general.string = text
                 }
             }
         }
@@ -80,6 +97,8 @@ struct MenuFlowView: View {
                 case .requestSocialToken: break
                 }
             }
+        case .licenses:
+            LicensesView { pop() }
         case .profileEdit:
             ProfileEditView(dependencies: settings) { pop() }
         case .colors:

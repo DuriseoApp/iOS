@@ -2,7 +2,7 @@ import CoreDesignSystem
 import Domain
 import SwiftUI
 
-/// SCR-SET-01 전체 메뉴 그림 (단위 2: 계정 부분만. 프로필 카드·우리 색상·연결 정보·정보·앱 정보는 각 단위).
+/// SCR-SET-01 전체 메뉴 그림 (`Menu.dc.html`).
 /// iOS에는 알림 설정 행이 없다 (FR-SET-01 AC3)
 public struct MenuScreen: View {
     private let state: MenuState
@@ -16,6 +16,7 @@ public struct MenuScreen: View {
     public var body: some View {
         VStack(spacing: 0) {
             DuriseoAppBar(title: String(localized: "settings.title", bundle: .module), style: .leadingTitleClose) { send(.tapClose) }
+            GeometryReader { viewport in
             ScrollView {
                 VStack(alignment: .leading, spacing: DuriseoSpacing.space6) {
                     if state.showsGuestBanner {
@@ -30,11 +31,19 @@ public struct MenuScreen: View {
                         decoSection
                         settingsSection
                     }
-                    if state.showsLogout {
-                        logoutRow
+                    infoSection
+                    // 앱 정보 카드는 목록 맨 끝(로그아웃 아래, 위 8)에서 함께 스크롤되고, 목록이 짧으면 화면 맨 아래에 붙는다 (D-170)
+                    VStack(spacing: 0) {
+                        if state.showsLogout {
+                            logoutRow
+                        }
+                        Spacer(minLength: DuriseoSpacing.space2)
+                        appInfoCard
                     }
                 }
-                .padding(EdgeInsets(top: DuriseoSpacing.space1, leading: DuriseoSpacing.space5, bottom: DuriseoSpacing.space6, trailing: DuriseoSpacing.space5))
+                .padding(EdgeInsets(top: DuriseoSpacing.space1, leading: DuriseoSpacing.space5, bottom: DuriseoBoard.Menu.accountBottomPadding, trailing: DuriseoSpacing.space5))
+                .frame(minHeight: viewport.size.height, alignment: .top)
+            }
             }
         }
         .background(DuriseoColor.surface0.ignoresSafeArea())
@@ -49,11 +58,11 @@ public struct MenuScreen: View {
             }
         }
         .duriseoOverlays(
-            dialog: state.isLogoutDialogOpen ? LogoutDialog.content : nil,
+            dialog: state.isMailDialogOpen ? MailDialog.content : (state.isLogoutDialogOpen ? LogoutDialog.content : nil),
             isLoading: state.isLoading,
             snackbar: state.snackbar?.text,
-            onDialogCancel: { send(.cancelDialog) },
-            onDialogConfirm: { send(.confirmLogout) }
+            onDialogCancel: { send(state.isMailDialogOpen ? .dismissMailDialog : .cancelDialog) },
+            onDialogConfirm: { send(state.isMailDialogOpen ? .copyMailAddress : .confirmLogout) }
         )
     }
 
@@ -254,6 +263,60 @@ public struct MenuScreen: View {
             .accessibilityHidden(true)
     }
 
+    // MARK: 정보 (FR-SET-02)
+
+    private var infoSection: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            sectionTitle("settings.section.info")
+            infoRow("settings.tutorial") { send(.tapTutorial) }
+            infoRow("settings.contact") { send(.tapContact) }
+            infoRow("settings.terms") { send(.tapTerms) }
+            infoRow("settings.licenses") { send(.tapLicenses) }
+        }
+    }
+
+    /// 정보 행: 높이 52, 아이콘 없이 16 / 500, 오른쪽 화살표 (`Menu.dc.html` 132~135행)
+    private func infoRow(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: DuriseoSpacing.space2) {
+                Text(title, bundle: .module)
+                    .duriseoTextStyle(.menuRow)
+                    .foregroundStyle(DuriseoColor.ink900)
+                Spacer(minLength: 0)
+                DuriseoIcon.chevronRight.image
+                    .resizable()
+                    .frame(width: DuriseoBoard.Menu.chevron, height: DuriseoBoard.Menu.chevron)
+                    .foregroundStyle(DuriseoColor.ink400)
+                    .accessibilityHidden(true)
+            }
+            .frame(height: DuriseoBoard.Menu.rowHeight)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// 앱 정보 카드 (`Menu.dc.html` 144~147행). iOS는 버전만 보이고 최신 여부 줄과 [업데이트]는 없다 (FR-SET-02 AC6, D-151 "확인할 수 없음")
+    private var appInfoCard: some View {
+        VStack(spacing: DuriseoBoard.Menu.appInfoGap) {
+            DuriseoLogo.mark
+                .resizable()
+                .frame(width: DuriseoBoard.Menu.appInfoMark.width, height: DuriseoBoard.Menu.appInfoMark.height)
+                .accessibilityHidden(true)
+            Text("appInfo.name", bundle: .module)
+                .duriseoTextStyle(DuriseoTextStyle.smallButton.with(weight: 700))
+                .foregroundStyle(DuriseoColor.ink900)
+            Text(verbatim: state.appInfo.versionLine)
+                .duriseoTextStyle(.footnote)
+                .foregroundStyle(DuriseoColor.ink600)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(DuriseoBoard.Menu.appInfoPadding)
+        .background(RoundedRectangle(cornerRadius: DuriseoRadius.xl, style: .continuous).fill(DuriseoColor.surface50))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text("appInfo.label", bundle: .module))
+        .accessibilityValue(Text(verbatim: state.appInfo.versionLine))
+    }
+
     private var logoutRow: some View {
         VStack(spacing: 0) {
             Rectangle().fill(DuriseoColor.line100).frame(height: 1)
@@ -282,6 +345,20 @@ struct ProfileCardButtonStyle: ButtonStyle {
             .background(RoundedRectangle(cornerRadius: DuriseoRadius.sm, style: .continuous).fill(filled ? DuriseoColor.brand500 : DuriseoColor.surface0))
             .overlay { if !filled { RoundedRectangle(cornerRadius: DuriseoRadius.sm, style: .continuous).strokeBorder(DuriseoColor.line200, lineWidth: 1) } }
             .opacity(configuration.isPressed ? 0.85 : 1)
+    }
+}
+
+/// 메일 앱 없음 (D-150, `Menu.dc.html` 196~205행). [닫기] [복사]
+enum MailDialog {
+    static var content: DuriseoDialogContent {
+        DuriseoDialogContent(
+            title: String(localized: "contact.dialog.title", bundle: .module),
+            message: String(localized: "contact.dialog.body", bundle: .module),
+            confirmTitle: String(localized: "contact.dialog.copy", bundle: .module),
+            role: .normal,
+            detail: ContactMail.address,
+            cancelTitle: String(localized: "contact.dialog.close", bundle: .module)
+        )
     }
 }
 
@@ -340,4 +417,8 @@ enum SampleMe {
 
 #Preview("전체 메뉴 로그아웃 확인") {
     MenuScreen(state: MenuState(me: SampleMe.make(guest: false), isLogoutDialogOpen: true)) { _ in }.onAppear { DuriseoFonts.register() }
+}
+
+#Preview("전체 메뉴 메일 앱 없음") {
+    MenuScreen(state: MenuState(me: SampleMe.make(guest: false), isMailDialogOpen: true)) { _ in }.onAppear { DuriseoFonts.register() }
 }
