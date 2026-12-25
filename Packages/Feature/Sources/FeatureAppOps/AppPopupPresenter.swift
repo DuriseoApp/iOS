@@ -54,7 +54,10 @@ public final class AppPopupPresenter {
 
     private func observe() {
         withObservationTracking {
+            let wasHidden = window?.isHidden ?? true
             window?.isHidden = store.popup == nil
+            // 열리면 화면 낭독기가 팝업으로 옮겨 제목과 본문을 읽는다 (SCR-APP-01 접근성)
+            if wasHidden, store.popup != nil { UIAccessibility.post(notification: .screenChanged, argument: nil) }
         } onChange: { [weak self] in
             Task { @MainActor in self?.observe() }
         }
