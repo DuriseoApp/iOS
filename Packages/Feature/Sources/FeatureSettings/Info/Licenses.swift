@@ -26,8 +26,8 @@ public enum LicenseCatalog {
         let fonts: [LicenseEntry]
     }
 
-    public static func load(bundle: Bundle = .module) -> [LicenseEntry] {
-        guard let url = bundle.url(forResource: "licenses", withExtension: "json"),
+    public static func load() -> [LicenseEntry] {
+        guard let url = Bundle.module.url(forResource: "licenses", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let file = try? JSONDecoder().decode(File.self, from: data) else { return [] }
         return ordered(libraries: file.libraries, fonts: file.fonts)
