@@ -768,3 +768,13 @@ public extension DuriseoTextStyle {
     /// 오픈소스 라이선스 전문 13 / 1.6 (design-system "오픈소스 라이선스 목록")
     static let licenseBody = DuriseoTextStyle(size: 13, lineHeight: 20.8, weight: 400, relativeTo: .footnote)
 }
+
+public extension DuriseoBoard {
+    /// SCR-APP-01·02 공지·업데이트 팝업 (design-system "공지·업데이트 팝업")
+    enum AppPopup {
+        /// 패널 최대 폭 320 (안쪽 280)
+        public static let panelMaxWidth: CGFloat = 320
+        /// 기본 이미지 112×112
+        public static let presetSize: CGFloat = 112
+    }
+}

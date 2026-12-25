@@ -39,6 +39,8 @@ public enum ErrorDetails: Equatable, Sendable {
     case fields([FieldError])
     /// `INVITE_REISSUE_TOO_SOON`, `INVITE_RATE_LIMITED`: 다시 할 수 있을 때까지 남은 초
     case retryAfter(seconds: Int)
+    /// `APP_VERSION_UNSUPPORTED` (426): 맞은 강제 업데이트 규칙의 값 (API.md 1.1, D-180)
+    case forceUpdate(ForceUpdateSignal)
 }
 
 /// `details.fields`의 한 항목. `rawReason`은 서버 문자열 그대로(`REQUIRED`, `TOO_LONG`, `INVALID` 등).

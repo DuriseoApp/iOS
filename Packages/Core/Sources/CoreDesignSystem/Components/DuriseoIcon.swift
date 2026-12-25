@@ -1,3 +1,4 @@
+import Domain
 import SwiftUI
 
 /// 디자인의 아이콘 (Docs `design/icons/`, 24 격자·선 1.8·둥근 끝, tokens `icon`). 템플릿 렌더링이라 색은 `foregroundStyle`로 준다.
@@ -86,4 +87,18 @@ public enum DuriseoLogo {
 /// 이 타깃의 리소스 묶음 (글꼴, 아이콘, 문구). 테스트에서 리소스를 확인할 때 쓴다
 enum DesignSystemResources {
     static var bundle: Bundle { .module }
+}
+
+/// 공지·업데이트 팝업의 기본 이미지 4종 (`design/illustrations/popup-*.svg`, D-181). 브랜드 고정색이라 템플릿이 아니다
+public enum DuriseoPopupArt {
+    public static func image(_ preset: PopupPreset) -> Image {
+        let name: String
+        switch preset {
+        case .maintenance: name = "PopupMaintenance"
+        case .error: name = "PopupError"
+        case .update: name = "PopupUpdate"
+        case .notice: name = "PopupNotice"
+        }
+        return Image(name, bundle: .module).renderingMode(.original)
+    }
 }

@@ -41,6 +41,12 @@ enum ApiErrorParser {
         case .inviteReissueTooSoon, .inviteRateLimited:
             guard case .number(let seconds) = object["retryAfterSeconds"], seconds.rounded() == seconds else { return nil }
             return .retryAfter(seconds: Int(seconds))
+        case .appVersionUnsupported:
+            func text(_ key: String) -> String? {
+                if case .string(let value) = object[key] { return value }
+                return nil
+            }
+            return .forceUpdate(.fromDetails(ruleId: text("ruleId"), title: text("title"), body: text("body"), image: text("image"), imageAlt: text("imageAlt")))
         default:
             return nil
         }

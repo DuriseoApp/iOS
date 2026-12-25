@@ -26,8 +26,10 @@ public struct AppConfig: Equatable, Sendable {
     public let googleServerClientID: String
     /// 카카오 네이티브 앱 키. 비어 있으면 카카오 SDK를 초기화하지 않는다
     public let kakaoNativeAppKey: String
+    /// App Store 앱 ID(숫자). 업데이트 팝업의 [업데이트]가 연다. App Store Connect에 앱을 등록하기 전에는 비어 있고, 그때는 App Store 검색을 연다 (단위 9-1 결정)
+    public let appStoreID: String
 
-    public init(apiHost: String, adsMode: AdsMode, appVersion: String, appBuild: String, googleClientID: String = "", googleServerClientID: String = "", kakaoNativeAppKey: String = "") {
+    public init(apiHost: String, adsMode: AdsMode, appVersion: String, appBuild: String, googleClientID: String = "", googleServerClientID: String = "", kakaoNativeAppKey: String = "", appStoreID: String = "") {
         self.apiHost = apiHost
         self.adsMode = adsMode
         self.appVersion = appVersion
@@ -35,6 +37,7 @@ public struct AppConfig: Equatable, Sendable {
         self.googleClientID = googleClientID
         self.googleServerClientID = googleServerClientID
         self.kakaoNativeAppKey = kakaoNativeAppKey
+        self.appStoreID = appStoreID
     }
 
     /// `Bundle.main.infoDictionary`에서 읽는다. 값이 없으면 빈 문자열, 모르는 광고 모드면 광고 없음
@@ -49,7 +52,8 @@ public struct AppConfig: Equatable, Sendable {
             appBuild: value("CFBundleVersion"),
             googleClientID: value(InfoKey.googleClientID),
             googleServerClientID: value(InfoKey.googleServerClientID),
-            kakaoNativeAppKey: value(InfoKey.kakaoNativeAppKey)
+            kakaoNativeAppKey: value(InfoKey.kakaoNativeAppKey),
+            appStoreID: value(InfoKey.appStoreID)
         )
     }
 
@@ -60,5 +64,22 @@ public struct AppConfig: Equatable, Sendable {
         public static let googleClientID = "DuriseoGoogleClientID"
         public static let googleServerClientID = "DuriseoGoogleServerClientID"
         public static let kakaoNativeAppKey = "DuriseoKakaoNativeAppKey"
+        public static let appStoreID = "DuriseoAppStoreID"
+    }
+}
+
+public extension AppConfig {
+    /// 업데이트 팝업 [업데이트] (D-191, Q-26 ②): App Store의 둘이서 페이지. ID가 없으면 App Store에서 "둘이서" 검색
+    var appStoreURL: URL {
+        let digits = appStoreID.filter(\.isNumber)
+        if !digits.isEmpty, let url = URL(string: "itms-apps://apps.apple.com/app/id\(digits)") {
+            return url
+        }
+        var components = URLComponents()
+        components.scheme = "itms-apps"
+        components.host = "search.itunes.apple.com"
+        components.path = "/WebObjects/MZSearch.woa/wa/search"
+        components.queryItems = [URLQueryItem(name: "media", value: "software"), URLQueryItem(name: "term", value: "둘이서")]
+        return components.url!
     }
 }
