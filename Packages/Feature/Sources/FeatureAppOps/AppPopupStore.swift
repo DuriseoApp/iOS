@@ -5,7 +5,7 @@ import Observation
 /// 앱 전체 공지·업데이트 팝업 (SCR-APP-01·02, FR-APP-01·02, D-178·D-179·D-190). 판단은 `AppPopupCoordinator`가 하고
 /// 이 Store는 확인 시점과 버튼 동작을 잇는다.
 ///
-/// 확인 시점 (D-178): 앱 실행(`launched`), 앱으로 돌아올 때(`returned`), 서버가 426을 줄 때. (Remote Config 값 변경은 단위 9-2)
+/// 확인 시점 (D-178): 앱 실행(`launched`), 앱으로 돌아올 때(`returned`), Remote Config 값이 바뀔 때, 서버가 426을 줄 때.
 /// 새로 고른 결과가 지금 팝업과 다르면 바꾸고(앞 순서가 생기면 바뀜), 없으면 닫는다(떠 있던 공지가 내려감).
 /// iOS는 [앱 종료]가 없고(Q-26 ③) 뒤로 가기도 없다
 @MainActor @Observable
@@ -21,6 +21,7 @@ public final class AppPopupStore {
     @ObservationIgnored private var checkTask: Task<Void, Never>?
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var listenTask: Task<Void, Never>?
+    @ObservationIgnored private var changesTask: Task<Void, Never>?
     /// 링크 버튼으로 앱을 나갔다 돌아오는 한 번은 "앱으로 돌아옴" 확인으로 세지 않는다 (D-190 ③)
     @ObservationIgnored private var skipNextReturn = false
     /// 결과 순번. 실행·돌아올 때 확인은 시작할 때, 426·다음 팝업은 도착할 때 번호를 받는다.
@@ -39,6 +40,7 @@ public final class AppPopupStore {
         checkTask?.cancel()
         tasks.forEach { $0.cancel() }
         listenTask?.cancel()
+        changesTask?.cancel()
         effectContinuation.finish()
     }
 
@@ -48,6 +50,15 @@ public final class AppPopupStore {
             guard !started else { return }
             started = true
             check(isLaunch: true)
+            // 앱을 쓰는 중에 Remote Config 값이 바뀌면 바로 다시 고른다 (FR-APP-01 AC1, D-178)
+            let changes = coordinator.changes()
+            changesTask = Task { [weak self] in
+                for await next in changes {
+                    guard let self else { return }
+                    generation += 1
+                    apply(generation, next)
+                }
+            }
             let updates = forceSignals.updates()
             listenTask = Task { [weak self] in
                 for await signal in updates {

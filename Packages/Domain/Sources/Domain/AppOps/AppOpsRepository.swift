@@ -1,7 +1,7 @@
 import Foundation
 
 /// 두 곳에서 읽은 값 한 벌. `server`가 nil이면 서버 값을 못 받았다(3초 안에 답이 없음, 오류, 오프라인).
-/// `remote`는 Remote Config의 값이다. 값이 없거나 Firebase가 없으면 비어 있다 (단위 9-1은 늘 비어 있음, 9-2에서 채움)
+/// `remote`는 Remote Config의 (마지막으로 활성화한) 값이다. 값이 없거나 Firebase가 없으면 비어 있다
 public struct AppOpsSnapshot: Equatable, Sendable {
     public let remote: AppOpsData
     public let server: AppOpsData?
@@ -14,8 +14,21 @@ public struct AppOpsSnapshot: Equatable, Sendable {
 
 /// 공지·업데이트 팝업의 원천 값 (FR-APP-01 AC6, D-176~D-178, API.md 4.9 2단계). 어느 팝업을 띄울지는 `AppPopupCoordinator`가 정한다
 public protocol AppOpsRepository: Sendable {
-    /// 서버(와 9-2부터 Remote Config)를 동시에 읽는다. 서버는 3초까지만 기다리고, 실패·시간 초과·오프라인이면 `server`가 nil. 던지지 않는다
+    /// Remote Config와 서버를 **동시에** 읽는다. 서버는 3초까지만 기다리고, 실패·시간 초과·오프라인이면 `server`가 nil.
+    /// Remote Config도 3초까지만 기다리고 늦으면 마지막으로 활성화한 값을 쓴다(늦게 도착해 값이 바뀌면 `changes`로 알린다, D-190 ①).
+    /// 가져오기 간격은 5분이다 (D-178). 던지지 않는다
     func check() async -> AppOpsSnapshot
+
+    /// Remote Config 값이 바뀔 때(실시간 리스너가 활성화한 뒤, 또는 `check` 때 늦게 도착한 값). `server`는 nil이다:
+    /// 마지막으로 받은 서버 값과 합치는 것은 `AppPopupCoordinator`가 한다. 구독하는 동안만 듣는다
+    func changes() -> AsyncStream<AppOpsSnapshot>
+}
+
+public extension AppOpsRepository {
+    /// Remote Config가 없는 원천 (테스트 등)
+    func changes() -> AsyncStream<AppOpsSnapshot> {
+        AsyncStream { $0.finish() }
+    }
 }
 
 /// 서버 어느 요청이든 426 `APP_VERSION_UNSUPPORTED`를 받으면 채운다 (R-20, 4.9 7단계). 토큰·로컬 데이터는 지우지 않는다.

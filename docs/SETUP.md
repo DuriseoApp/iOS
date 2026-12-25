@@ -40,7 +40,14 @@
 
 ### GoogleService-Info.plist (Firebase, 단위 9)
 
-Remote Config에 쓰는 Firebase 설정 파일이에요. 커밋하지 않아요(`.gitignore`). Firebase 콘솔에서 iOS 앱(번들 ID `com.duriseo.ios`)을 등록하고 받아 `App/`에 둬요. 파일이 없으면 Remote Config 없이 서버 값만으로 동작하게 만들어요(단위 9). CI용 Secret은 단위 9에서 정해요.
+Remote Config(공지·업데이트 팝업, D-176·D-177)에 쓰는 Firebase 설정 파일이에요. 커밋하지 않아요(`.gitignore`).
+
+1. [Firebase 콘솔](https://console.firebase.google.com)에서 Android 앱이 있는 둘이서 프로젝트를 열어요 (Remote Config 값 `app_notices`·`app_update_rules`를 Android와 같이 써요).
+2. 프로젝트 개요 › 앱 추가 › iOS를 골라 번들 ID `com.duriseo.ios`, 앱 닉네임 "둘이서 iOS"로 등록해요. App Store ID는 비워 둬요.
+3. `GoogleService-Info.plist`를 받아 이 레포의 `App/` 폴더에 둬요. 콘솔의 "Firebase SDK 추가"·"초기화 코드" 단계는 건너뛰어요(코드에 이미 있어요).
+4. `xcodegen generate`를 다시 돌리면 파일이 앱에 들어가요.
+
+파일이 있으면 앱 시작 때 Firebase를 켜고 Remote Config를 읽어요(`FirebaseRemoteConfigGateway.makeIfAvailable`). 없으면 Remote Config 없이 서버 값만으로 동작해요. CI에는 파일을 두지 않아요(빌드·테스트는 서버 값만으로 해요). Remote Config 값은 플랫폼을 가리지 않으니 iOS 공지는 `platform: "IOS"`, iOS 규칙은 `platform: "IOS"`와 iOS 빌드 번호(`CFBundleVersion`)로 넣어요.
 
 ## 3. CI
 

@@ -58,5 +58,5 @@ PRD에 화면이 추가되면 이 표에 먼저 넣고 타깃을 정한다.
 | GRDB.swift 7.12.x (`upToNextMinor`) | `DataLocal` | 1 (있음) | 기기 저장소 (단위 1 결정). `ValueObservation` → `AsyncStream` |
 | GoogleSignIn-iOS 10.1.x (`upToNextMinor`) | `CoreCommon` | 2 (있음) | Google 로그인 (`serverClientID`로 서버가 검증하는 ID 토큰) |
 | Kakao SDK 2.30.x (`kakao-ios-sdk`, KakaoSDKCommon·Auth·User, `upToNextMinor`) | `CoreCommon` | 2 (있음) | 카카오 로그인 (카카오톡 → 안 되면 카카오계정) |
-| Firebase (FirebaseRemoteConfig) | `DataRemote` 또는 `CoreCommon` | 9 | 공지·업데이트 규칙 (D-176, D-177). Firebase iOS 앱 등록과 `GoogleService-Info.plist`(커밋 안 함)는 사람이 |
+| Firebase (FirebaseCore, FirebaseRemoteConfig, 13.3.x) | `DataRemote` | 9-2 (추가함) | 공지·업데이트 규칙 (D-176, D-177). Firebase iOS 앱 등록과 `GoogleService-Info.plist`(커밋 안 함)는 사람이 (`docs/SETUP.md`). 파일이 없으면 쓰지 않는다 |
 | Google Mobile Ads | `CoreAds` | 10 | AdMob, ATT 요청 없음 (D-193) |

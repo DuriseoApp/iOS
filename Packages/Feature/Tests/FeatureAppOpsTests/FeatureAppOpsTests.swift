@@ -157,3 +157,32 @@ struct AppPopupStoreTests {
         #expect(store.popup?.image == .preset(.update))
     }
 }
+
+private final class LiveRepo: AppOpsRepository, @unchecked Sendable {
+    let stream: AsyncStream<AppOpsSnapshot>
+    let continuation: AsyncStream<AppOpsSnapshot>.Continuation
+    init() { (stream, continuation) = AsyncStream<AppOpsSnapshot>.makeStream() }
+    func check() async -> AppOpsSnapshot { AppOpsSnapshot(remote: .empty, server: AppOpsData(notices: [], rules: [])) }
+    func changes() -> AsyncStream<AppOpsSnapshot> { stream }
+}
+
+@MainActor
+@Suite("Remote Config 변경 (단위 9-2)")
+struct AppPopupStoreRemoteTests {
+    @Test("FR-APP-01 AC1 앱을 쓰는 중에 Remote Config 값이 바뀌면 바로 띄우고, 사라지면 닫는다")
+    func liveChange() async {
+        let repo = LiveRepo()
+        let signals = Signals()
+        let coordinator = AppPopupCoordinator(repository: repo, hiddenStore: Hidden(), forceSignals: signals, images: Images(), environment: AppEnvironment(build: 10, osVersion: 17), clock: Clock())
+        let store = AppPopupStore(coordinator: coordinator, forceSignals: signals, appStoreURL: storeURL)
+        store.send(.launched)
+        await settle(store)
+        #expect(store.popup == nil)
+        repo.continuation.yield(AppOpsSnapshot(remote: AppOpsData(notices: [notice("rc", closable: false)], rules: []), server: nil))
+        for _ in 0..<100 where store.popup == nil { await Task.yield() }
+        #expect(store.popup?.id == "rc")
+        repo.continuation.yield(AppOpsSnapshot(remote: .empty, server: nil))
+        for _ in 0..<100 where store.popup != nil { await Task.yield() }
+        #expect(store.popup == nil)
+    }
+}
