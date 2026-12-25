@@ -1,3 +1,4 @@
+import CoreAds
 import CoreDesignSystem
 import Domain
 import SwiftUI
@@ -9,6 +10,8 @@ struct AnniversaryListScreen: View {
     let refresh: () async -> Void
 
     @Environment(\.personColors) private var personColors
+    /// 광고 자리 (FR-AD-02). 화면에 있는 동안 받은 광고를 바꾸지 않는다
+    @State private var ads = NativeAdSlots(placement: .anniversaryList)
     private typealias Board = DuriseoBoard.Anniversary
 
     init(state: AnniversaryListState, send: @escaping (AnniversaryListIntent) -> Void, refresh: @escaping () async -> Void = {}) {
@@ -24,7 +27,13 @@ struct AnniversaryListScreen: View {
                 LazyVStack(alignment: .leading, spacing: Board.sectionGap) {
                     if state.showsTogether { togetherCard }
                     if state.showsNoStartDate { noStartDateCard }
-                    if !state.upcoming.items.isEmpty { upcomingSection }
+                    if !state.upcoming.items.isEmpty {
+                        // 다가오는 목록 아래, 지난 기념일 위 큰 광고 카드 (FR-AD-02). 다가오는 목록이 없으면 광고도 없다
+                        VStack(alignment: .leading, spacing: 0) {
+                            upcomingSection
+                            NativeAdLargeCard(slots: ads, spacingBefore: Board.sectionGap)
+                        }
+                    }
                     if state.isEmpty { emptyView }
                     if state.showsPast { pastSection }
                     if !state.upcoming.items.isEmpty {

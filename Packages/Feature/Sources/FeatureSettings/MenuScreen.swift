@@ -1,3 +1,4 @@
+import CoreAds
 import CoreDesignSystem
 import Domain
 import SwiftUI
@@ -45,6 +46,8 @@ public struct MenuScreen: View {
                 .frame(minHeight: viewport.size.height, alignment: .top)
             }
             }
+            // 아래 고정 적응형 배너 (FR-AD-03). 목록은 배너 위에서 스크롤되고, 받지 못하면 자리가 없다. 하위 화면에는 두지 않는다
+            BannerAdBar()
         }
         .background(DuriseoColor.surface0.ignoresSafeArea())
         .overlay {

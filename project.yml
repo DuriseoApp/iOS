@@ -64,6 +64,14 @@ targets:
         DuriseoGoogleServerClientID: $(DURISEO_GOOGLE_SERVER_CLIENT_ID)
         DuriseoKakaoNativeAppKey: $(DURISEO_KAKAO_NATIVE_APP_KEY)
         DuriseoAppStoreID: $(DURISEO_APP_STORE_ID)
+        # 광고 (단위 10, FR-AD, D-193·D-195). 빌드별 값은 Config/*.xcconfig. 추적 허용 팝업(ATT)은 없다
+        GADApplicationIdentifier: $(DURISEO_ADMOB_APP_ID_RESOLVED)
+        DuriseoAdMobMemoListID: $(DURISEO_ADMOB_MEMO_LIST_RESOLVED)
+        DuriseoAdMobAnniversaryListID: $(DURISEO_ADMOB_ANNIVERSARY_LIST_RESOLVED)
+        DuriseoAdMobMenuBannerID: $(DURISEO_ADMOB_MENU_BANNER_RESOLVED)
+        # Google 광고 네트워크의 SKAdNetwork 식별자 (광고 성과 집계, 사용자를 추적하지 않음)
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
         CFBundleURLTypes:
           - CFBundleURLName: google-sign-in
             CFBundleURLSchemes:
@@ -90,6 +98,8 @@ targets:
         product: CoreCommon
       - package: Core
         product: CoreDesignSystem
+      - package: Core
+        product: CoreAds
       - package: Data
         product: DataRemote
       - package: Data

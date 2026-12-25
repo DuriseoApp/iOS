@@ -30,6 +30,16 @@ public extension DuriseoTextStyle {
     static let guestID = DuriseoTextStyle(size: 13, lineHeight: 18, weight: 600, relativeTo: .footnote)
     /// "최근 사용" 배지 11 / 16 / 600
     static let badge = DuriseoTextStyle(size: 11, lineHeight: 16, weight: 600, relativeTo: .caption2)
+    /// "광고" 배지 11 / 16 / 700 (`AdDemoMemo.dc.html` 97행)
+    static let adBadge = DuriseoTextStyle(size: 11, lineHeight: 16, weight: 700, relativeTo: .caption2)
+    /// 메모 광고 카드 광고주 이름 12 / 400 (`AdDemoMemo.dc.html` 97행)
+    static let adAdvertiser = DuriseoTextStyle(size: 12, lineHeight: 16, weight: 400, relativeTo: .caption)
+    /// 광고 설명 13 / 400 (메모 카드 한 줄)
+    static let adBody = DuriseoTextStyle(size: 13, lineHeight: 18, weight: 400, relativeTo: .footnote)
+    /// 기념일 광고 카드 설명 13 / 행간 1.5 (`AdDemoAnniversaries.dc.html` 80행)
+    static let adBodyLarge = DuriseoTextStyle(size: 13, lineHeight: 19.5, weight: 400, relativeTo: .footnote)
+    /// 기념일 광고 카드 행동 버튼 14 / 700 (`AdDemoAnniversaries.dc.html` 81행)
+    static let adActionLarge = DuriseoTextStyle(size: 14, lineHeight: 20, weight: 700, relativeTo: .callout)
 }
 
 /// 토큰에 없는 보드 수치 (design-system.md의 각 절)
@@ -771,6 +781,49 @@ public extension DuriseoTextStyle {
 
 public extension DuriseoBoard {
     /// SCR-APP-01·02 공지·업데이트 팝업 (design-system "공지·업데이트 팝업")
+    /// 광고 카드·배너 (SCREENS 공통 "광고", 보드 `AdDemoMemo`·`AdDemoAnniversaries`·`AdDemoMenu`)
+    enum Ads {
+        /// 메모 목록 광고 행: 위아래 12, 아래 구분선 `line-100` (`AdDemoMemo.dc.html` 96행)
+        public static let rowVertical: CGFloat = 12
+        /// 메모 광고 카드 안쪽 12, 모서리 16, 간격 12 (97행)
+        public static let rowPadding: CGFloat = 12
+        public static let rowRadius: CGFloat = 16
+        public static let rowGap: CGFloat = 12
+        /// 아이콘 48, 모서리 12
+        public static let rowIcon: CGFloat = 48
+        public static let rowIconRadius: CGFloat = 12
+        /// 글자 줄 사이 3, 배지와 광고주 사이 6
+        public static let textGap: CGFloat = 3
+        public static let badgeGap: CGFloat = 6
+        /// 행동 버튼 높이 34, 좌우 12, 모서리 10, 위 12 (98행)
+        public static let rowActionHeight: CGFloat = 34
+        public static let actionHorizontal: CGFloat = 12
+        public static let rowActionRadius: CGFloat = 10
+        public static let rowActionTop: CGFloat = 12
+        /// AdChoices 16, 메모 카드는 위·오른쪽 6, 기념일 카드는 10 (99행, `AdDemoAnniversaries.dc.html` 82행)
+        public static let adChoices: CGFloat = 16
+        public static let rowAdChoicesInset: CGFloat = 6
+        public static let largeAdChoicesInset: CGFloat = 10
+        /// "광고" 배지 위아래 1, 좌우 6, 모서리 4
+        public static let badgeVertical: CGFloat = 1
+        public static let badgeHorizontal: CGFloat = 6
+        public static let badgeRadius: CGFloat = 4
+        /// 기념일 광고 카드 안쪽 14, 모서리 20, 간격 10 (`AdDemoAnniversaries.dc.html` 77행)
+        public static let largePadding: CGFloat = 14
+        public static let largeRadius: CGFloat = 20
+        public static let largeGap: CGFloat = 10
+        /// 머리 아이콘 32, 모서리 8, 오른쪽 22 비움(AdChoices 자리) (78행)
+        public static let largeIcon: CGFloat = 32
+        public static let largeIconRadius: CGFloat = 8
+        public static let largeHeaderTrailing: CGFloat = 22
+        /// 이미지·영상 높이 180, 모서리 12 (79행)
+        public static let mediaHeight: CGFloat = 180
+        public static let mediaRadius: CGFloat = 12
+        /// 행동 버튼 높이 44, 모서리 12 (81행)
+        public static let largeActionHeight: CGFloat = 44
+        public static let largeActionRadius: CGFloat = 12
+    }
+
     enum AppPopup {
         /// 패널 최대 폭 320 (안쪽 280)
         public static let panelMaxWidth: CGFloat = 320

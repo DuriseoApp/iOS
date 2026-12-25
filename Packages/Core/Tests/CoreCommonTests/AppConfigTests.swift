@@ -39,4 +39,20 @@ struct AppConfigTests {
         #expect(AdsMode(rawValue: "real") == .real)
         #expect(AdsMode(rawValue: "unknown") == nil)
     }
+
+    @Test("FR-AD-04 광고 단위 ID를 읽고, 하나라도 비면 광고를 끈다")
+    func readsAdUnits() {
+        let config = AppConfig(infoDictionary: [
+            "DuriseoAdsMode": "real",
+            "DuriseoAdMobMemoListID": "memo",
+            "DuriseoAdMobAnniversaryListID": "anniv",
+            "DuriseoAdMobMenuBannerID": "menu",
+        ])
+        #expect(config.adUnits == AdUnitIDs(memoList: "memo", anniversaryList: "anniv", menuBanner: "menu"))
+        #expect(config.adsEnabled)
+        let missing = AppConfig(infoDictionary: ["DuriseoAdsMode": "real", "DuriseoAdMobMemoListID": "memo"])
+        #expect(!missing.adsEnabled)
+        let noAds = AppConfig(infoDictionary: ["DuriseoAdsMode": "none", "DuriseoAdMobMemoListID": "memo", "DuriseoAdMobAnniversaryListID": "anniv", "DuriseoAdMobMenuBannerID": "menu"])
+        #expect(!noAds.adsEnabled)
+    }
 }

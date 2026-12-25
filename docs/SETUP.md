@@ -31,10 +31,10 @@
 | `DURISEO_GOOGLE_REVERSED_CLIENT_ID` | iOS 클라이언트 ID를 점 단위로 뒤집은 값 `com.googleusercontent.apps.<번호-문자열>` (Google 로그인 콜백 URL 스킴, Google Cloud 콘솔의 iOS 클라이언트 화면에 "iOS URL 스킴"으로 나와요) | 2 |
 | `DURISEO_KAKAO_NATIVE_APP_KEY` | 카카오 네이티브 앱 키 (Android와 같은 값) | 2 |
 | `DURISEO_APP_STORE_ID` | App Store 앱 ID(숫자). 업데이트 팝업의 [업데이트]가 App Store 앱 페이지를 열어요. App Store Connect에 앱을 등록한 뒤 채우고, 비어 있으면 App Store에서 "둘이서"를 검색해요 | 9 |
-| `DURISEO_ADMOB_APP_ID` | AdMob iOS 앱 ID. **Release만** 써요 | 10 |
+| `DURISEO_ADMOB_APP_ID` | AdMob iOS 앱 ID(`ca-app-pub-…~…`). **Release만** 써요. Debug·NoAdsDebug는 Google 테스트 ID가 `Config/*.xcconfig`에 있어요. 비어 있으면 테스트 앱 ID로 채워 앱이 멈추지 않게 해요 | 10 |
 | `DURISEO_ADMOB_MEMO_LIST_NATIVE_ID` | 메모 목록 네이티브 광고 단위 ID. Release만 | 10 |
 | `DURISEO_ADMOB_ANNIVERSARY_LIST_NATIVE_ID` | 기념일 목록 네이티브 광고 단위 ID. Release만 | 10 |
-| `DURISEO_ADMOB_MENU_BOTTOM_BANNER_ID` | 전체 메뉴 아래 배너 광고 단위 ID. Release만 | 10 |
+| `DURISEO_ADMOB_MENU_BOTTOM_BANNER_ID` | 전체 메뉴 아래 배너 광고 단위 ID. Release만. **광고 단위 ID 셋 중 하나라도 비면 Release는 광고를 끄고 SDK도 시작하지 않아요** | 10 |
 
 새 키를 만들면 이 표, `Config/Base.xcconfig`, `Config/Secrets.example.xcconfig`, (앱에 넘기면) `project.yml`의 `info.properties`를 같은 PR에서 고쳐요.
 
@@ -65,7 +65,7 @@ Remote Config(공지·업데이트 팝업, D-176·D-177)에 쓰는 Firebase 설�
 - **카카오 Developers** (앱 설정 › 플랫폼 › iOS): 번들 ID `com.duriseo.ios`. 동의항목은 Android와 같아요(닉네임만, NFR-PRIV-01).
 - **Google Cloud**: iOS OAuth 클라이언트(번들 ID `com.duriseo.ios`)를 같은 프로젝트에 만들어요. 서버가 검증하는 웹 클라이언트 ID는 Android와 같은 것을 써요.
 - **Firebase**: iOS 앱 등록(단위 9).
-- **AdMob**: iOS 앱 등록과 광고 단위 3개(단위 10).
+- **AdMob**: iOS 앱 등록과 광고 단위 3개(단위 10). 메모 목록·기념일 목록은 **네이티브 고급형**, 전체 메뉴는 **배너**예요. 배너 단위의 **자동 새로고침은 끄기**로 해요 (한 화면에 있는 동안 광고를 바꾸지 않아요, FR-AD-04 AC1·Q-24). 개인정보 동의 메시지(UMP)는 만들지 않아요 (D-187). 값은 `Secrets.xcconfig`의 `DURISEO_ADMOB_*`에 넣어요.
 - **Apple Developer Program**: 결제는 출시 단위에서 해요. 그 전에는 시뮬레이터와 무료 Apple ID로 개발해요.
 
 ## 5. 공개 레포 주의

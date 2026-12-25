@@ -1,3 +1,4 @@
+import CoreAds
 import CoreCommon
 import DataLocal
 import DataRemote
@@ -31,6 +32,8 @@ final class AppContainer {
     let forceUpdates = ForceUpdateSignalBox()
     /// 공지·업데이트 팝업 (SCR-APP-01·02, 단위 9)
     let appPopups: AppPopupPresenter
+    /// 광고 설정 (FR-AD-04, D-195). NoAdsDebug와 단위 ID가 빈 Release는 꺼짐
+    var adsSettings: AdsSettings { AdsSettings(config: config) }
 
     init(bundle: Bundle = .main) {
         config = AppConfig(infoDictionary: bundle.infoDictionary ?? [:])

@@ -1,3 +1,4 @@
+import CoreAds
 import CoreDesignSystem
 import Domain
 import SwiftUI
@@ -7,6 +8,8 @@ struct MemoListScreen: View {
     let state: MemoListState
     let send: (MemoListIntent) -> Void
     var refresh: () async -> Void = {}
+    /// 광고 자리 (FR-AD-01). 화면에 있는 동안 받은 광고를 바꾸지 않으려고 화면이 들고 있다
+    @State private var ads = NativeAdSlots(placement: .memoList)
 
     private typealias Board = DuriseoBoard.MemoList
 
@@ -153,6 +156,10 @@ struct MemoListScreen: View {
                     )
                     .onAppear {
                         if index == state.page.items.count - 1 { send(.reachedEnd) }
+                    }
+                    // 메모 5개마다 그 뒤에 한 줄 광고 (FR-AD-01, D-185). 광고는 개수·정렬·5개 세기에 들어가지 않는다
+                    if let slot = AdInterleave.slot(afterMemoAt: index) {
+                        NativeAdRow(slots: ads, slot: slot)
                     }
                 }
             }
