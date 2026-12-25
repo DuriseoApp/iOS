@@ -1,6 +1,6 @@
 # 단위 9-1: 운영 팝업 (서버 값)
 
-> 브랜치: `feat/9-app-popups` · PR: (draft 뒤 적음) · 상태: 진행 중
+> 브랜치: `feat/9-app-popups` · PR: #17 (draft) · 상태: 진행 중
 > 기준: PRD FR-APP-01·02, D-176~D-183, D-190, D-191, Q-21·Q-23·Q-26, SCREENS SCR-APP-01·02, API.md 1.1(426 details)·3.7·4.9·R-20
 > 사용자 결정(2026-12-25): 단위 9를 9-1(서버 값)과 9-2(Remote Config)로 나눔. App Store ID는 설정값, 비면 App Store 검색. Firebase iOS 앱 등록은 9-2 전에 사용자가
 

@@ -8,11 +8,11 @@ import Foundation
 @MainActor
 public final class AppPopupCoordinator {
     /// 서버를 기다리는 시간 (API.md 4.9 2단계)
-    public static let serverWait: Duration = .seconds(3)
+    public nonisolated static let serverWait: Duration = .seconds(3)
     /// 앱 실행 때 확인을 시작한 때부터 이미지까지 합쳐 기다리는 시간 (Q-23)
-    public static let launchBudget: Duration = .seconds(3)
+    public nonisolated static let launchBudget: Duration = .seconds(3)
     /// 그 밖의 때 이미지만 기다리는 시간 (Q-23)
-    public static let imageBudget: Duration = .seconds(3)
+    public nonisolated static let imageBudget: Duration = .seconds(3)
 
     private let repository: any AppOpsRepository
     private let hiddenStore: any PopupHiddenTodayStore
