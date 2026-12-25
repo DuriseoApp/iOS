@@ -89,7 +89,7 @@ final class NativeAdRequest: NSObject, NativeAdLoaderDelegate {
     func start(unitID: String, wantsMedia: Bool) {
         let choices = NativeAdViewAdOptions()
         choices.preferredAdChoicesPosition = .topRightCorner
-        var options: [AdLoaderOptions] = [choices]
+        var options: [GADAdLoaderOptions] = [choices]
         if wantsMedia {
             let media = NativeAdMediaAdLoaderOptions()
             media.mediaAspectRatio = .landscape
