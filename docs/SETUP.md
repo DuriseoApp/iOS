@@ -30,6 +30,7 @@
 | `DURISEO_GOOGLE_SERVER_CLIENT_ID` | Google 웹 클라이언트 ID (서버가 검증하는 `aud`, Android `duriseo.google.webClientId`와 같은 값) | 2 |
 | `DURISEO_GOOGLE_REVERSED_CLIENT_ID` | iOS 클라이언트 ID를 점 단위로 뒤집은 값 `com.googleusercontent.apps.<번호-문자열>` (Google 로그인 콜백 URL 스킴, Google Cloud 콘솔의 iOS 클라이언트 화면에 "iOS URL 스킴"으로 나와요) | 2 |
 | `DURISEO_KAKAO_NATIVE_APP_KEY` | 카카오 네이티브 앱 키 (Android와 같은 값) | 2 |
+| `DURISEO_APP_STORE_ID` | App Store 앱 ID(숫자). 업데이트 팝업의 [업데이트]가 App Store 앱 페이지를 열어요. App Store Connect에 앱을 등록한 뒤 채우고, 비어 있으면 App Store에서 "둘이서"를 검색해요 | 9 |
 | `DURISEO_ADMOB_APP_ID` | AdMob iOS 앱 ID. **Release만** 써요 | 10 |
 | `DURISEO_ADMOB_MEMO_LIST_NATIVE_ID` | 메모 목록 네이티브 광고 단위 ID. Release만 | 10 |
 | `DURISEO_ADMOB_ANNIVERSARY_LIST_NATIVE_ID` | 기념일 목록 네이티브 광고 단위 ID. Release만 | 10 |

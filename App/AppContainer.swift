@@ -3,6 +3,7 @@ import DataLocal
 import DataRemote
 import DataRepository
 import Domain
+import FeatureAppOps
 import FeatureMain
 import Foundation
 import OSLog
@@ -26,6 +27,10 @@ final class AppContainer {
     let memos: MemoRepositoryImpl
     let notifications: NotificationRepositoryImpl
     let profile: ProfileRepositoryImpl
+    /// 426 신호 (모든 클라이언트가 채운다, D-180)
+    let forceUpdates = ForceUpdateSignalBox()
+    /// 공지·업데이트 팝업 (SCR-APP-01·02, 단위 9-1)
+    let appPopups: AppPopupPresenter
 
     init(bundle: Bundle = .main) {
         config = AppConfig(infoDictionary: bundle.infoDictionary ?? [:])
@@ -43,11 +48,11 @@ final class AppContainer {
         session = SessionManager(tokenStorage: tokenStorage, database: database, social: LiveSocialSessionClearing(config: config), acknowledged: acknowledged, generation: generation)
         let clientConfig = APIClientConfig(appConfig: config, logsFullTraffic: Self.isDebugBuild)
         // 갱신은 토큰 없는 클라이언트로 보낸다 (인증 클라이언트로 보내면 401이 다시 갱신을 부른다)
-        let refreshAPI = AuthAPI(client: APIClient(config: clientConfig))
+        let refreshAPI = AuthAPI(client: APIClient(config: clientConfig, forceUpdates: forceUpdates))
         let refresher = TokenRefresher(tokenStorage: tokenStorage, sessionEnding: session) { (refreshToken: String) async throws(DataError) -> AuthTokens in
             try await refreshAPI.refresh(refreshToken: refreshToken)
         }
-        apiClient = APIClient(config: clientConfig, auth: AuthContext(tokenStorage: tokenStorage, refresher: refresher, sessionEnding: session))
+        apiClient = APIClient(config: clientConfig, auth: AuthContext(tokenStorage: tokenStorage, refresher: refresher, sessionEnding: session), forceUpdates: forceUpdates)
         let authAPI = AuthAPI(client: apiClient)
 
         me = MeRepositoryImpl(remote: authAPI, store: MeStore(database: database), session: session, acknowledged: acknowledged, generation: generation)
@@ -61,6 +66,18 @@ final class AppContainer {
 
         socialSignIn = LiveSocialSignIn(config: config)
         socialSignIn.configure()
+
+        // 공지·업데이트 팝업 (API.md 4.9): 공개 조회는 토큰 없이 공통 헤더만 붙인다
+        let images = PopupImageLoader()
+        let coordinator = AppPopupCoordinator(
+            repository: AppOpsRepositoryImpl(remote: AppOpsAPI(client: APIClient(config: clientConfig, forceUpdates: forceUpdates))),
+            hiddenStore: PopupHiddenTodayDefaults(),
+            forceSignals: forceUpdates,
+            images: images,
+            environment: AppEnvironment(build: Int(config.appBuild) ?? 0, osVersion: clientConfig.osMajorVersion),
+            clock: clock
+        )
+        appPopups = AppPopupPresenter(store: AppPopupStore(coordinator: coordinator, forceSignals: forceUpdates, appStoreURL: config.appStoreURL), images: images)
     }
 
     var mainDependencies: MainDependencies {

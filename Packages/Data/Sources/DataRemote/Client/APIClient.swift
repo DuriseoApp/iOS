@@ -10,17 +10,20 @@ public final class APIClient: Sendable {
     private let config: APIClientConfig
     private let session: URLSession
     private let auth: AuthContext?
+    private let forceUpdates: (any ForceUpdateSignals)?
     private let log: @Sendable (String) -> Void
 
     public init(
         config: APIClientConfig,
         session: URLSession = .shared,
         auth: AuthContext? = nil,
+        forceUpdates: (any ForceUpdateSignals)? = nil,
         log: @escaping @Sendable (String) -> Void = { DuriseoLog.network.debug("\($0, privacy: .public)") }
     ) {
         self.config = config
         self.session = session
         self.auth = auth
+        self.forceUpdates = forceUpdates
         self.log = log
     }
 
@@ -69,6 +72,16 @@ public final class APIClient: Sendable {
             return data
         }
         let parsed = ApiErrorParser.parse(data)
+        // 426: 어느 요청이든 강제 업데이트 팝업을 띄운다. 토큰·기기 데이터는 지우지 않는다 (API.md 4.9 7단계, D-180)
+        if http.statusCode == 426, parsed.error.knownCode == .appVersionUnsupported {
+            let signal: ForceUpdateSignal
+            if case .forceUpdate(let value) = parsed.error.details {
+                signal = value
+            } else {
+                signal = .fromDetails(ruleId: nil, title: nil, body: nil, image: nil, imageAlt: nil)
+            }
+            forceUpdates?.received(signal)
+        }
         if config.logsFullTraffic {
             log("오류 \(http.statusCode) code=\(parsed.error.code) traceId=\(parsed.error.traceId ?? "-") message=\(parsed.message ?? "-")")
         }

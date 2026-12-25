@@ -1,0 +1,78 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "popup.close": {
+      "comment": "SCR-APP-02 권장 업데이트 [닫기] (D-179)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    },
+    "popup.confirm": {
+      "comment": "SCR-APP-01 알리는 공지 주 버튼 (D-179)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인"
+          }
+        }
+      }
+    },
+    "popup.hideToday": {
+      "comment": "SCR-APP-01·02 (D-179)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 하루 안 보기"
+          }
+        }
+      }
+    },
+    "popup.update": {
+      "comment": "SCR-APP-02 [업데이트] (iOS는 App Store, Q-26)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트"
+          }
+        }
+      }
+    },
+    "popup.update.defaultBody": {
+      "comment": "SCR-APP-02 426 기본 본문 (D-180)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 버전으로 업데이트해야 계속 쓸 수 있어요."
+          }
+        }
+      }
+    },
+    "popup.update.defaultTitle": {
+      "comment": "SCR-APP-02 426 기본 제목 (D-180)",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트가 필요해요"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

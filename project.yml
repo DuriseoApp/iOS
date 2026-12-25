@@ -63,6 +63,7 @@ targets:
         DuriseoGoogleClientID: $(DURISEO_GOOGLE_IOS_CLIENT_ID)
         DuriseoGoogleServerClientID: $(DURISEO_GOOGLE_SERVER_CLIENT_ID)
         DuriseoKakaoNativeAppKey: $(DURISEO_KAKAO_NATIVE_APP_KEY)
+        DuriseoAppStoreID: $(DURISEO_APP_STORE_ID)
         CFBundleURLTypes:
           - CFBundleURLName: google-sign-in
             CFBundleURLSchemes:
@@ -101,6 +102,8 @@ targets:
         product: FeatureAuth
       - package: Feature
         product: FeatureSettings
+      - package: Feature
+        product: FeatureAppOps
 
 schemes:
   Duriseo:
