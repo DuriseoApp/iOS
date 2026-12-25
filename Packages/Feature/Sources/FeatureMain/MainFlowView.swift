@@ -26,6 +26,7 @@ struct MainFlowView: View {
     private let dependencies: MainDependencies
     private let isCovered: Bool
     private let openMenu: () -> Void
+    private let tutorialReplays: Int
 
     @State private var path: [Route] = []
     @State private var calendar: CalendarStore
@@ -38,9 +39,10 @@ struct MainFlowView: View {
     /// 고른 하단 탭. 위 화면이 닫히며 남긴 문구를 드러난 탭 루트에 보이려고 여기서 갖는다
     @State private var selectedTab = MainTab.initial
 
-    init(dependencies: MainDependencies, isCovered: Bool, openMenu: @escaping () -> Void) {
+    init(dependencies: MainDependencies, isCovered: Bool, tutorialReplays: Int = 0, openMenu: @escaping () -> Void) {
         self.dependencies = dependencies
         self.isCovered = isCovered
+        self.tutorialReplays = tutorialReplays
         self.openMenu = openMenu
         _calendar = State(initialValue: dependencies.calendarDependencies.makeStore())
         _memo = State(initialValue: dependencies.memoDependencies.makeListStore())
@@ -51,6 +53,12 @@ struct MainFlowView: View {
             MainView(calendar: calendar, memo: memo, selected: $selectedTab, isCovered: isCovered || !path.isEmpty)
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Route.self) { destination(for: $0) }
+        }
+        // 튜토리얼 다시 보기: 쌓인 화면을 닫고 캘린더 탭으로. 캘린더가 다시 보이면 1단계부터 뜬다 (FR-SET-02 AC5)
+        .onChange(of: tutorialReplays) { _, _ in
+            path.removeAll()
+            selectedTab = .calendar
+            calendar.send(.showTutorial)
         }
         // 일정 화면을 쌓아도 캘린더 효과 구독이 끊기지 않게 스택 바깥에 둔다
         .task {

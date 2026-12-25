@@ -123,7 +123,7 @@ public enum CalendarIntent: Sendable {
     case tutorialNext
     /// 튜토리얼 [건너뛰기] (FR-CAL-06 AC3)
     case tutorialSkip
-    /// 전체 메뉴 "튜토리얼 다시 보기": 본 기록과 상관없이 1단계부터 (FR-SET-02 AC5, D-169. 메뉴 행은 단위 8)
+    /// 전체 메뉴 "튜토리얼 다시 보기": 본 기록과 상관없이 1단계부터 (FR-SET-02 AC5, D-169)
     case showTutorial
     /// 알림 버튼: SCR-NOTI-01은 단위 7 (사용자 결정 4: 지금은 동작 없음)
     case tapNotifications

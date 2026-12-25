@@ -66,6 +66,14 @@ public enum DuriseoBoard {
         public static let cardIcon: CGFloat = 22
         public static let statusPadding = EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14)
         public static let cardSpacing: CGFloat = 14
+        /// 앱 정보 카드: 안쪽 위아래 20·좌우 16, 사이 6, 마크 36×25 (`Menu.dc.html` 144~145행)
+        public static let appInfoPadding = EdgeInsets(top: 20, leading: 16, bottom: 20, trailing: 16)
+        public static let appInfoGap: CGFloat = 6
+        public static let appInfoMark = CGSize(width: 36, height: 25)
+        /// 오픈소스 라이선스 펼친 칸: 안쪽 16, 모서리 12, 아래 16 (design-system "오픈소스 라이선스 목록")
+        public static let licenseBodyPadding: CGFloat = 16
+        public static let licenseBodyBottom: CGFloat = 16
+        public static let licenseRowGap: CGFloat = 12
     }
 }
 
@@ -754,4 +762,9 @@ public extension DuriseoBoard {
 public extension DuriseoTextStyle {
     /// 이름 도움말·오류 12 / 16 (`ProfileEdit.dc.html`)
     static let profileHelp = DuriseoTextStyle(size: 12, lineHeight: 16, weight: 400, relativeTo: .caption)
+}
+
+public extension DuriseoTextStyle {
+    /// 오픈소스 라이선스 전문 13 / 1.6 (design-system "오픈소스 라이선스 목록")
+    static let licenseBody = DuriseoTextStyle(size: 13, lineHeight: 20.8, weight: 400, relativeTo: .footnote)
 }

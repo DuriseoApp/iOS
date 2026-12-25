@@ -1,66 +1,43 @@
-# 단위 8-1: 프로필 (이름·사진)
+# 단위 8-2: 정보 (튜토리얼 다시 보기·문의하기·약관·오픈소스 라이선스·앱 정보)
 
-> 브랜치: `feat/8-profile` · PR: #15 · 상태: PR 완료 (머지 대기)
-> 기준: PRD (FR-AUTH-07, D-146~D-149, D-153, D-157), SCREENS.md SCR-SET-04, API.md 3.1·8.1
-> 단위 8은 사용자 결정(2026-12-24)으로 8-1(프로필)과 8-2(정보 묶음)로 나눴다
+> 브랜치: `feat/8-info` · PR: (draft 뒤 적음) · 상태: 진행 중
+> 기준: PRD FR-SET-02 (AC1~AC3·AC5·AC6), D-150·D-152·D-154·D-155·D-159·D-169·D-170, Q-26 ①④, SCREENS SCR-SET-01 "정보"·SCR-SET-05
+> 8-1(프로필)은 머지됨 (#15). 진행 기록은 `archive/unit-8-1.md`
 
 ## 범위
 
 | ID | 내용 | 테스트 |
 | --- | --- | --- |
-| FR-AUTH-07 AC2 | 이름 변경 → `PATCH /me {nickname}` 응답을 기기에 저장 | `ProfileRepositoryTests.nickname`, `ProfileEditStoreTests.saveName` |
-| FR-AUTH-07 AC3 | 앨범·카메라 사진 → `PUT /me/profile-image` 뒤 `GET /me`. 상대 화면 아바타(캘린더·메모 핀 카드·전체 메뉴)에 사진 | `ProfileRepositoryTests.upload`, `ProfilePhotoKey` 테스트 |
-| FR-AUTH-07 AC4 | 사진이 없거나 받지 못하면(404) 글자 아바타 | `ProfileRepositoryTests.photoMissing` |
-| FR-AUTH-07 AC5 | [기본 이미지로 변경] 저장 → `DELETE /me/profile-image` | `ProfileEditStoreTests.deletePhoto`, `defaultWithoutPhoto` |
-| FR-AUTH-07 AC6 | 저장 순서 이름 → 사진, 중간 실패 시 멈춤·화면에 머묾·바뀐 것만 다시, 공백 이름 오류, 10자 제한 | `saveOrder`, `partialFailure`, `nameFailure`, `blankName`, `nameLimit`, `whitespaceOnly` |
-| FR-AUTH-07 AC7 | 10MB 초과·JPEG/PNG 아님 문구 (고를 때, 서버 413·415도 같음) | `ProfileRulesTests.check`, `tooLarge`, `badType`, `serverRejects`, `ProfileAPITests.tooLarge` |
-| FR-AUTH-07 AC8 | 로그인 계정 줄 (Google/카카오/게스트/Google · 카카오) | `ProfileRulesTests.accountLabel`, `ProfileEditStoreTests.accountLine` |
-| FR-AUTH-07 AC9 | 사진 시트: 앨범은 시스템 사진 선택기, 카메라는 시스템 카메라. 카메라 없으면 [사진 찍기] 숨김 | `sheet`, `noCamera` |
-| D-153 | 25MP 넘으면 비율 유지해 줄여 올림 | `ProfileRulesTests.fittedSize` |
-| SCR-SET-04 | 기본, 이름 비움, 사진 시트, 사진 오류, 게스트, Google · 카카오 | Preview `SCR-SET-04 *` |
-| SCR-SET-01 | 프로필 카드 [내 프로필 수정] 두 칸 버튼, 내 아바타 연필 배지 → SCR-SET-04 (D-149) | `MenuProfileCardTests.editProfile` |
-| API | `PATCH /me`, `PUT·DELETE /me/profile-image`, `GET /users/{id}/profile-image?v=` | `ProfileAPITests.*` |
+| FR-SET-02 AC5, D-169 | 정보 첫 행 "튜토리얼 다시 보기": 메뉴를 닫고 캘린더 탭에서 튜토리얼 1단계부터 (오프라인도 같음) | `MenuInfoTests.tutorial` (캘린더 쪽 `.showTutorial`은 단위 4 테스트) |
+| FR-SET-02 AC1·AC6, D-150, D-155 | 문의하기: `mailto:jucoding99@gmail.com`, 제목 "[둘이서 문의]", 본문 "앱 버전: …", "iOS 버전: …", "기기 모델: …" | `MenuInfoTests.contact` |
+| D-150, D-159 | 메일 앱을 열지 못하면 다이얼로그 "메일 앱을 열 수 없어요" + 주소 상자 + [닫기] [복사]. [복사]는 복사하고 닫음, 스낵바 없음 | `mailUnavailable`, `dismissMail`, Preview `전체 메뉴 메일 앱 없음` |
+| FR-SET-02 AC2, D-154 | "이용약관 · 개인정보처리방침" 한 행 → 개인정보처리방침 페이지 | `MenuInfoTests.terms` |
+| FR-SET-02 AC3, D-152 | SCR-SET-05: 라이브러리 이름순 + 글꼴 두 행(SIL OFL 1.1) 끝, 누르면 펼침·다시 누르면 접힘, 접근성 "펼쳐짐"·"접힘" | `MenuInfoTests.licenses`, `LicensesTests.*`, Preview `SCR-SET-05 목록`·`펼침` |
+| FR-SET-02 AC6, Q-26 ①, D-170 | 앱 정보 카드: 로고·"둘이서"·"버전 1.0.0 (100)"만. 목록 끝에서 함께 스크롤, 짧으면 화면 맨 아래 | `MenuInfoTests.appInfo` |
 
 ## 읽을 곳
 
-| 묶음 | 문서·파일 | 위치 |
-| --- | --- | --- |
-| 요구 | `../Docs/docs/PRD.md` | FR-AUTH-07 (244~253행), D-146~D-149·D-153 (861~868행) |
-| 화면 | `../Docs/docs/SCREENS.md` | SCR-SET-04 (502~517행) |
-| 보드 | `../Docs/design/source/ProfileEdit.dc.html`, `Menu.dc.html` 40~76행 | 이미지 `design/screens/SCR-SET-04*.png` |
-| API | `../Docs/docs/API.md` | 3.1 표 151~154행, 8.1 (893행~), 5장 413·415 |
-| 코드 | `Packages/Feature/Sources/FeatureSettings/Profile/`, `MenuScreen.swift`, `Core/.../DuriseoAvatar.swift`, `Data/.../Profile/` | |
-
-## 서버 연동
-
-| API | 개발 서버 배포 여부 | 확인 |
-| --- | --- | --- |
-| `PATCH /me`, `PUT·DELETE /me/profile-image`, `GET /users/{id}/profile-image` | 배포됨 (Android 단위 8에서 사용) | 가짜 `URLProtocol` 테스트. 실제 서버는 맥에서 확인 |
+| 묶음 | 위치 |
+| --- | --- |
+| 요구 | `../Docs/docs/PRD.md` FR-SET-02 (525~532행), D-150~D-155 (865~870행), D-169·D-170, Q-26 |
+| 화면 | `../Docs/docs/SCREENS.md` SCR-SET-01 "정보" (427~432행), SCR-SET-05 (519~528행) |
+| 보드 | `../Docs/design/source/Menu.dc.html` 129~210행 (정보·앱 정보 카드·메일 다이얼로그), `OpenSourceLicenses.dc.html` |
+| 디자인 규칙 | `../Docs/design/design-system.md` "앱 정보 카드 상태"(436행), "오픈소스 라이선스 목록"(443행) |
+| 코드 | `FeatureSettings/MenuStore.swift`·`MenuScreen.swift`·`Info/`, `FeatureMain/MenuFlowView.swift`·`RootView.swift`·`MainFlowView.swift`, `CoreDesignSystem/Components/DuriseoDialog.swift` |
 
 ## 결정
 
-1. **카메라 권한 (사용자 결정 2026-12-24)**: iOS는 카메라를 열 때 시스템이 권한을 꼭 묻는다. `NSCameraUsageDescription` = "프로필 사진을 찍을 때 카메라를 써요". PRD AC9("카메라 권한을 요청하지 않는다")와 다른 iOS 차이라 PLAN "Docs 후속"에 올렸다.
-2. **HEIC**: 사진 선택기를 `preferredItemEncoding: .compatible`로 열어 HEIC를 JPEG로 받는다. 그다음 앞 바이트(JPEG·PNG)와 10MB를 검사한다 (D-147). PLAN "Docs 후속"에 올렸다.
-3. **사진 바이트 저장**: 받은 사진(서버가 긴 변 512px JPEG로 줄임)은 GRDB `profile_photo` 표(v7)에 사람마다 한 장. 로그아웃·초기화의 `clearAll`이 같이 지운다. 키는 `userId`+`profileImageVersion`.
-4. **아바타 사진**: `DuriseoAvatar(photo:preview:label:)`. 앱이 루트에서 `\.profilePhotos`에 `ProfileRepository.photo`를 넣는다. Preview·테스트는 글자 아바타.
-5. **사진 단계 뒤 다시 읽기**: 204라 `GET /me`로 새 버전을 읽고, 오프라인이 아닌 실패면 한 번 더 (Android와 같음). 다시 읽기 실패는 쓰기 실패가 아니다.
-6. **서버가 사진을 거부(413·415)** 하면 고른 사진을 버리고 원래 모습으로 (같은 사진으로는 다시 실패, Android와 같음).
-7. **로그**: Debug 로그에서 multipart 요청 본문과 `image/*` 응답 본문은 크기만 남긴다.
-
-## 다음 단계용 메모
-
-- Domain `Profile/Profile.swift`: `ProfilePhotoKey`, `ProfileRepository`, `ProfileRules`(이름·사진 검사·25MP·계정 줄)
-- Data: `ProfileAPI`(multipart), `APIClient.data(_:)`, `ProfilePhotoStore`(v7), `ProfileRepositoryImpl`, `MeRepositoryImpl.saveWritten`
-- Feature: `FeatureSettings/Profile/` (Store·Screen·View·`PickedPhoto`/`LivePhotoPreparer`), 메뉴 `.tapEditProfile`→`.openProfileEdit`
-- `.task(id:)`는 쓰지 않는다 (iOS 17 Release 링크 문제). 아바타는 `onAppear`+`onChange`
+1. **라이선스 목록**: Swift Package로 연결하는 GRDB·GoogleSignIn·KakaoOpenSDK와 그것이 끌어오는 AppAuth·AppCheck·GTMAppAuth·GTMSessionFetcher·GoogleUtilities·Alamofire, 모두 9개. 각 저장소의 LICENSE 전문을 `FeatureSettings/Resources/licenses.json`에 넣었다. 글꼴은 앱에 넣은 OFL 파일 전문. 의존성이 바뀌면 이 파일도 고친다.
+2. **문의 메일**: `mailto:`를 연다. 메일 앱이 없어 열지 못하면(`openURL` 실패) 다이얼로그. 기기 모델은 식별자(예: iPhone15,2).
+3. **다이얼로그 부품**: `DuriseoDialogContent`에 주소 상자(`detail`)와 왼쪽 버튼 문구(`cancelTitle`)를 더했다. 기존 다이얼로그는 그대로.
+4. **튜토리얼 다시 보기**: 메뉴 닫힘 결과 `.replayTutorial` → 루트가 숫자를 올리고 → 메인이 쌓인 화면을 닫고 캘린더 탭으로 바꾼 뒤 `.showTutorial`.
 
 ## 리뷰 기록
 
 | 회차 | Critical | Major | 비고 |
 | --- | --- | --- | --- |
-| 리드 자체 확인 | 0 | 0 | 첫 CI: 빌드 3종 성공, `FeatureSettingsTests`의 가짜 객체에 `@testable import FeatureSettings`가 빠져 컴파일 실패 → 고침. 러너 부족으로 여러 번 취소된 뒤 돈 CI에서 테스트 도우미 `waitUntil`의 메인 액터 표시가 빠져 컴파일 실패 → 고침. 마지막 CI 초록불 |
 
 ## 남은 일
 
-- 맥에서 확인: 앨범·카메라(권한 안내), HEIC 사진, 큰 사진 줄이기, 저장 뒤 캘린더·메모·전체 메뉴 아바타, 상대 기기에서 사진·이름
-- 프로필 수정 화면을 디자인 이미지(`SCR-SET-04*.png`)와 비교하기
+- 맥에서 확인: 튜토리얼 다시 보기(메모 탭·알림 목록에서 메뉴를 열었을 때도), 문의 메일(메일 앱 있음·지움), 약관 페이지, 라이선스 목록 펼침, 앱 정보 카드 위치(짧은 메뉴·긴 메뉴)
+- 정보 묶음·SCR-SET-05를 디자인 이미지와 비교하기
