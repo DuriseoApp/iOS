@@ -1,6 +1,6 @@
 # 단위 9-2: Remote Config
 
-> 브랜치: `feat/9-remote-config` · PR: (draft 뒤 적음) · 상태: 진행 중
+> 브랜치: `feat/9-remote-config` · PR: #18 · 상태: PR 완료 (머지 대기)
 > 기준: PRD FR-APP-01 AC1·AC6, D-176~D-178, D-190 ①, API.md 3.7("Remote Config 값과 모양이 같다")·4.9 2~3단계
 > 9-1은 머지됨 (#17). 진행 기록은 `archive/unit-9-1.md`
 
@@ -30,6 +30,7 @@
 
 | 회차 | Critical | Major | 비고 |
 | --- | --- | --- | --- |
+| 리드 자체 확인 | 0 | 0 | 첫 CI 초록불 (러너 부족으로 두 번 취소된 뒤). Firebase를 더해도 CI는 26분 |
 
 ## 남은 일
 
