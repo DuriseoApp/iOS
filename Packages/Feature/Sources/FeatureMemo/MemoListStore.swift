@@ -49,6 +49,12 @@ public struct MemoListState: Equatable, Sendable {
         }
     }
 
+    /// 작성자 사진 (FR-AUTH-07 AC3). 없으면 글자 아바타
+    public func authorPhoto(of memo: Memo) -> ProfilePhotoKey? {
+        guard let me else { return nil }
+        return author(of: memo) == .me ? .mine(me) : .partner(me)
+    }
+
     public func dateText(of memo: Memo) -> String {
         DuriseoDateText.relative(memo.createdAt, now: now, timeZone: timeZone)
     }

@@ -175,6 +175,6 @@ struct MainFlowView: View {
     }
 
     private var settings: SettingsDependencies {
-        SettingsDependencies(auth: dependencies.auth, me: dependencies.me, couple: dependencies.couple, socialSignIn: dependencies.socialSignIn, clock: dependencies.clock)
+        SettingsDependencies(auth: dependencies.auth, me: dependencies.me, couple: dependencies.couple, profile: dependencies.profile, socialSignIn: dependencies.socialSignIn, clock: dependencies.clock)
     }
 }

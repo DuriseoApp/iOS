@@ -693,3 +693,65 @@ public extension DuriseoBoard {
         public static let emptyIcon: CGFloat = 32
     }
 }
+
+public extension DuriseoBoard {
+    /// SCR-SET-04 내 프로필 (`ProfileEdit.dc.html`), 전체 메뉴 연필 배지 (`Menu.dc.html` 41~46행)
+    enum ProfileEdit {
+        /// 앱바 좌우 8, [저장] 좌우 14
+        public static let appBarPadding: CGFloat = 8
+        public static let saveHorizontal: CGFloat = 14
+        /// 본문 위 24·좌우 24, 묶음 사이 28
+        public static let bodyPadding = EdgeInsets(top: 24, leading: 24, bottom: 24, trailing: 24)
+        public static let sectionGap: CGFloat = 28
+        /// 아바타 112(글자 40), 아바타와 [사진 변경] 사이 10, [사진 변경] 높이 40·좌우 12
+        public static let avatar: CGFloat = 112
+        public static let avatarFont: CGFloat = 40
+        public static let avatarGap: CGFloat = 10
+        public static let changeHeight: CGFloat = 40
+        public static let changeHorizontal: CGFloat = 12
+        /// 카메라 버튼 40 원, 오른쪽·아래 -2, 아이콘 20, 테두리 `line-200` 1
+        public static let cameraButton: CGFloat = 40
+        public static let cameraOffset: CGFloat = 2
+        public static let cameraIcon: CGFloat = 20
+        /// 이름: 이름표와 칸 사이 8, 칸 높이 52·좌우 16·모서리 14, 오류면 `danger-600` 2(1 + 1 링)
+        public static let labelGap: CGFloat = 8
+        public static let inputHeight: CGFloat = 52
+        public static let inputPadding: CGFloat = 16
+        public static let inputRadius: CGFloat = 14
+        public static let inputErrorBorder: CGFloat = 2
+        /// "상대에게 이렇게 보여요": 바깥 16·모서리 20·사이 12, 안쪽 카드 위아래 12·좌우 14·모서리 14·사이 12, 아바타 36(글자 14), 이름과 설명 사이 1
+        public static let previewPadding: CGFloat = 16
+        public static let previewRadius: CGFloat = 20
+        public static let previewGap: CGFloat = 12
+        public static let previewCardPadding = EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14)
+        public static let previewCardRadius: CGFloat = 14
+        public static let previewAvatar: CGFloat = 36
+        public static let previewAvatarFont: CGFloat = 14
+        public static let previewTextGap: CGFloat = 1
+        /// 로그인 계정 줄 위아래 4·좌우 2
+        public static let accountPadding = EdgeInsets(top: 4, leading: 2, bottom: 4, trailing: 2)
+        /// 사진 시트: 위 8·좌우 20·아래 28, 손잡이 아래 14, 제목 아래 6, 줄 높이 56·아이콘과 글 사이 14·아이콘 22, 기본 이미지 원 22(글자 10), [취소] 위 12·높이 48·모서리 14
+        public static let sheetPadding = EdgeInsets(top: 8, leading: 20, bottom: 28, trailing: 20)
+        public static let sheetTitleTop: CGFloat = 14
+        public static let sheetTitleBottom: CGFloat = 6
+        public static let sheetRowHeight: CGFloat = 56
+        public static let sheetRowGap: CGFloat = 14
+        public static let sheetIcon: CGFloat = 22
+        public static let sheetAvatarFont: CGFloat = 10
+        public static let sheetCancelTop: CGFloat = 12
+        public static let sheetCancelHeight: CGFloat = 48
+        public static let sheetCancelRadius: CGFloat = 14
+        /// 전체 메뉴 아바타의 연필 배지: 28 원, 오른쪽·아래 -4, 바깥 링 `surface-100` 2, 아이콘 15
+        public static let pencilBadge: CGFloat = 28
+        public static let pencilOffset: CGFloat = 4
+        public static let pencilRing: CGFloat = 2
+        public static let pencilIcon: CGFloat = 15
+        /// 프로필 카드 버튼 두 개 사이 8
+        public static let cardButtonGap: CGFloat = 8
+    }
+}
+
+public extension DuriseoTextStyle {
+    /// 이름 도움말·오류 12 / 16 (`ProfileEdit.dc.html`)
+    static let profileHelp = DuriseoTextStyle(size: 12, lineHeight: 16, weight: 400, relativeTo: .caption)
+}

@@ -26,6 +26,7 @@ struct PinnedMemosScreen: View {
                             memo: memo,
                             author: state.author(of: memo),
                             authorName: state.authorName(of: memo),
+                            authorPhoto: state.authorPhoto(of: memo),
                             dateText: state.dateText(of: memo),
                             showsFavorite: false,
                             onTap: { send(.tapMemo(memo)) },

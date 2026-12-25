@@ -70,6 +70,8 @@ targets:
           - CFBundleURLName: kakao-login
             CFBundleURLSchemes:
               - kakao$(DURISEO_KAKAO_NATIVE_APP_KEY)
+        # 프로필 사진 [사진 찍기] (FR-AUTH-07 AC3·AC9). iOS는 카메라를 열 때 권한을 꼭 묻는다 (사용자 결정 2026-12-24, Docs 후속)
+        NSCameraUsageDescription: 프로필 사진을 찍을 때 카메라를 써요
         LSApplicationQueriesSchemes:
           - kakaokompassauth
           - kakaolink

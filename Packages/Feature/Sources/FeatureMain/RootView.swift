@@ -21,10 +21,11 @@ public struct MainDependencies: Sendable {
     public let anniversaries: any AnniversaryRepository
     public let memos: any MemoRepository
     public let notifications: any NotificationRepository
+    public let profile: any ProfileRepository
     public let tutorial: any TutorialRepository
     public let socialSignIn: any SocialSignIn
 
-    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, memos: any MemoRepository, notifications: any NotificationRepository, tutorial: any TutorialRepository, socialSignIn: any SocialSignIn) {
+    public init(networkMonitor: any NetworkMonitor, clock: any AppClock, auth: any AuthRepository, me: any MeRepository, couple: any CoupleRepository, events: any EventRepository, anniversaries: any AnniversaryRepository, memos: any MemoRepository, notifications: any NotificationRepository, profile: any ProfileRepository, tutorial: any TutorialRepository, socialSignIn: any SocialSignIn) {
         self.networkMonitor = networkMonitor
         self.clock = clock
         self.auth = auth
@@ -34,6 +35,7 @@ public struct MainDependencies: Sendable {
         self.anniversaries = anniversaries
         self.memos = memos
         self.notifications = notifications
+        self.profile = profile
         self.tutorial = tutorial
         self.socialSignIn = socialSignIn
     }
@@ -71,6 +73,12 @@ public struct RootView: View {
         _store = State(initialValue: RootStore(auth: dependencies.auth, me: dependencies.me))
     }
 
+    /// 아바타가 프로필 사진을 받는 곳 (FR-AUTH-07 AC3)
+    private var photoSource: ProfilePhotoSource {
+        let profile = dependencies.profile
+        return ProfilePhotoSource { key in await profile.photo(key) }
+    }
+
     public var body: some View {
         Group {
             switch store.route {
@@ -99,6 +107,7 @@ public struct RootView: View {
         }
         .id(store.routeID)
         .environment(\.personColors, store.personColors)
+        .environment(\.profilePhotos, photoSource)
         .onChange(of: store.route) { _, route in
             if route != .main { isMenuOpen = false }
         }
@@ -115,6 +124,7 @@ public struct RootView: View {
                 }
             }
             .environment(\.personColors, store.personColors)
+            .environment(\.profilePhotos, photoSource)
         }
         .task { store.launched() }
     }

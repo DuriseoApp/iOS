@@ -59,6 +59,12 @@ public enum DuriseoIcon: String, Sendable {
     case starFill = "StarFill"
     /// 메모 (접힌 모서리 종이, `Notifications.dc.html` 종류 아이콘)
     case memo = "Memo"
+    /// 카메라 (`ProfileEdit.dc.html` 카메라 버튼·[사진 찍기])
+    case camera = "Camera"
+    /// 앨범 (`ProfileEdit.dc.html` [앨범에서 선택])
+    case album = "Album"
+    /// 연필 (`Menu.dc.html` 아바타 배지, 선 2)
+    case pencil = "Pencil"
 
     public var image: Image {
         Image(rawValue, bundle: .module).renderingMode(.template)

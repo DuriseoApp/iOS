@@ -108,6 +108,14 @@ public final class DuriseoDatabase: Sendable {
                 table.column("number", .integer)
             }
         }
+        // 프로필 사진 (단위 8-1). 사람마다 받은 사진 한 장(서버가 긴 변 512px JPEG로 줄임, API.md 8.1). 로그아웃 때 다른 표와 같이 지운다
+        migrator.registerMigration("v7-profile-photo") { db in
+            try db.create(table: "profile_photo") { table in
+                table.primaryKey("userId", .text)
+                table.column("version", .text).notNull()
+                table.column("data", .blob).notNull()
+            }
+        }
         return migrator
     }
 

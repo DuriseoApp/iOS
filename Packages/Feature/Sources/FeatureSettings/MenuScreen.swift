@@ -145,11 +145,19 @@ public struct MenuScreen: View {
     private func profileCard(_ me: Me) -> some View {
         VStack(spacing: DuriseoBoard.Profile.cardSpacing) {
             HStack(alignment: .top, spacing: 0) {
-                person(letter: String(localized: "profile.letter.me", bundle: .module), name: me.nickname, tag: "profile.tag.me", color: personColors.me)
-                    .frame(maxWidth: .infinity)
+                // 내 아바타는 [내 프로필 수정]처럼 SCR-SET-04로 간다 (D-149)
+                Button { send(.tapEditProfile) } label: {
+                    person(letter: String(localized: "profile.letter.me", bundle: .module), name: me.nickname, tag: "profile.tag.me", color: personColors.me, photo: .mine(me), editBadge: true)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("profile.editProfile.avatar \(me.nickname)", bundle: .module))
+                .accessibilityAddTraits(.isButton)
                 middle
                 if state.isCouple {
-                    person(letter: String(localized: "profile.letter.partner", bundle: .module), name: me.space.partner?.nickname ?? "", tag: "profile.tag.partner", color: personColors.partner)
+                    person(letter: String(localized: "profile.letter.partner", bundle: .module), name: me.space.partner?.nickname ?? "", tag: "profile.tag.partner", color: personColors.partner, photo: .partner(me))
                         .frame(maxWidth: .infinity)
                 } else {
                     VStack(spacing: DuriseoSpacing.space2) {
@@ -167,13 +175,17 @@ public struct MenuScreen: View {
                     .foregroundStyle(DuriseoColor.ink600)
                     .multilineTextAlignment(.center)
             }
-            // [내 프로필 수정]은 단위 8까지 그리지 않는다 (사용자 결정 3). 남은 버튼 하나는 가로 전체
-            if state.isCouple {
-                Button { send(.tapEditStartDate) } label: { Text("profile.editStartDate", bundle: .module) }
+            // 두 칸 (`Menu.dc.html` 70·99행): [내 프로필 수정] + 커플 [처음 만난 날 수정] / 혼자 [상대와 연결하기]
+            HStack(spacing: DuriseoBoard.ProfileEdit.cardButtonGap) {
+                Button { send(.tapEditProfile) } label: { Text("profile.editProfile", bundle: .module) }
                     .buttonStyle(ProfileCardButtonStyle(filled: false))
-            } else {
-                Button { send(.tapConnectPartner) } label: { Text("profile.connectPartner", bundle: .module) }
-                    .buttonStyle(ProfileCardButtonStyle(filled: true))
+                if state.isCouple {
+                    Button { send(.tapEditStartDate) } label: { Text("profile.editStartDate", bundle: .module) }
+                        .buttonStyle(ProfileCardButtonStyle(filled: false))
+                } else {
+                    Button { send(.tapConnectPartner) } label: { Text("profile.connectPartner", bundle: .module) }
+                        .buttonStyle(ProfileCardButtonStyle(filled: true))
+                }
             }
         }
         .padding(DuriseoBoard.Profile.cardPadding)
@@ -208,9 +220,12 @@ public struct MenuScreen: View {
         }
     }
 
-    private func person(letter: String, name: String, tag: LocalizedStringKey, color: TokenColor) -> some View {
+    private func person(letter: String, name: String, tag: LocalizedStringKey, color: TokenColor, photo: ProfilePhotoKey?, editBadge: Bool = false) -> some View {
         VStack(spacing: DuriseoSpacing.space2) {
-            DuriseoAvatar(letter: letter, color: color, size: DuriseoBoard.Profile.avatar, fontSize: DuriseoBoard.Profile.avatarFont)
+            DuriseoAvatar(letter: letter, color: color, size: DuriseoBoard.Profile.avatar, fontSize: DuriseoBoard.Profile.avatarFont, photo: photo)
+                .overlay(alignment: .bottomTrailing) {
+                    if editBadge { pencilBadge }
+                }
             Text(name)
                 .duriseoTextStyle(.profileName)
                 .foregroundStyle(DuriseoColor.ink900)
@@ -223,6 +238,20 @@ public struct MenuScreen: View {
             }
             .foregroundStyle(DuriseoColor.ink600)
         }
+    }
+
+    /// 연필 배지 (`Menu.dc.html` 44~46행): 흰 28 원, 카드 면 색 링 2
+    private var pencilBadge: some View {
+        DuriseoIcon.pencil.image
+            .resizable()
+            .frame(width: DuriseoBoard.ProfileEdit.pencilIcon, height: DuriseoBoard.ProfileEdit.pencilIcon)
+            .foregroundStyle(DuriseoColor.ink900)
+            .frame(width: DuriseoBoard.ProfileEdit.pencilBadge, height: DuriseoBoard.ProfileEdit.pencilBadge)
+            .background(Circle().fill(DuriseoColor.surface0))
+            .background(Circle().fill(DuriseoColor.surface100).padding(-DuriseoBoard.ProfileEdit.pencilRing))
+            .duriseoShadow(.sm)
+            .offset(x: DuriseoBoard.ProfileEdit.pencilOffset, y: DuriseoBoard.ProfileEdit.pencilOffset)
+            .accessibilityHidden(true)
     }
 
     private var logoutRow: some View {

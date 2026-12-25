@@ -104,7 +104,8 @@ struct MemoListStoreTests {
         store.send(.togglePin(memo("a")))
         store.send(.togglePin(memo("p", pinned: true)))
         await store.waitForTasks()
-        #expect(memos.calls.suffix(2) == ["pin a true", "pin p false"])
+        // 서로 다른 메모의 쓰기는 따로 돌아 순서가 정해져 있지 않다
+        #expect(Set(memos.calls.suffix(2)) == ["pin a true", "pin p false"])
     }
 
     @Test("FR-MEMO-06 AC1 별을 누르면 즐겨찾기를 바꾼다")
