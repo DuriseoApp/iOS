@@ -1,0 +1,18 @@
+{
+  "sourceLanguage": "ko",
+  "version": "1.0",
+  "strings": {
+    "ads.badge": {
+      "comment": "광고 카드·배너의 \"광고\" 배지 (SCREENS 공통 표 \"광고\", FR-AD-04). 낭독기가 카드에서 맨 먼저 읽는다",
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고"
+          }
+        }
+      }
+    }
+  }
+}

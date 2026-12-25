@@ -11,7 +11,7 @@ SPM은 한 그래프 안에서 타깃 이름이 겹치면 안 돼서 `<레이어
 | `Domain` | `Domain` | `domain` | Foundation만 | 1~ |
 | `Core` | `CoreCommon` | `core:common` | Domain | 1~ |
 | `Core` | `CoreDesignSystem` | `core:designsystem` | Domain | 1~ |
-| `Core` | `CoreAds` | `core:ads` | Domain | 10 |
+| `Core` | `CoreAds` | `core:ads` | CoreCommon, CoreDesignSystem, Google Mobile Ads | 10 |
 | `Data` | `DataRemote` | `data:remote` | Domain, CoreCommon | 1~ |
 | `Data` | `DataLocal` | `data:local` | Domain, CoreCommon | 1~ |
 | `Data` | `DataRepository` | `data:repository` | Domain, CoreCommon, DataRemote, DataLocal | 1~ |
@@ -59,4 +59,4 @@ PRD에 화면이 추가되면 이 표에 먼저 넣고 타깃을 정한다.
 | GoogleSignIn-iOS 10.1.x (`upToNextMinor`) | `CoreCommon` | 2 (있음) | Google 로그인 (`serverClientID`로 서버가 검증하는 ID 토큰) |
 | Kakao SDK 2.30.x (`kakao-ios-sdk`, KakaoSDKCommon·Auth·User, `upToNextMinor`) | `CoreCommon` | 2 (있음) | 카카오 로그인 (카카오톡 → 안 되면 카카오계정) |
 | Firebase (FirebaseCore, FirebaseRemoteConfig, 13.3.x) | `DataRemote` | 9-2 (추가함) | 공지·업데이트 규칙 (D-176, D-177). Firebase iOS 앱 등록과 `GoogleService-Info.plist`(커밋 안 함)는 사람이 (`docs/SETUP.md`). 파일이 없으면 쓰지 않는다 |
-| Google Mobile Ads | `CoreAds` | 10 | AdMob, ATT 요청 없음 (D-193) |
+| Google Mobile Ads 13.13.x (`swift-package-manager-google-mobile-ads`, `upToNextMinor`, UMP 함께 들어옴) | `CoreAds` | 10 (추가함) | AdMob 네이티브 2곳·적응형 배너 1곳. ATT 요청·UMP 동의 팝업 없음 (D-187, D-193). 광고를 끈 빌드는 초기화하지 않는다 |

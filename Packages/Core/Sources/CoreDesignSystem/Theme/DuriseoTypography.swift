@@ -23,6 +23,21 @@ public struct DuriseoTextStyle: Equatable, Sendable {
     enum Scale: Equatable, Sendable {
         case largeTitle, title, title2, headline, subheadline, body, callout, footnote, caption, caption2
 
+        var uiTextStyle: UIFont.TextStyle {
+            switch self {
+            case .largeTitle: .largeTitle
+            case .title: .title1
+            case .title2: .title2
+            case .headline: .headline
+            case .subheadline: .subheadline
+            case .body: .body
+            case .callout: .callout
+            case .footnote: .footnote
+            case .caption: .caption1
+            case .caption2: .caption2
+            }
+        }
+
         var textStyle: Font.TextStyle {
             switch self {
             case .largeTitle: .largeTitle
@@ -62,6 +77,12 @@ public struct DuriseoTextStyle: Equatable, Sendable {
     public var fontName: String { DuriseoFonts.postScriptName(family: family, weight: weight) }
 
     public var font: Font { .custom(fontName, size: size, relativeTo: relativeTo.textStyle) }
+
+    /// UIKit용 글꼴. 다이내믹 타입으로 기준 스타일과 함께 커진다 (광고 카드처럼 UIKit으로 그리는 곳)
+    public var uiFont: UIFont {
+        let base = UIFont(name: fontName, size: size) ?? .systemFont(ofSize: size, weight: weight >= 700 ? .bold : weight >= 600 ? .semibold : weight >= 500 ? .medium : .regular)
+        return UIFontMetrics(forTextStyle: relativeTo.uiTextStyle).scaledFont(for: base)
+    }
 
     /// 자간(pt) = em × 크기
     public var tracking: CGFloat { letterSpacingEm * size }

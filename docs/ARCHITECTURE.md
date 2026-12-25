@@ -9,7 +9,7 @@ App ──> FeatureMain ──> Feature<기능> ──> Domain <── DataRepos
                               │                                  └──> DataLocal
                               ├──> CoreDesignSystem ──> Domain
                               ├──> CoreCommon ──> Domain
-                              └──> CoreAds ──> Domain   (메모·기념일·설정만)
+                              └──> CoreAds ──> CoreCommon, CoreDesignSystem   (메모·기념일·설정만)
 ```
 
 | 레이어 (패키지 › 타깃) | 하는 일 | 알면 안 되는 것 |

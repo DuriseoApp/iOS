@@ -6,4 +6,5 @@ public enum DuriseoLog {
     public static let app = Logger(subsystem: subsystem, category: "app")
     public static let network = Logger(subsystem: subsystem, category: "network")
     public static let database = Logger(subsystem: subsystem, category: "database")
+    public static let ads = Logger(subsystem: subsystem, category: "ads")
 }
