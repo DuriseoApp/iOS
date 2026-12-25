@@ -55,13 +55,22 @@ final class BannerContainerView: UIView, BannerViewDelegate {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        // 창에 붙기 전에 첫 배치가 끝났어도 폭을 다시 보고 요청한다
+        if window != nil { setNeedsLayout() }
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         guard banner == nil, bounds.width > 0, window != nil else { return }
-        let banner = BannerView(adSize: currentOrientationAnchoredAdaptiveBanner(width: bounds.width))
+        let banner = BannerView(adSize: largeAnchoredAdaptiveBanner(width: bounds.width))
         banner.adUnitID = unitID
         banner.delegate = self
-        banner.rootViewController = window?.rootViewController
+        // 전체 메뉴는 다른 화면 위에 떠 있어서 맨 위 화면에서 광고 화면을 연다
+        var top = window?.rootViewController
+        while let presented = top?.presentedViewController { top = presented }
+        banner.rootViewController = top
         banner.translatesAutoresizingMaskIntoConstraints = false
         addSubview(banner)
         NSLayoutConstraint.activate([
