@@ -1,7 +1,7 @@
 import Foundation
 
 /// 두 곳의 값 → 지금 띄울 팝업 하나 → (필요하면) 이미지 미리 받기까지 묶는다 (D-178, D-179, D-190, Q-23, FR-APP-01·02).
-/// 화면(FeatureAppOps)이 확인 시점(실행·돌아올 때·426, 9-2부터 Remote Config 변경)마다 부른다.
+/// 화면(FeatureAppOps)이 확인 시점(실행·돌아올 때·Remote Config 변경·426)마다 부른다.
 ///
 /// 이미지 기다리는 시간 (Q-23): 앱 실행 때는 확인을 시작한 때부터 합쳐 3초, 그 밖은 이미지만 3초.
 /// 못 받으면 이미지 없는 팝업으로 돌려준다(이미지만 넣은 팝업은 화면이 `imageAlt`를 제목 자리에 쓴다)
@@ -84,6 +84,25 @@ public final class AppPopupCoordinator {
     public func next() async -> AppPopup? {
         guard let snapshot = lastSnapshot else { return nil }
         return await present(snapshot, imageBudget: Self.imageBudget)
+    }
+
+    /// Remote Config 값이 바뀔 때마다 다시 고른 팝업 (이미지는 3초까지). 이번에 닫은 팝업은 빼고 고른다.
+    /// 서버를 못 받은 상태여도 마지막으로 받은 서버 값과 합친다 (서버에만 있는 공지를 내려간 것으로 보지 않는다).
+    /// 426 팝업을 닫는 일은 새로 받은 서버 목록으로 하는 `check`에서만 한다 (D-190 ②)
+    public func changes() -> AsyncStream<AppPopup?> {
+        let source = repository.changes()
+        let (stream, continuation) = AsyncStream<AppPopup?>.makeStream()
+        let task = Task { [weak self] in
+            for await changed in source {
+                guard let self else { break }
+                let snapshot = changed.server == nil ? AppOpsSnapshot(remote: changed.remote, server: lastReceivedServer) : changed
+                lastSnapshot = snapshot
+                continuation.yield(await present(snapshot, imageBudget: Self.imageBudget))
+            }
+            continuation.finish()
+        }
+        continuation.onTermination = { _ in task.cancel() }
+        return stream
     }
 
     /// 426으로 받은 강제 업데이트 팝업 (이미지는 3초까지)

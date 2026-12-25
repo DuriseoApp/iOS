@@ -29,7 +29,7 @@ final class AppContainer {
     let profile: ProfileRepositoryImpl
     /// 426 신호 (모든 클라이언트가 채운다, D-180)
     let forceUpdates = ForceUpdateSignalBox()
-    /// 공지·업데이트 팝업 (SCR-APP-01·02, 단위 9-1)
+    /// 공지·업데이트 팝업 (SCR-APP-01·02, 단위 9)
     let appPopups: AppPopupPresenter
 
     init(bundle: Bundle = .main) {
@@ -70,7 +70,8 @@ final class AppContainer {
         // 공지·업데이트 팝업 (API.md 4.9): 공개 조회는 토큰 없이 공통 헤더만 붙인다
         let images = PopupImageLoader()
         let coordinator = AppPopupCoordinator(
-            repository: AppOpsRepositoryImpl(remote: AppOpsAPI(client: APIClient(config: clientConfig, forceUpdates: forceUpdates))),
+            // GoogleService-Info.plist가 있으면 Firebase를 켜고 Remote Config도 읽는다 (단위 9-2, docs/SETUP.md)
+            repository: AppOpsRepositoryImpl(remote: AppOpsAPI(client: APIClient(config: clientConfig, forceUpdates: forceUpdates)), gateway: FirebaseRemoteConfigGateway.makeIfAvailable()),
             hiddenStore: PopupHiddenTodayDefaults(),
             forceSignals: forceUpdates,
             images: images,

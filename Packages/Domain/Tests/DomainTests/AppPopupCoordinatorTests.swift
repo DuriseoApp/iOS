@@ -119,3 +119,35 @@ struct AppPopupCoordinatorTests {
         #expect(await make([server([withImage])], images: true).check(isLaunch: true)?.image == .web("https://x.com/a.png"))
     }
 }
+
+final class ChangingRepository: AppOpsRepository, @unchecked Sendable {
+    let first: AppOpsSnapshot
+    let stream: AsyncStream<AppOpsSnapshot>
+    let continuation: AsyncStream<AppOpsSnapshot>.Continuation
+
+    init(first: AppOpsSnapshot) {
+        self.first = first
+        (stream, continuation) = AsyncStream<AppOpsSnapshot>.makeStream()
+    }
+
+    func check() async -> AppOpsSnapshot { first }
+    func changes() -> AsyncStream<AppOpsSnapshot> { stream }
+}
+
+@MainActor
+@Suite("Remote Config 변경 (단위 9-2, D-178)")
+struct AppPopupCoordinatorChangeTests {
+    @Test("FR-APP-01 AC1 값이 바뀌면 마지막으로 받은 서버 값과 합쳐 다시 고른다")
+    func remoteChange() async {
+        let repository = ChangingRepository(first: AppOpsSnapshot(remote: .empty, server: AppOpsData(notices: [notice("server")], rules: [])))
+        let coordinator = AppPopupCoordinator(repository: repository, hiddenStore: FakeHiddenStore(), forceSignals: FakeForceSignals(), images: FakeImages(succeeds: true), environment: opsEnv, clock: FixedOpsClock(now: opsNow))
+        #expect(await coordinator.check(isLaunch: true)?.id == "server")
+        var changes = coordinator.changes().makeAsyncIterator()
+        // Remote Config에 앱을 막는 공지가 생김 → 앞 순서라 바뀐다
+        repository.continuation.yield(AppOpsSnapshot(remote: AppOpsData(notices: [notice("block", closable: false)], rules: []), server: nil))
+        #expect(await changes.next()??.id == "block")
+        // 그 항목이 사라지면 서버 공지로 돌아온다 (서버 값은 마지막으로 받은 것)
+        repository.continuation.yield(AppOpsSnapshot(remote: .empty, server: nil))
+        #expect(await changes.next()??.id == "server")
+    }
+}
